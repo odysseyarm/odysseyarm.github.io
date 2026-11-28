@@ -71,5 +71,13 @@ export async function desktopReleases(): Promise<Release[]> {
 			}),
 		}));
 }
+/** Current published rolling nightly release; absent until first nightly is published. */
+export async function desktopNightly(): Promise<{ url: string } | undefined> {
+	cache ??= fetchReleases();
+	const release = (await cache).find(
+		(r) => r.tag_name === 'odyssey-desktop-nightly' && !r.draft && r.prerelease,
+	);
+	return release ? { url: release.html_url } : undefined;
+}
 
 export const formatSize = (bytes: number) => `${(bytes / 1024 / 1024).toFixed(0)} MB`;
