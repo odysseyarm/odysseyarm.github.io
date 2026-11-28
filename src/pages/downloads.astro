@@ -72,7 +72,7 @@ const offline: { os: Download['platform']; turnOn: string; policy: string; pack:
 			<div class="note">
 				<h2>Install with Nix</h2>
 				<p>On x86_64-linux, use the public binary-only flake; private source repositories are not required. Add this input to <code>flake.nix</code>:</p>
-				<pre><code>{`inputs.odyssey.url = "github:odysseyarm/odyssey/nix-packages";`}</code></pre>
+				<pre><code>{`inputs.odyssey.url = "github:odysseyarm/odyssey-nix";`}</code></pre>
 				<p>In a NixOS module receiving <code>inputs</code> through <code>specialArgs</code>, select a channel:</p>
 				<pre><code>{`{ inputs, pkgs, ... }: {
   environment.systemPackages = [
