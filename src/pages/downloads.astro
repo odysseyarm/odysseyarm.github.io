@@ -1,13 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import { formatDate } from '../lib/blog';
-import { desktopReleases, formatSize, type Download } from '../lib/releases';
+import { desktopNightly, desktopReleases, formatSize, type Download } from '../lib/releases';
 import { getDownloadsPage } from '../lib/site';
 
 // The text is edited in Keystatic under "Downloads page". The files come from
 // Odyssey Desktop releases on GitHub when the site is built.
 const page = await getDownloadsPage();
 const [release, ...past] = await desktopReleases();
+const nightly = await desktopNightly();
 
 // Fixed by the app (crates/odyssey-desktop/OFFLINE.md in odysseyarm/odyssey), so not editable copy.
 const offline: { os: Download['platform']; turnOn: string; policy: string; pack: string }[] = [
@@ -32,45 +33,54 @@ const offline: { os: Download['platform']; turnOn: string; policy: string; pack:
 			<h1 class="title">{page.title}</h1>
 			{page.intro && <p class="lead">{page.intro}</p>}
 
-			{
-				release ? (
-					<div class="release">
-						<h2>
-							Odyssey Desktop {release.version}
-						</h2>
-						<p class="muted">
-							Released {formatDate(release.date)} · <a href={release.url}>Release notes</a>
-						</p>
-						<ul class="files">
-							{release.downloads.map((d) => (
-								<li>
-									<a class="button" href={d.url}>
-										{d.label}
-									</a>
-									<span class="muted">
-										{d.file} · {formatSize(d.size)}
-									</span>
-								</li>
-							))}
-						</ul>
-					</div>
-				) : (
-					<p>
-						No release is available right now. See{' '}
-						<a href="https://github.com/odysseyarm/odyssey/releases">all releases on GitHub</a>.
+			{release ? (
+				<div class="release">
+					<h2>Stable · Odyssey Desktop {release.version}</h2>
+					<p class="muted">
+						Released {formatDate(release.date)} · <a href={release.url}>Release notes</a>
 					</p>
-				)
-			}
+					<ul class="files">
+						{release.downloads.map((d) => (
+							<li>
+								<a class="button" href={d.url}>{d.label}</a>
+								<span class="muted">{d.file} · {formatSize(d.size)}</span>
+							</li>
+						))}
+					</ul>
+				</div>
+			) : (
+				<p>No stable release is available right now. See{' '}
+					<a href="https://github.com/odysseyarm/odyssey/releases">all releases on GitHub</a>.
+				</p>
+			)}
 
-			{
-				page.notes.map((note) => (
-					<div class="note">
-						<h2>{note.title}</h2>
-						<p>{note.text}</p>
-					</div>
-				))
-			}
+			{nightly && (
+				<div class="release">
+					<h2>Nightly</h2>
+					<p>Rolling prerelease build. Nightly may not match current master; master docs may be ahead of nightly.</p>
+					<p><a class="button" href={nightly.url}>Download latest nightly</a></p>
+				</div>
+			)}
 
+			{page.notes.map((note) => (
+				<div class="note">
+					<h2>{note.title}</h2>
+					<p>{note.text}</p>
+				</div>
+			))}
+
+			<div class="note">
+				<h2>Install with Nix</h2>
+				<p>On x86_64-linux, use the public binary-only flake; private source repositories are not required. Add this input to <code>flake.nix</code>:</p>
+				<pre><code>{`inputs.odyssey.url = "github:odysseyarm/odyssey/nix-packages";`}</code></pre>
+				<p>In a NixOS module receiving <code>inputs</code> through <code>specialArgs</code>, select a channel:</p>
+				<pre><code>{`{ inputs, pkgs, ... }: {
+  environment.systemPackages = [
+    inputs.odyssey.packages.\${pkgs.system}.stable
+  ];
+}`}</code></pre>
+				<p>Select <code>.nightly</code> instead of <code>.stable</code> for nightly. The lockfile pins your version until <code>nix flake update</code>.</p>
+			</div>
 			<div class="note">
 				<h2>Offline mode at a glance</h2>
 				<table>

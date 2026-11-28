@@ -107,11 +107,13 @@ hosted API docs); bootstrap by adding `rustdoc-X.Y.Z.tar.gz` to newest stable
 release before running importer. `/api/master/` serves current master API,
 `/api/X.Y.Z/` serves release API, and `/api/latest/` shows the newest
 documented stable Desktop release with links into its numbered crate docs.
-`/api/` lists the documentation channels. `latest` excludes drafts and
-prereleases; `master` is unreleased development documentation, not a separate
-nightly release channel. Astro renders the overview and version landing pages
-using the shared website layout. The importer discards archive landing pages,
-but leaves all crate pages, source views, scripts and styles unchanged.
+`/api/` lists documentation channels. `latest` points to newest stable release;
+numbered routes remain fixed snapshots, with newest snapshot represented by
+`latest` in navigation. `master` is unreleased development documentation, not
+a separate nightly release channel; master docs may be ahead of nightly.
+Astro renders the overview and version landing pages using the shared website
+layout. The importer discards archive landing pages, but leaves all crate
+pages, source views, scripts and styles unchanged.
 
 Regular local builds leave Rust API docs untouched (no fake fallback). For
 local publishing, run `SYNC_API_DOCS=1 npm run sync-api-docs` before
