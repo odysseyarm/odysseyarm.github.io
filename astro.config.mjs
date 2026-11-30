@@ -55,7 +55,17 @@ export default defineConfig({
 						label: 'Developers',
 						link: '/developers/',
 						icon: 'seti:code-search',
-						items: [{ autogenerate: { directory: 'developers' } }],
+						items: [
+							{ autogenerate: { directory: 'developers' } },
+							// Outside generated content so sync-docs cannot overwrite it.
+							{
+								label: 'API reference',
+								items: [
+									{ label: 'Rust (latest release)', link: '/api/latest/' },
+									{ label: 'Rust (master)', link: '/api/master/' },
+								],
+							},
+						],
 					},
 				]),
 			],
