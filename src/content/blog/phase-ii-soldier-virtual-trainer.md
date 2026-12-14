@@ -7,10 +7,7 @@ summary: >-
   prototype of the U.S. Army's Soldier Virtual Trainer.
 draft: false
 ---
-*Press release, 11/21/2023*
-
-**Phase I complete: Odyssey Arm advances to Phase II prototype for the
-U.S. Army Soldier Virtual Trainer**
+*Press release, November 21, 2023*
 
 *Radiosity Holdings, LLC (Odyssey Arm), in collaboration with Serious
 Simulations, advances with Team CAE to Phase II of the U.S. Army Soldier
@@ -57,9 +54,9 @@ fill critical training gaps, giving soldiers the repetition they need to
 train and succeed in multi-domain operations.
 
 CAE Defense & Security has made the Soldier Virtual Trainer prototype,
-and other agile solutions for new capabilities, a priority. They address
-the changing needs of its customers around the world, in line with
-modernization priorities.
+and other agile solutions for new capabilities, a priority, to meet its
+customers' changing needs around the world in line with modernization
+goals.
 
 Odyssey Arm will continue to help develop agile solutions for new
 capabilities.

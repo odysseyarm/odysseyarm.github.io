@@ -5,7 +5,8 @@ hero:
     newLine: true
   text: >-
     Odyssey Arm makes digital marksmanship training systems for civilians, law
-    enforcement, and military personnel.
+    enforcement, and military personnel. Mount a tracker on your weapon and
+    train on your own TV, monitor, or projection screen.
 
 
     Our Soldier Virtual Trainer technology, funded by the US Army, helps
@@ -27,9 +28,8 @@ sections:
       columns:
         - title: Civilian Shooters
           text: >-
-            Improve your marksmanship by training on your own HDTV and PC. For
-            competition shooters, recreational shooters, and gamers. Shoot
-            with:
+            Improve your marksmanship on your own HDTV and PC. For competition
+            shooters, recreational shooters, and gamers. Works with:
           items:
             - text: Real guns retrofitted with CoolFire
               highlight: false
@@ -40,8 +40,8 @@ sections:
           highlight: false
         - title: Law Enforcement
           text: >-
-            Give each member of the department a personal system that runs on an
-            HDTV and a PC, to build and maintain weapon skills. Our partners
+            Give each officer a personal system that runs on an HDTV and a PC,
+            to build and maintain weapon skills. Our partners
             offer scenario-based training on projection screens to prepare for
             critical situations. OATS tracks each weapon's pose for detailed
             after-action review.
@@ -56,8 +56,8 @@ sections:
             Developed for the US Army's Soldier Virtual Trainer (SVT) program.
             Train on multiple weapon types at once, including indirect-fire
             weapons, with realistic ballistics for each. With our partner
-            Serious Simulations, the system provides complete weapon information
-            for all types of small arms.
+            Serious Simulations, the system reports complete weapon data for
+            every type of small arm.
           items:
             - text: An SDK for defense companies building on OATS
               highlight: false
@@ -102,9 +102,9 @@ sections:
           highlight: true
         - image: /src/assets/uploads/sections/2/value/cards/1/image.jpg
           imageAlt: Odyssey IR markers, cables, and USB dongle
-          title: Software (IR Marker System)
+          title: IR Marker System
           text: >-
-            Constellation Tracking lets you use computer monitors, HDTVs, and
+            Constellation Tracking works with computer monitors, HDTVs, and
             projection screens.
           highlight: false
         - image: /src/assets/uploads/sections/2/value/cards/2/image.jpg
@@ -130,9 +130,9 @@ sections:
           items:
             - text: Aim trace for each weapon
               highlight: false
-            - text: Multi-screen capability
+            - text: Multiple screens
               highlight: false
-            - text: Multiple concurrent weapons
+            - text: Several weapons at once
               highlight: false
             - text: Realistic night training and illumination
               highlight: false
@@ -181,16 +181,16 @@ sections:
               Within 1% of the shooting distance on an HDTV, 1.5% on a
               projection screen
             highlight: false
-          - label: Concurrent Screens
+          - label: Screens at Once
             value: Up to 6, with 2 side by side
             highlight: true
-          - label: Display Types
+          - label: Supported Displays
             value: Projection screens, HDTVs, and computer monitors
             highlight: true
-          - label: Connectivity
+          - label: Connections
             value: USB, Wi-Fi, or Bluetooth LE through the Odyssey dongle
             highlight: false
-          - label: OATS Trackers
+          - label: Trackers at Once
             value: Depends on the computer (16 at once for SVT)
             highlight: false
       right:
@@ -204,7 +204,7 @@ sections:
 
           General Dynamics' true-ballistics software already uses OATS, and
           Laser Shot content works with it.
-        listTitle: 'Our technology also works with:'
+        listTitle: 'OATS also works with:'
         items:
           - text: Green gas and CO₂ airsoft guns
             highlight: false
@@ -234,7 +234,7 @@ sections:
           paragraphs:
             - text: >-
                 Instructors at Texas Gun Club and Clear Creek Gun Range use OATS
-                in their classes, and students have told us it works very well.
+                in their classes, and their students say it works well.
               highlight: false
             - text: >-
                 New students said OATS made them much less anxious about
@@ -282,8 +282,8 @@ sections:
         Our team can help you become a better shooter.
 
 
-        Contact us if you want to become a distributor, improve your
-        marksmanship, or talk about a partnership.
+        Contact us to become a distributor, improve your marksmanship, or talk
+        about a partnership.
       cards:
         - title: Schedule a Demo
           text: >-

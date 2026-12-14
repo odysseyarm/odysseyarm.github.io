@@ -57,8 +57,8 @@ const offline: { os: Download['platform']; turnOn: string; policy: string; pack:
 			{nightly && (
 				<div class="release">
 					<h2>Nightly</h2>
-					<p>Rolling prerelease build. Nightly may not match current master; master docs may be ahead of nightly.</p>
-					<p><a class="button" href={nightly.url}>Download latest nightly</a></p>
+					<p>The newest prerelease build, replaced as new changes are made. The developer docs can describe changes that aren't in it yet.</p>
+					<p><a class="button" href={nightly.url}>Download nightly</a></p>
 				</div>
 			)}
 
@@ -83,6 +83,7 @@ const offline: { os: Download['platform']; turnOn: string; policy: string; pack:
 			</div>
 			<div class="note">
 				<h2>Offline mode</h2>
+				<p>Offline mode is for computers that must not connect to the internet. When it's on, Odyssey Desktop makes no internet connections and hides links to the web.</p>
 				<table>
 					<thead>
 						<tr>

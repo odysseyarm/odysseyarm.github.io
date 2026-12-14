@@ -25,7 +25,7 @@ Because it is an angle, it stays about the same as you move closer or farther aw
 
 The size of your screen and how accurately it was measured during calibration don't change where your shots land. Odyssey measures your aim relative to the screen itself, so an error in the screen's measured size cancels out.
 
-These figures assume the weapon is zeroed. See [Getting started](/docs/guides/getting-started/).
+These figures assume you've zeroed the weapon. To zero it, see [Getting started](/docs/guides/getting-started/).
 
 ## Position precision and accuracy
 
@@ -46,12 +46,12 @@ Accuracy depends on calibration. Odyssey Desktop measures your screen with a dep
 
 Positions are steady to a few millimeters, so movement, stance, and follow-through are tracked closely, even when the absolute position is off by a few centimeters. Neither figure changes where your shots land on the screen.
 
-## Getting the best accuracy
+## Get the best accuracy
 
 - When calibrating, put the depth camera as close to the screen as it can be while it still sees the whole screen and all the markers.
 - Calibrate again whenever the screen, the markers, or the projector move.
 - Zero each weapon after calibrating.
-- Keep the markers clean, and don't put anything in front of them.
+- Keep the markers clean, and make sure nothing blocks the view between the tracker and the markers.
 
 ## How these figures were worked out
 

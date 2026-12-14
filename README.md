@@ -8,7 +8,7 @@ it) use [Starlight](https://starlight.astro.build). Content is edited in
 
 ## Editing the site (no code needed)
 
-Go to **https://odysseyarm.com/keystatic** and log in with Keystatic Cloud.
+Go to **https://odysseyarm.com/keystatic** and sign in with Keystatic Cloud.
 (Ask a developer to invite you to the `odysseyarm/website` project.)
 
 | To change… | Open |
@@ -20,15 +20,16 @@ Go to **https://odysseyarm.com/keystatic** and log in with Keystatic Cloud.
 | News | **Blog posts**. Select *Draft* to save a post without publishing it. |
 | How-to guides for customers | **Product guides**. They appear on the help pages at `/docs`. |
 
-Pressing **Save** on the `main` branch publishes the change. The live site
-updates in about two minutes.
+When you select **Save** on the `main` branch, the change goes live in about
+two minutes.
 
 To try a change before it goes live, work on a branch:
 
 1. In the branch menu at the top left of Keystatic, create a new branch. Name it
    with lowercase letters, numbers and dashes only, such as `spring-banner`.
-2. Edit and press **Save**. Saves go to your branch, not the live site.
-3. About two minutes after saving, press **Preview** (top right of the page you
+2. Make your changes and select **Save**. Saves go to your branch, not the live
+   site.
+3. About two minutes after saving, select **Preview** (top right of the page you
    are editing) to see the site as saved on your branch. Save again and refresh
    the preview to see further changes.
 4. When it looks right, open a pull request from the branch (Keystatic links to
@@ -72,6 +73,11 @@ blocks that appear together start 90ms apart. The script is at the bottom of
 Styling is plain CSS: shared variables in `tokens.css`, everything else scoped
 to the component that uses it.
 
+Words follow the writing rules in the odyssey repository's
+[`docs/design/writing.md`](https://github.com/odysseyarm/odyssey/blob/master/docs/design/writing.md).
+It covers site copy, guides and app text, and links the Nintendo, Apple,
+Microsoft and other pages each rule comes from.
+
 ## Developing
 
 Requires Node 22.23.4 or newer (`.nvmrc`).
@@ -87,7 +93,7 @@ set `ODYSSEY_DOCS_DIR` to point somewhere else, or `ODYSSEY_REF` to clone a
 branch other than `master`. Run `npm run sync-docs` again after editing them.
 
 While `npm run dev` runs, http://127.0.0.1:4321/keystatic edits the files on
-disk directly, without logging in.
+disk directly, without signing in.
 
 | Command | |
 |---|---|
