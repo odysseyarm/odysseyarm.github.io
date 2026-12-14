@@ -19,7 +19,7 @@ Odyssey measures two things for every weapon: **where it is aimed** on the scree
 A minute of angle (MOA) is 1/60 of a degree, about 1 inch at 100 yards. At the center of the screen, Odyssey reports where your weapon is aimed to within ±0.5 MOA. In practice:
 
 - On a simulated 100-yard target, a shot lands within about half an inch of where the weapon was pointed.
-- Standing 15 ft from a 65-inch 4K TV, that is within 2 pixels of the true spot.
+- If you stand 15 ft from a 65-inch 4K TV, that is within 2 pixels of the true spot.
 
 Because it is an angle, it stays about the same as you move closer or farther away. It is best at the center of the screen and drops to about 1 MOA toward the edges.
 
@@ -29,7 +29,7 @@ These figures assume the weapon is zeroed. See [Getting started](/docs/guides/ge
 
 ## Position precision and accuracy
 
-**Precision** is how much the reported position jitters while you hold the weapon still. **Accuracy** is how far the reported position can be from where the weapon really is. Like any depth camera's, both depend on distance:
+**Precision** is how much the reported position jitters while you hold the weapon still. **Accuracy** is how far the reported position can be from where the weapon really is. As with any depth camera, both depend on distance:
 
 | Screen | Distance | Precision | Accuracy |
 |---|---|---|---|
@@ -40,8 +40,9 @@ These figures assume the weapon is zeroed. See [Getting started](/docs/guides/ge
 | 120-inch projection screen | 15 ft (4.6 m) | ±1.5 mm | 6.1 cm |
 | 120-inch projection screen | 20 ft (6.1 m) | ±3 mm | 8.1 cm |
 
-- **Precision gets better on a larger screen.** The markers around a larger screen are farther apart, so the tracker sees small changes in distance more clearly. It gets worse quickly with distance: twice as far away jitters about four times as much.
-- **Accuracy comes from calibration.** Odyssey Desktop measures your screen with a depth camera, and a depth camera's error grows the farther it stands from what it measures. A projection screen needs the camera farther back to see all of it, so its measurement carries a larger error. That error acts like a ruler that is slightly too long or too short: every position is off by the same share of your distance from the screen.
+Precision is better on a larger screen, because the markers around it are farther apart and the tracker sees small changes in distance more clearly. Precision gets worse quickly with distance: at twice the distance, the position jitters about four times as much.
+
+Accuracy depends on calibration. Odyssey Desktop measures your screen with a depth camera, and a depth camera's error grows the farther it stands from what it measures. A projection screen needs the camera farther back to see all of it, so its measurement has a larger error. That error acts like a ruler that is slightly too long or too short: every position is off by the same fraction of your distance from the screen.
 
 Positions are steady to a few millimeters, so movement, stance, and follow-through are tracked closely, even when the absolute position is off by a few centimeters. Neither figure changes where your shots land on the screen.
 
@@ -50,11 +51,11 @@ Positions are steady to a few millimeters, so movement, stance, and follow-throu
 - When calibrating, put the depth camera as close to the screen as it can be while it still sees the whole screen and all the markers.
 - Calibrate again whenever the screen, the markers, or the projector move.
 - Zero each weapon after calibrating.
-- Keep the markers clean and nothing in front of them.
+- Keep the markers clean, and don't put anything in front of them.
 
 ## How these figures were worked out
 
 Aiming accuracy was measured at 15 ft (4.6 m). The position figures are calculated, not measured:
 
-- **Precision** follows from the measured aiming accuracy, the distance, and the size of the screen.
-- **Accuracy** follows from the published depth accuracy of the Orbbec Gemini 335L and 336L depth cameras: ±1% at 2 m and ±2% at 4 m. It assumes the camera stands about one screen-width from the screen. Orbbec's figures are limits, so most calibrations do better than the table.
+- Precision is calculated from the measured aiming accuracy, the distance, and the size of the screen.
+- Accuracy is calculated from the published depth accuracy of the Orbbec Gemini 335L and 336L depth cameras: ±1% at 2 m and ±2% at 4 m. The calculation assumes the camera stands about one screen-width from the screen. Orbbec's figures are upper limits, so most calibrations do better than the table shows.

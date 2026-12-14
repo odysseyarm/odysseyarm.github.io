@@ -71,23 +71,23 @@ const offline: { os: Download['platform']; turnOn: string; policy: string; pack:
 
 			<div class="note">
 				<h2>Install with Nix</h2>
-				<p>On x86_64-linux, use the public binary-only flake; private source repositories are not required. Add this input to <code>flake.nix</code>:</p>
+				<p>On x86_64-linux, install Odyssey Desktop from the public flake. It contains prebuilt binaries only, so you don't need access to the private source repositories. Add this input to your <code>flake.nix</code>:</p>
 				<pre><code>{`inputs.odyssey.url = "github:odysseyarm/odyssey-nix";`}</code></pre>
-				<p>In a NixOS module receiving <code>inputs</code> through <code>specialArgs</code>, select a channel:</p>
+				<p>Then, in a NixOS module that receives <code>inputs</code> through <code>specialArgs</code>, add the package for the channel you want:</p>
 				<pre><code>{`{ inputs, pkgs, ... }: {
   environment.systemPackages = [
     inputs.odyssey.packages.\${pkgs.system}.stable
   ];
 }`}</code></pre>
-				<p>Select <code>.nightly</code> instead of <code>.stable</code> for nightly. The lockfile pins your version until <code>nix flake update</code>.</p>
+				<p>For nightly builds, use <code>.nightly</code> instead of <code>.stable</code>. The lockfile keeps you on the same version until you run <code>nix flake update</code>.</p>
 			</div>
 			<div class="note">
-				<h2>Offline mode at a glance</h2>
+				<h2>Offline mode</h2>
 				<table>
 					<thead>
 						<tr>
 							<th>System</th>
-							<th>Turn offline mode on</th>
+							<th>Turn on offline mode</th>
 							<th>Policy file</th>
 							<th>Firmware pack folder</th>
 						</tr>
@@ -104,9 +104,10 @@ const offline: { os: Download['platform']; turnOn: string; policy: string; pack:
 					</tbody>
 				</table>
 				<p class="muted">
-					On any system, <code>ODYSSEY_OFFLINE=1</code> also turns offline mode on, and{' '}
-					<code>ODYSSEY_FIRMWARE_PACK_DIR</code> or <code>firmware_pack_dir</code> in the policy file
-					points at a different folder. Changes apply the next time Odyssey starts.
+					On any system, you can also turn on offline mode with <code>ODYSSEY_OFFLINE=1</code>. To use a
+					different firmware pack folder, set <code>ODYSSEY_FIRMWARE_PACK_DIR</code> or{' '}
+					<code>firmware_pack_dir</code> in the policy file. Changes take effect the next time Odyssey
+					Desktop starts.
 				</p>
 			</div>
 
@@ -138,7 +139,7 @@ const offline: { os: Download['platform']; turnOn: string; policy: string; pack:
 			<div class="note">
 				<h2>Building software for Odyssey?</h2>
 				<p>
-					The client SDK and how to install it in each language are covered in the{' '}
+					For the client SDK and how to install it in each language, see the{' '}
 					<a href="/developers/">developer docs</a>.
 				</p>
 			</div>

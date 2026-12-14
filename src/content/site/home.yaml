@@ -1,18 +1,17 @@
 hero:
   heading:
     accent: Digital Marksmanship
-    text: in your OWN HOME.
+    text: in your own home.
     newLine: true
   text: >-
-    Odyssey Arm delivers next-generation digital marksmanship solutions that
-    transform how civilians, law enforcement, and military personnel train.
+    Odyssey Arm makes digital marksmanship training systems for civilians, law
+    enforcement, and military personnel.
 
 
-    Our US Army-funded, next-generation Soldier Virtual Trainer technology
-    enables immersive training that accelerates skill development and improves
-    shooting accuracy at every level of proficiency.
+    Our Soldier Virtual Trainer technology, funded by the US Army, helps
+    shooters at every level build skills faster and shoot more accurately.
   primary:
-    label: Watch Our Demo
+    label: Watch the demo
     href: https://youtu.be/zRKGqjDUpmE
   secondary: {}
   image: /src/assets/uploads/hero/image.jpg
@@ -23,14 +22,14 @@ sections:
   - discriminant: columns
     value:
       heading:
-        text: Advanced Training Systems for Civilians, Law Enforcement, and Military
+        text: Training Systems for Civilians, Law Enforcement, and the Military
         newLine: false
       columns:
         - title: Civilian Shooters
           text: >-
-            Elevate your marksmanship by training on your own HDTV and PC.
-            Designed for competition and recreational shooters, and for gamers.
-            Shoot with:
+            Improve your marksmanship by training on your own HDTV and PC. For
+            competition shooters, recreational shooters, and gamers. Shoot
+            with:
           items:
             - text: Real guns retrofitted with CoolFire
               highlight: false
@@ -41,11 +40,11 @@ sections:
           highlight: false
         - title: Law Enforcement
           text: >-
-            Equip each member of the department with a personal system that runs
-            on an HDTV and a PC, for building and maintaining weapon skills.
-            Scenario-based training on projection screens is available from
-            partners, to prepare for critical situations. Our technology tracks
-            each weapon's pose for comprehensive after-action review.
+            Give each member of the department a personal system that runs on an
+            HDTV and a PC, to build and maintain weapon skills. Our partners
+            offer scenario-based training on projection screens to prepare for
+            critical situations. OATS tracks each weapon's pose for detailed
+            after-action review.
           items:
             - text: Train on multiple weapon types at once
               highlight: false
@@ -54,11 +53,11 @@ sections:
           highlight: true
         - title: Military Operations
           text: >-
-            Developed for the US Army's Soldier Virtual Trainer (SVT) program,
-            to train on multiple weapon types at once, including indirect-fire
-            weapons, with realistic ballistics for each. Together with our
-            partner Serious Simulations, the system provides complete weapon
-            information for all types of small arms.
+            Developed for the US Army's Soldier Virtual Trainer (SVT) program.
+            Train on multiple weapon types at once, including indirect-fire
+            weapons, with realistic ballistics for each. With our partner
+            Serious Simulations, the system provides complete weapon information
+            for all types of small arms.
           items:
             - text: An SDK for defense companies building on OATS
               highlight: false
@@ -74,7 +73,7 @@ sections:
   - discriminant: list
     value:
       heading:
-        text: 'Every solution includes high-end features such as:'
+        text: 'Every system includes features such as:'
         newLine: false
       items:
         - text: Aim trace and pose for each weapon
@@ -84,21 +83,21 @@ sections:
   - discriminant: cards
     value:
       heading:
-        accent: OATS is the solution.
+        accent: OATS
         text: Odyssey Armament Training System™
         newLine: true
       subheading:
-        accent: You can now train in your OWN HOME with your OWN GUNS.
+        accent: Train at home with your own guns.
         text: >-
           Play “Call of Duty” on your own console with your own pistol and
-          rifle!
+          rifle.
         newLine: true
       cards:
         - image: /src/assets/uploads/sections/2/value/cards/0/image.jpg
           imageAlt: Odyssey tracker mounted on a pistol
-          title: Smart Hardware
+          title: Weapon-Mounted Tracker
           text: >-
-            Precision sensors capture every movement, position, and trigger
+            The tracker's sensors capture every movement, position, and trigger
             pull.
           highlight: true
         - image: /src/assets/uploads/sections/2/value/cards/1/image.jpg
@@ -113,19 +112,19 @@ sections:
             A shooter next to a TV showing his score, with IR markers around the
             screen
           title: Civilian Training at Home
-          text: Train at home with cutting-edge military features.
+          text: Train at home with features developed for the military.
           highlight: true
   - discriminant: numbered
     value:
       heading:
-        accent: Next-Generation Training
+        accent: Training
         text: Capabilities.
         newLine: false
       intro: >-
         The US Army selected the Odyssey Armament Training System (OATS) as the
-        foundational platform for the Soldier Virtual Trainer program because of
-        its many innovative capabilities. OATS brings the highest-end simulator
-        features to the prosumer market and adds unique capabilities of its own.
+        foundation of the Soldier Virtual Trainer program for the capabilities
+        below. OATS brings the features of the highest-end simulators to the
+        prosumer market and adds capabilities of its own.
       columns:
         - title: High-End Features
           items:
@@ -139,7 +138,7 @@ sections:
               highlight: false
             - text: Works with gas-recoil, electric-recoil, and Bluetooth weapons
               highlight: false
-        - title: New Exclusive Capabilities
+        - title: Exclusive Capabilities
           items:
             - text: Continuous pose tracking for each weapon
               highlight: false
@@ -148,8 +147,8 @@ sections:
             - text: Works with projection screens, HDTVs, and computer monitors
               highlight: false
             - text: >-
-                ParaLXR: turns your screen into a VR experience, with no headset
-                needed
+                ParaLXR: turns your screen into a VR experience without a
+                headset
               highlight: true
             - text: True ballistics, simulated from the weapon's muzzle
               highlight: false
@@ -197,14 +196,14 @@ sections:
       right:
         title: Integration Capabilities
         text: >-
-          OATS is designed to work with the engines simulators are built on. We
-          support VBS4 and Unity, and the Odyssey client SDK (C#, C++, Python,
-          and Rust) connects other engines and your own software. Odyssey
-          Desktop also keeps the trackers' firmware up to date.
+          OATS works with the engines that simulators are built on. We support
+          VBS4 and Unity, and the Odyssey client SDK (C#, C++, Python, and Rust)
+          connects other engines and your own software. Odyssey Desktop also
+          keeps the trackers' firmware up to date.
 
 
-          General Dynamics' true-ballistics software already uses our solution,
-          and Laser Shot content works with our system.
+          General Dynamics' true-ballistics software already uses OATS, and
+          Laser Shot content works with it.
         listTitle: 'Our technology also works with:'
         items:
           - text: Green gas and CO₂ airsoft guns
@@ -217,8 +216,8 @@ sections:
             highlight: false
           - text: Bluetooth magazines from Dry Fire Mag and Mantis
             highlight: false
-        calloutTitle: 'Big announcement:'
-        calloutText: Laser Ammo software now works with OATS!
+        calloutTitle: 'New:'
+        calloutText: Laser Ammo software now works with OATS.
   - discriminant: iconCards
     value:
       heading:
@@ -226,52 +225,48 @@ sections:
         text: for Training Organizations, Distributors, and Partners.
         newLine: false
       intro: >-
-        Odyssey Arm seeks strategic partners who share our commitment to
-        advancing marksmanship training through innovative technology. We offer
-        comprehensive support programs designed to ensure partners succeed in
-        bringing next-generation training solutions to their markets.
+        Odyssey Arm is looking for training organizations, distributors, and
+        development partners to bring OATS to their markets. We offer support
+        programs to help each partner do that.
       cards:
         - icon: instructor
           title: Training Organizations
           paragraphs:
             - text: >-
                 Instructors at Texas Gun Club and Clear Creek Gun Range use OATS
-                to train their classes, and students' feedback on its
-                effectiveness has been extremely positive.
+                in their classes, and students have told us it works very well.
               highlight: false
             - text: >-
-                New students found that OATS greatly reduced their anxiety about
-                shooting for the first time, while experienced students used it
-                to find weaknesses in their shooting.
+                New students said OATS made them much less anxious about
+                shooting for the first time. Experienced students used it to
+                find weaknesses in their shooting.
               highlight: true
             - text: >-
-                OATS gives instructors a new, interactive way to deliver
-                engaging instruction, and can provide additional streams of
-                income.
+                OATS gives instructors a new, interactive way to teach, and can
+                bring in additional income.
               highlight: false
         - icon: store
           title: Authorized Distributors
           paragraphs:
             - text: >-
-                Retailers can run a virtual gun range in their store, livening
-                up the customer experience.
+                Retailers can run a virtual gun range in their store, giving
+                customers more to do on each visit.
               highlight: false
             - text: >-
-                OATS opens up new sources of service, product, and recurring
+                OATS adds new sources of service, product, and recurring
                 revenue.
               highlight: false
         - icon: handshake
           title: Development Partners
           paragraphs:
             - text: >-
-                OATS greatly expands the total addressable market for simulator
-                companies by enabling civilians to train at home on their HDTVs.
+                OATS lets civilians train at home on their HDTVs, which opens a
+                much larger market to simulator companies.
               highlight: false
             - text: >-
-                Become a development partner to bring your existing content to
-                this large, untapped market, or to develop new training and
-                gaming content that lets users train with real and airsoft
-                weapons.
+                As a development partner, you can bring your existing content to
+                this large, untapped market, or develop new training and gaming
+                content that people play with real and airsoft weapons.
               highlight: false
   - discriminant: latestPosts
     value:
@@ -280,20 +275,20 @@ sections:
   - discriminant: contact
     value:
       heading:
-        accent: Let's stay connected!
+        accent: Contact Us
         newLine: false
-      subheading: We're here for you.
+      subheading: Talk to the Odyssey Arm team.
       text: >-
-        Our team is ready to help you become a better shooter.
+        Our team can help you become a better shooter.
 
 
-        Whether you're becoming a distributor, improving your marksmanship, or
-        exploring partnership opportunities, we'd love to speak with you.
+        Contact us if you want to become a distributor, improve your
+        marksmanship, or talk about a partnership.
       cards:
         - title: Schedule a Demo
           text: >-
-            Experience Odyssey Arm technology firsthand at our demonstration
-            facility, or request an on-site presentation.
+            Try Odyssey Arm technology at our demonstration facility, or ask us
+            for an on-site presentation.
           href: >-
             mailto:info@odysseyarm.com?subject=Demo%20request&body=Name%3A%0D%0AOrganization%3A%0D%0AI%20am%20%28civilian%20/%20law%20enforcement%20/%20military%20/%20other%29%3A%0D%0ALocation%3A%0D%0ADemo%20at%20your%20facility%20or%20on-site%3A%0D%0AAnything%20else%20we%20should%20know%3A%0D%0A
           highlight: true
