@@ -4,6 +4,8 @@ import react from '@astrojs/react';
 import starlight from '@astrojs/starlight';
 import keystatic from '@keystatic/astro';
 import starlightSidebarTopics from 'starlight-sidebar-topics';
+import { satteri } from '@astrojs/markdown-satteri';
+import { animationsPlugin } from './src/lib/markdown-animations.mjs';
 
 // Keystatic's own integration adds server routes that edit files on disk. Use
 // it only for `astro dev`; the built site is fully static and the editor at
@@ -20,6 +22,8 @@ const keystaticDev = {
 
 export default defineConfig({
 	site: 'https://odysseyarm.com',
+	// `{% animation name="..." /%}` in a guide becomes an animated figure.
+	markdown: { processor: satteri({ mdastPlugins: [animationsPlugin] }) },
 	integrations: [
 		starlight({
 			title: 'Odyssey Arm',
@@ -75,6 +79,8 @@ export default defineConfig({
 				Banner: './src/components/starlight/Banner.astro',
 				// One sidebar per set of docs, titled, without a list of the others.
 				Sidebar: './src/components/starlight/Sidebar.astro',
+				// Loads the animation player on pages that have an animation.
+				MarkdownContent: './src/components/starlight/MarkdownContent.astro',
 			},
 		}),
 		react(),

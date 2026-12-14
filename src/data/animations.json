@@ -1,0 +1,65 @@
+[
+	{
+		"name": "marker-placement",
+		"alt": "A TV with three markers along its top edge and three along its bottom edge, at one fifth, half and four fifths of its width.",
+		"caption": "Three markers along the top edge and three along the bottom edge, at one fifth, half and four fifths of the screen's width.",
+		"width": 640,
+		"height": 360
+	},
+	{
+		"name": "marker-view",
+		"alt": "Two camera views. On the left, the six markers show as six bright dots around the screen. On the right, a lamp adds a seventh bright dot, which the calibration can't tell from a marker.",
+		"caption": "What the camera sees. Left: six markers, ready to measure. Right: a lamp adds a seventh bright spot, so the measurement can't go on until it is covered.",
+		"width": 640,
+		"height": 360
+	},
+	{
+		"name": "pair-tracker",
+		"alt": "A computer with the dongle and a tracker plugged in. Start pairing is pressed for the dongle and then for the tracker, the dongle finds the tracker, and the dongle is unplugged and plugged back in.",
+		"caption": "Press Start pairing for the dongle, then for the tracker, and keep them close until pairing finishes. Then unplug the dongle and plug it back in.",
+		"width": 640,
+		"height": 360
+	},
+	{
+		"name": "calibrate-screen",
+		"alt": "A depth camera in front of the TV with the whole screen in view. The TV shows a pattern of white dots, then goes dark while the six markers switch on.",
+		"caption": "The camera measures the screen from the dot pattern, then the screen goes dark and the camera finds the six markers.",
+		"width": 640,
+		"height": 360
+	},
+	{
+		"name": "zero-tracker",
+		"alt": "A target on the screen and a red crosshair off to one side. The Z key is pressed and the crosshair moves onto the center of the target.",
+		"caption": "Aim at the center of the target and press Z. The red crosshair moves to where you aim.",
+		"width": 640,
+		"height": 360
+	},
+	{
+		"name": "tracker-light",
+		"alt": "Three trackers. Charging: the light stays red. On battery: the light flashes green for one second every five seconds. Connected over Bluetooth: the light shows green for one second, then blue for four.",
+		"caption": "From left: charging, running on battery, and connected over Bluetooth. Each pattern repeats every five seconds.",
+		"width": 640,
+		"height": 360
+	},
+	{
+		"name": "marker-board-modes",
+		"alt": "A marker board with its markers. Each press of the power button changes the light: green for automatic with the markers on, yellow for on, magenta for off, then back to green.",
+		"caption": "Each short press of the power button changes the mode: green is Auto, yellow is On, magenta is Off. The button and light positions are drawn for illustration.",
+		"width": 640,
+		"height": 360
+	},
+	{
+		"name": "firmware-update",
+		"alt": "A tracker connected to the computer by its USB cable. A progress bar fills on the computer's screen while the cable stays plugged in, and a check mark shows when the update is done.",
+		"caption": "Leave the USB cable plugged in until the update finishes.",
+		"width": 640,
+		"height": 360
+	},
+	{
+		"name": "dongle-recovery",
+		"alt": "Placeholder drawing. A finger holds the dongle's update button while the dongle is plugged into the computer, and lets go once it is in. The dongle's real shape and button position are not shown.",
+		"caption": "Placeholder drawing: the dongle's shape and the position of its button are not confirmed. Hold the button while you plug the dongle in, then let go.",
+		"width": 640,
+		"height": 360
+	}
+]

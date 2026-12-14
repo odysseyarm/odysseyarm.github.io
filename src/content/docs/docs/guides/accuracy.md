@@ -2,7 +2,7 @@
 title: Accuracy
 description: How accurately Odyssey tracks where your weapon is aimed and where it is, and what changes it.
 sidebar:
-  order: 2
+  order: 10
 ---
 Odyssey measures two things for every weapon: **where it is aimed** on the screen, and **where it is** in front of the screen (its pose: position and orientation). Different things limit each one, so they have separate figures.
 
