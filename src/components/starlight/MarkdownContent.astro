@@ -1,0 +1,11 @@
+---
+// Starlight's page content, plus the <guide-animation> player. The script is a
+// few lines; the Lottie player itself loads only where a page has an animation.
+import Default from '@astrojs/starlight/components/MarkdownContent.astro';
+---
+
+<Default><slot /></Default>
+
+<script>
+	if (document.querySelector('guide-animation')) import('../../scripts/guide-animation');
+</script>

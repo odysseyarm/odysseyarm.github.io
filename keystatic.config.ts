@@ -5,6 +5,8 @@
 // When you add a field here, also read it where the page renders it (see
 // src/lib/site.ts for the singletons and src/content.config.ts for collections).
 import { collection, config, fields, singleton } from '@keystatic/core';
+import { block } from '@keystatic/core/content-components';
+import animations from './src/data/animations.json' with { type: 'json' };
 
 // Images picked in the singletons (home page, etc.) land here. src/lib/images.ts
 // turns the stored path back into an optimized image.
@@ -58,12 +60,30 @@ const highlightList = (label: string) =>
 		{ label, itemLabel: (item) => item.fields.text.value || 'Item' },
 	);
 
-const markdownBody = (directory: string, publicPath: string) =>
+const markdownBody = (directory: string, publicPath: string, components = {}) =>
 	fields.markdoc({
 		label: 'Content',
 		extension: 'md',
 		options: { image: { directory, publicPath } },
+		components,
 	});
+
+// Animations a guide can show (insert it from the + menu). They are drawn in
+// code, in scripts/animations, and src/lib/markdown-animations.mjs turns the
+// saved tag into the player on the page.
+const guideComponents = {
+	animation: block({
+		label: 'Animation',
+		description: 'An animated drawing from the guide animations',
+		schema: {
+			name: fields.select({
+				label: 'Animation',
+				options: animations.map((a) => ({ label: `${a.name}: ${a.caption}`, value: a.name })),
+				defaultValue: animations[0].name,
+			}),
+		},
+	}),
+};
 
 // "Preview" button on each page in the editor. Every branch is deployed to its
 // own address by .github/workflows/site.yml (main included), so this opens the
@@ -410,7 +430,7 @@ export default config({
 					},
 					{ label: 'Menu' },
 				),
-				content: markdownBody('src/assets/guides', '../../../../assets/guides/'),
+				content: markdownBody('src/assets/guides', '../../../../assets/guides/', guideComponents),
 			},
 		}),
 	},

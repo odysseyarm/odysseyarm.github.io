@@ -18,7 +18,7 @@ Go to **https://odysseyarm.com/keystatic** and sign in with Keystatic Cloud.
 | The text on the downloads page | **Downloads page**. The download buttons themselves update automatically when a new Odyssey Desktop release is published. |
 | The menu, contact details, footer | **Site settings** |
 | News | **Blog posts**. Select *Draft* to save a post without publishing it. |
-| How-to guides for customers | **Product guides**. They appear on the help pages at `/docs`. |
+| How-to guides for customers | **Product guides**. They appear on the help pages at `/docs`. To add an animation, select **Animation** from the **+** menu and pick one. |
 
 When you select **Save** on the `main` branch, the change goes live in about
 two minutes.
@@ -57,6 +57,8 @@ The developer docs (`/developers`) are not edited here; see below.
 | `src/styles/site.css` | Type, buttons, spacing and the scroll reveal animation |
 | `src/lib/releases.ts` | Reads the Odyssey Desktop downloads from GitHub releases |
 | `public/_redirects` | Redirects, including old URLs from the previous site |
+| `scripts/animations/` | The guide animations, drawn in code (see below) |
+| `public/animations/`, `src/data/animations.json` | **Generated** by `npm run animations`: each animation and its still |
 
 ## Design notes
 
@@ -77,6 +79,26 @@ Words follow the writing rules in the odyssey repository's
 [`docs/design/writing.md`](https://github.com/odysseyarm/odyssey/blob/master/docs/design/writing.md).
 It covers site copy, guides and app text, and links the Nintendo, Apple,
 Microsoft and other pages each rule comes from.
+
+### Guide animations
+
+The animations in the product guides are [Lottie](https://airbnb.io/lottie/)
+files drawn in code, so they stay small, sharp at any size and easy to change.
+`scripts/animations/scenes.mjs` describes each one (shapes, timing and the
+text a screen reader reads), and `npm run animations` writes the Lottie JSON,
+a still SVG and `src/data/animations.json`. Commit all three after a change.
+
+In a guide, Keystatic saves an animation as `{% animation name="..." /%}` on a
+line of its own. `src/lib/markdown-animations.mjs` turns that into a figure
+that shows the still, and `src/scripts/guide-animation.ts` plays the animation
+over it once it scrolls near the screen. The Lottie player (lottie-web's light
+build, about 46 KB compressed) loads only on pages that have an animation.
+Visitors who ask for reduced motion, and browsers without JavaScript, see the
+still. Every animation has a pause button.
+
+Draw only what the product really looks like and does. Where we don't know
+yet, as with the dongle's update button, use dashed outlines and say so in
+the caption.
 
 ## Developing
 
