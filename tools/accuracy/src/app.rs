@@ -241,20 +241,17 @@ impl Calculator {
                 ui.label(RichText::new("Worst (1 in 100)").strong());
                 ui.end_row();
                 ui.label("Aim");
-                ui.label(format!("{:.2} MOA", s.aim_moa.mean));
-                ui.label(format!("{:.2} MOA", s.aim_moa.p99));
-                ui.end_row();
-                ui.label("Aim on the screen");
                 ui.label(format!(
-                    "{:.1} mm, {:.1} px at 4K",
-                    s.aim_mm.mean, s.aim_px_4k.mean
+                    "{:.2} MOA ({:.1} mm)",
+                    s.aim_moa.mean, s.aim_mm.mean
                 ));
-                ui.label(format!(
-                    "{:.1} mm, {:.1} px at 4K",
-                    s.aim_mm.p99, s.aim_px_4k.p99
-                ));
+                ui.label(format!("{:.2} MOA ({:.1} mm)", s.aim_moa.p99, s.aim_mm.p99));
                 ui.end_row();
-                ui.label("Position");
+                ui.label("Aim at 4K");
+                ui.label(format!("{:.1} px", s.aim_px_4k.mean));
+                ui.label(format!("{:.1} px", s.aim_px_4k.p99));
+                ui.end_row();
+                ui.label("3D position accuracy");
                 ui.label(format!(
                     "{:.1} cm ({:.2}%)",
                     s.position_mm.mean / 10.0,
