@@ -10,9 +10,9 @@ Zeroing makes the point on the screen match where you aim. Zero each tracker aft
 
 1. On the **Setup** page, under **3. Zero the tracker**, select **Zero tracker**.
 2. Use a stable shooting position.
-3. Select **Zero on next shot**. <!-- TODO: say where Zero on next shot sits once the app change that moves it out of Advanced settings is merged. -->
+3. Select **Zero on next shot**, the large button on the left, under the tracker list.
 4. Aim at the center of the target and fire.
-5. Aim at the center again and check that the red crosshair is on it.
+5. Aim at the center again and check that the red crosshair is on it. If it isn't, select **Zero again on next shot** and fire again.
 6. Select **Save zero**.
 
 The **Setup** page now shows **Zero saved**. If you leave before saving, Odyssey asks whether to keep the change.
@@ -21,7 +21,7 @@ While Odyssey waits for your shot, you can press Escape or select **Stop waiting
 
 ## Zero with the Z key
 
-If you'd rather not fire, you can zero with the Z key instead.
+If you'd rather not fire, you can zero with the Z key instead. The smaller **Zero without a shot (Z key)** button under **Zero on next shot** does the same.
 
 {% animation name="zero-tracker-key" /%}
 
@@ -38,6 +38,8 @@ Odyssey reads your aim a short time before each shot, so the recoil doesn't move
 2. Select **Try this delay** and fire a few shots.
 3. Select **Save delay** to keep it, or **Restore default** to go back.
 
-## Remove a zero
+## Undo or remove a zero
 
-If the tracker's aim is far off, its zero may be the cause. Select **Remove zero…**, then **Save zero** to keep it removed, and zero again.
+If the tracker's aim is far off, its zero may be the cause. Open **Advanced settings** and select **Remove zero…**, then **Save zero** to keep it removed, and zero again.
+
+To go back to the zero you last saved, open **Advanced settings** and select **Undo unsaved changes…**.
