@@ -4,14 +4,14 @@ description: Install firmware updates on trackers, dongles and marker boards, an
 sidebar:
   order: 7
 ---
-Odyssey Desktop comes with the latest firmware for each device. When a device needs an update, the **Devices** page shows **Update available** or **Needs update** on its row. To get newer firmware, update Odyssey Desktop from the [downloads page](/downloads/).
+Odyssey Desktop comes with the latest firmware for each device. When an update is available, the **Devices** page shows **Firmware update available** for that device. On the **Setup** page, a tracker that needs an update before you can use it shows **Needs update**. To get newer firmware, update Odyssey Desktop from the [downloads page](/downloads/).
 
 ## Update a tracker
 
 {% animation name="firmware-update" /%}
 
 1. Plug the tracker into the computer with its USB cable.
-2. Open **Devices** and find the tracker.
+2. Open **Devices** and open the tracker's **Advanced settings**.
 3. Select **Install update**.
 4. Leave the cable plugged in until Odyssey shows **Update complete**. The tracker restarts during the update, sometimes twice.
 
