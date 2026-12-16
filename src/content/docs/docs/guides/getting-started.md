@@ -19,7 +19,7 @@ To set up Odyssey, you need:
 4. Under **1. Calibrate the screen**, select **Calibrate screen**, then follow the onscreen steps. [Calibrate your screen](/docs/guides/calibrate-screen/) walks through each step.
 5. Under **2. Choose a tracker**, plug your tracker in with its USB cable, or select **Pair tracker** to pair it. Then select your tracker in the list. See [Connect a tracker](/docs/guides/connect-tracker/).
 6. Under **3. Zero the tracker**, select **Zero tracker**.
-7. Use a stable shooting position. Select **Zero on next shot**, aim at the center of the target and fire. Then aim at the center again. If the red crosshair is on the center, select **Save zero**. To zero without firing, aim and press the Z key instead. See [Zero your tracker](/docs/guides/zero-tracker/).
+7. Use a stable shooting position. Aim at the center of the target and fire. Then aim at the center again. If the red crosshair is on the center, select **Save zero**. If it isn't, fire again. To zero without firing, aim and press the Z key instead. See [Zero your tracker](/docs/guides/zero-tracker/).
 
 When setup is complete, you'll see **Zero saved** under step 3 on the **Setup** page. The point on the screen now follows where you aim.
 

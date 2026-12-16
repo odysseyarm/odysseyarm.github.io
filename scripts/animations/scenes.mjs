@@ -409,11 +409,10 @@ function zeroScreen(snap) {
 	];
 }
 
-/** Zeroing with a shot, the usual way. */
+/** Zeroing with a shot, the usual way: Keep zeroing on each shot is checked, so the shot zeroes. */
 const zeroTrackerShot = () => {
-	const button = [236, 318];
+	const box = [236, 318];
 	const flash = [352, 318];
-	const armed = 22;
 	const shot = 74;
 	const star = [];
 	for (let i = 0; i < 16; i++) {
@@ -423,8 +422,8 @@ const zeroTrackerShot = () => {
 	}
 	return {
 		name: 'zero-tracker-shot',
-		caption: 'Select Zero on next shot, aim at the center of the target and fire. The red crosshair moves to where you aim.',
-		alt: 'A target on the screen and a red crosshair off to one side. Zero on next shot is selected, a shot is fired, and the crosshair moves onto the center of the target.',
+		caption: 'With Keep zeroing on each shot checked, aim at the center of the target and fire. The red crosshair moves to where you aim.',
+		alt: 'A target on the screen and a red crosshair off to one side. Keep zeroing on each shot is checked, a shot is fired, and the crosshair moves onto the center of the target.',
 		w: W,
 		h: H,
 		fps: FPS,
@@ -434,19 +433,15 @@ const zeroTrackerShot = () => {
 			background(),
 			...zeroScreen(shot),
 			layer(
-				'zero on next shot',
+				'keep zeroing on each shot',
 				[
-					rect({ w: 132, h: 40, r: 8, fill: kf([armed - 2, C.ui, { hold: true }], [armed, C.accent, { hold: true }], [shot, C.accent, { hold: true }], [shot + 2, C.ui]) }),
-					circle({ x: -42, d: 18, stroke: kf([armed - 2, C.white, { hold: true }], [armed, C.black, { hold: true }], [shot, C.black, { hold: true }], [shot + 2, C.white]), sw: 2.5 }),
-					circle({ x: -42, d: 5, fill: kf([armed - 2, C.white, { hold: true }], [armed, C.black, { hold: true }], [shot, C.black, { hold: true }], [shot + 2, C.white]) }),
-					rect({ x: 14, y: 0, w: 66, h: 6, r: 3, fill: kf([armed - 2, C.muted, { hold: true }], [armed, '#3d2a12', { hold: true }], [shot, '#3d2a12', { hold: true }], [shot + 2, C.muted]) }),
+					rect({ x: -46, w: 24, h: 24, r: 5, fill: C.accent }),
+					path({ pts: [[-53, 0], [-48, 5], [-39, -5]], stroke: C.black, sw: 3 }),
+					rect({ x: 16, y: -5, w: 88, h: 6, r: 3, fill: C.muted }),
+					rect({ x: 6, y: 7, w: 68, h: 4, r: 2, fill: C.line }),
 				],
-				{
-					p: button,
-					s: kf([armed - 3, 100], [armed, 92], [armed + 8, 92], [armed + 12, 100], [shot - 16, 100], [shot - 8, 104], [shot, 100]),
-				},
+				{ p: box, s: kf([shot - 16, 100], [shot - 8, 104], [shot, 100]) },
 			),
-			pressRing('press', button, armed),
 			layer('shot', [path({ pts: star, closed: true, fill: C.accent }), circle({ d: 14, fill: C.white })], {
 				p: flash,
 				s: kf([shot, 40, { ease: 'out' }], [shot + 5, 115], [shot + 14, 90]),

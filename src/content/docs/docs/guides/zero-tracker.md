@@ -8,20 +8,18 @@ Zeroing makes the point on the screen match where you aim. Zero each tracker aft
 
 {% animation name="zero-tracker-shot" /%}
 
-1. On the **Setup** page, under **3. Zero the tracker**, select **Zero tracker**.
+1. On the **Setup** page, under **3. Zero the tracker**, select **Zero tracker**. In the Zero window, **Keep zeroing on each shot** is checked.
 2. Use a stable shooting position.
-3. Select **Zero on next shot**, the large button on the left, under the tracker list.
-4. Aim at the center of the target and fire.
-5. Aim at the center again and check that the red crosshair is on it. If it isn't, select **Zero again on next shot** and fire again.
-6. Select **Save zero**.
+3. Aim at the center of the target and fire.
+4. Aim at the center again. If the red crosshair is on the center, select **Save zero**. If it isn't, fire again. Each shot replaces the unsaved zero.
 
-The **Setup** page now shows **Zero saved**. If you leave before saving, Odyssey asks whether to keep the change.
+The **Setup** page now shows **Zero saved**.
 
-While Odyssey waits for your shot, you can press Escape or select **Stop waiting** to cancel. The zero stays as it was.
+While **Keep zeroing on each shot** is checked, a shot after you save makes a new unsaved zero, and Odyssey asks whether to leave without saving when you close the window. To fire without changing the zero, uncheck it. It's checked again each time you open the Zero window.
 
 ## Zero with the Z key
 
-If you'd rather not fire, you can zero with the Z key instead. The smaller **Zero without a shot (Z key)** button under **Zero on next shot** does the same.
+If you'd rather not fire, you can zero with the Z key instead. The **Zero without a shot (Z key)** button, under **Keep zeroing on each shot**, does the same.
 
 {% animation name="zero-tracker-key" /%}
 

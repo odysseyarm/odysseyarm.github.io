@@ -36,8 +36,8 @@
 	},
 	{
 		"name": "zero-tracker-shot",
-		"alt": "A target on the screen and a red crosshair off to one side. Zero on next shot is selected, a shot is fired, and the crosshair moves onto the center of the target.",
-		"caption": "Select Zero on next shot, aim at the center of the target and fire. The red crosshair moves to where you aim.",
+		"alt": "A target on the screen and a red crosshair off to one side. Keep zeroing on each shot is checked, a shot is fired, and the crosshair moves onto the center of the target.",
+		"caption": "With Keep zeroing on each shot checked, aim at the center of the target and fire. The red crosshair moves to where you aim.",
 		"width": 640,
 		"height": 360
 	},
