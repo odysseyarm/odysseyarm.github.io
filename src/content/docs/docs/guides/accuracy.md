@@ -33,10 +33,10 @@ The calculator below runs the simulation behind every figure on this page. It fi
 
 Five things move the aim and the position:
 
-- **Marker spots.** The tracker's camera finds the center of each marker's spot to about a tenth of a pixel. One pixel of the tracker's camera spans about 17 MOA, so this noise is the largest share of the aim error, about 0.5 MOA on average.
-- **The tracker's own calibration.** Each tracker stores a calibration of its camera's lens. A small error in that calibration shifts the aim. Zeroing cancels it where you zero, so it shows up when you stand somewhere else or aim far from the center. It is also most of the position error on a TV.
-- **The screen's size.** On a TV, Odyssey Desktop uses the size the TV reports, usually to the millimeter. A projector can't report a size, so the depth camera measures the screen, to within 1% at 2 m and 2% at 4 m. A size error scales every position but doesn't move the aim.
-- **The markers' positions.** The depth camera locates each marker to a fraction of a millimeter. Marker errors move both the aim and the position a little.
+- **Marker spots.** The tracker's camera finds the center of each marker's spot to about a tenth of a pixel, and the tracker's filter smooths what is left. One pixel of the tracker's camera spans about 17 MOA, so this noise is the largest share of the aim error, about 0.5 MOA on average. It sets the position precision, but it doesn't shift the position on average.
+- **The tracker's own calibration.** Each tracker stores a calibration of its camera's lens. A small error in that calibration shifts the aim. Zeroing cancels it where you zero, so it shows up when you stand somewhere else or aim far from the center. On a 65-inch TV at 15 ft (4.6 m), it moves the position about 1 cm on average.
+- **The screen's size.** On a TV, Odyssey Desktop uses the size the TV reports, usually to the millimeter. A projector can't report a size, so the depth camera measures the screen, to within 1% at 2 m and 2% at 4 m. A size error scales every position but doesn't move the aim. On a 120-inch projection screen at 15 ft (4.6 m), it moves the position about 3 cm on average.
+- **The markers' positions.** The depth camera locates each marker to a fraction of a millimeter. Marker errors move the aim about 0.15 MOA on average, and on a TV they move the position about 1 cm at 15 ft (4.6 m).
 - **A projection screen's ripples.** No projection screen is perfectly flat. Calibration fits a flat surface to it, so where the surface bulges forward or sags back, the picture sits slightly off that surface. You and the projector see the picture from different angles, so the farther you stand to one side, the more the ripple moves your aim. On a tensioned screen within 2 mm of flat, ripples add up to about 0.6 MOA at 10 ft (3 m) for shooters up to 30° to the side.
 
 ## Position precision and accuracy
@@ -47,7 +47,7 @@ Five things move the aim and the position:
 
 Precision is better on a larger screen, because the markers around it are farther apart and the tracker sees small changes in distance more clearly. Precision gets worse quickly with distance: at twice the distance, the position jitters about four times as much. The tracker's gyroscope and accelerometer tell a small turn apart from a small step, which keeps the position steady from side to side as well.
 
-On a TV, accuracy comes mostly from the tracker's own calibration. On a projection screen, it comes mostly from the depth camera's measurement of the screen. That error acts like a ruler that is slightly too long or too short: every position is off by the same fraction of your distance from the screen.
+On a TV, the screen's calibration and the tracker's own calibration share the position error about equally, and the marker positions take the larger share as you move back. On a projection screen, the depth camera's measurement of the screen's size takes most of it. That error acts like a ruler that is slightly too long or too short: every position is off by the same fraction of your distance from the screen.
 
 Positions are steady to a few millimeters toward the screen, so movement, stance, and follow-through are tracked closely, even when the absolute position is off by a few centimeters. Neither figure changes where your shots land on the screen.
 
