@@ -1,0 +1,164 @@
+[
+  {
+    "distance": "10 ft (3.0 m)",
+    "id": "hdtv-65-10",
+    "screen": "65-inch HDTV",
+    "summary": {
+      "aim_mm": {
+        "mean": 0.5323,
+        "p99": 1.5437
+      },
+      "aim_moa": {
+        "mean": 0.5759,
+        "p99": 1.6134
+      },
+      "aim_px_4k": {
+        "mean": 1.4205,
+        "p99": 4.1194
+      },
+      "jitter_mm": 13.4182,
+      "jitter_range_mm": 1.5134,
+      "lost": 0.0,
+      "position_mm": {
+        "mean": 10.2969,
+        "p99": 27.3805
+      },
+      "trials": 20000
+    }
+  },
+  {
+    "distance": "15 ft (4.6 m)",
+    "id": "hdtv-65-15",
+    "screen": "65-inch HDTV",
+    "summary": {
+      "aim_mm": {
+        "mean": 0.7294,
+        "p99": 2.0364
+      },
+      "aim_moa": {
+        "mean": 0.5311,
+        "p99": 1.4674
+      },
+      "aim_px_4k": {
+        "mean": 1.9464,
+        "p99": 5.4342
+      },
+      "jitter_mm": 38.3974,
+      "jitter_range_mm": 3.6168,
+      "lost": 0.0,
+      "position_mm": {
+        "mean": 16.4098,
+        "p99": 48.1876
+      },
+      "trials": 20000
+    }
+  },
+  {
+    "distance": "20 ft (6.1 m)",
+    "id": "hdtv-65-20",
+    "screen": "65-inch HDTV",
+    "summary": {
+      "aim_mm": {
+        "mean": 0.9446,
+        "p99": 2.6249
+      },
+      "aim_moa": {
+        "mean": 0.5176,
+        "p99": 1.4161
+      },
+      "aim_px_4k": {
+        "mean": 2.5208,
+        "p99": 7.0046
+      },
+      "jitter_mm": 81.1823,
+      "jitter_range_mm": 6.7704,
+      "lost": 0.0,
+      "position_mm": {
+        "mean": 23.2824,
+        "p99": 76.2847
+      },
+      "trials": 20000
+    }
+  },
+  {
+    "distance": "10 ft (3.0 m)",
+    "id": "projection-120-10",
+    "screen": "120-inch projection screen",
+    "summary": {
+      "aim_mm": {
+        "mean": 0.7086,
+        "p99": 2.4312
+      },
+      "aim_moa": {
+        "mean": 0.7358,
+        "p99": 2.3103
+      },
+      "aim_px_4k": {
+        "mean": 1.0242,
+        "p99": 3.5142
+      },
+      "jitter_mm": 4.9266,
+      "jitter_range_mm": 0.7259,
+      "lost": 0.0,
+      "position_mm": {
+        "mean": 22.9747,
+        "p99": 48.4604
+      },
+      "trials": 20000
+    }
+  },
+  {
+    "distance": "15 ft (4.6 m)",
+    "id": "projection-120-15",
+    "screen": "120-inch projection screen",
+    "summary": {
+      "aim_mm": {
+        "mean": 0.8108,
+        "p99": 2.3547
+      },
+      "aim_moa": {
+        "mean": 0.5795,
+        "p99": 1.597
+      },
+      "aim_px_4k": {
+        "mean": 1.172,
+        "p99": 3.4036
+      },
+      "jitter_mm": 14.3999,
+      "jitter_range_mm": 1.7775,
+      "lost": 0.0,
+      "position_mm": {
+        "mean": 33.9262,
+        "p99": 72.4115
+      },
+      "trials": 20000
+    }
+  },
+  {
+    "distance": "20 ft (6.1 m)",
+    "id": "projection-120-20",
+    "screen": "120-inch projection screen",
+    "summary": {
+      "aim_mm": {
+        "mean": 0.9909,
+        "p99": 2.7975
+      },
+      "aim_moa": {
+        "mean": 0.5371,
+        "p99": 1.4757
+      },
+      "aim_px_4k": {
+        "mean": 1.4324,
+        "p99": 4.0437
+      },
+      "jitter_mm": 30.4889,
+      "jitter_range_mm": 3.3192,
+      "lost": 0.0,
+      "position_mm": {
+        "mean": 44.9041,
+        "p99": 96.6095
+      },
+      "trials": 20000
+    }
+  }
+]

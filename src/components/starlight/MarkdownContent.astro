@@ -1,6 +1,7 @@
 ---
-// Starlight's page content, plus the <guide-animation> player. The script is a
-// few lines; the Lottie player itself loads only where a page has an animation.
+// Starlight's page content, plus the <guide-animation> player and the accuracy
+// calculator. Each script is a few lines; the Lottie player and the calculator
+// load only on pages that have them.
 import Default from '@astrojs/starlight/components/MarkdownContent.astro';
 ---
 
@@ -8,4 +9,5 @@ import Default from '@astrojs/starlight/components/MarkdownContent.astro';
 
 <script>
 	if (document.querySelector('guide-animation')) import('../../scripts/guide-animation');
+	if (document.querySelector('.accuracy-calculator')) import('../../scripts/accuracy-calculator');
 </script>

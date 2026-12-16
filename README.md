@@ -59,6 +59,8 @@ The developer docs (`/developers`) are not edited here; see below.
 | `public/_redirects` | Redirects, including old URLs from the previous site |
 | `scripts/animations/` | The guide animations, drawn in code (see below) |
 | `public/animations/`, `src/data/animations.json` | **Generated** by `npm run animations`: each animation and its still |
+| `tools/accuracy/` | The accuracy model and calculator, in Rust with egui (see below) |
+| `public/accuracy/`, `src/data/accuracy.json` | **Generated** by `npm run build-accuracy`: the calculator, and the accuracy table's figures |
 
 ## Design notes
 
@@ -99,6 +101,23 @@ still. Every animation has a pause button.
 Draw only what the product really looks like and does. Where we don't know
 yet, as with the marker board's button, use dashed outlines and say so in
 the caption.
+
+### Accuracy calculator
+
+The accuracy guide's table and calculator run one model, in `tools/accuracy/`:
+a Monte Carlo simulation of the tracker's pose solve with calibration,
+centroid, and screen errors. The calculator is an egui app compiled to
+WebAssembly. In a guide, Keystatic saves the blocks as
+`{% accuracy-calculator /%}` and `{% accuracy-table /%}`.
+`src/lib/markdown-accuracy.mjs` turns them into a canvas and a table, and
+`src/scripts/accuracy-calculator.ts` loads the calculator (about 1.8 MB
+compressed) only when the canvas scrolls near the screen.
+
+`npm run build-accuracy` builds the calculator into `public/accuracy/` and
+writes the table's figures to `src/data/accuracy.json`. Commit the JSON after
+a model change. It needs Rust with the `wasm32-unknown-unknown` target and
+the `wasm-bindgen` CLI at the version `tools/accuracy/Cargo.toml` pins. CI
+builds both and fails when the committed JSON doesn't match the model.
 
 ## Developing
 

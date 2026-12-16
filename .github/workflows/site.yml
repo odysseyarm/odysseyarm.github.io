@@ -59,6 +59,17 @@ jobs:
 
       - run: npm ci
 
+      - name: Install Rust for the accuracy calculator
+        run: rustup target add wasm32-unknown-unknown
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: wasm-bindgen@0.2.127
+      - name: Build the accuracy calculator
+        # The guide's table is committed, so a model change must come with a new table.
+        run: |
+          npm run build-accuracy
+          git diff --exit-code src/data/accuracy.json
+
       - name: Label preview builds
         if: env.IS_PRODUCTION != 'true'
         env:
