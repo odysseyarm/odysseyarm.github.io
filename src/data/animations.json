@@ -1,8 +1,15 @@
 [
 	{
 		"name": "marker-placement",
-		"alt": "A TV with three markers along its top edge and three along its bottom edge, at one fifth, half and four fifths of its width.",
-		"caption": "Three markers along the top edge and three along the bottom edge, at one fifth, half and four fifths of the screen's width.",
+		"alt": "A TV with three markers along its top edge and three along its bottom edge, at one fifth, half and four fifths of its width. The markers start all turned the same way, then turn so that in each row a different side faces the screen.",
+		"caption": "Three markers along the top edge and three along the bottom edge, at one fifth, half and four fifths of the screen's width. In each row, turn the markers so a different side faces the screen.",
+		"width": 640,
+		"height": 360
+	},
+	{
+		"name": "marker-placement-sides",
+		"alt": "A TV on a table with three markers along its top edge and three along its bottom edge. The bottom markers reflect off the table top, so they move: one to the middle of the left edge and two to the right edge.",
+		"caption": "When markers along the bottom edge get blocked or reflect off the table, move them: one on the left edge and two on the right edge, with the top three where they were. The two on the right face the screen with different sides.",
 		"width": 640,
 		"height": 360
 	},
@@ -43,7 +50,7 @@
 	},
 	{
 		"name": "marker-board-power",
-		"alt": "A marker board with its markers off and a yellow light. A press of the button turns the markers on and the light green. Another press turns the markers off and the light yellow again.",
+		"alt": "A marker board, a long black bar with four cable slots along one side, with its markers off and a yellow light. A press of the button turns the markers on and the light green. Another press turns the markers off and the light yellow again.",
 		"caption": "The board starts with the markers off and its light yellow. Press the button to turn the markers on, and the light turns green. Press it again to turn them off. The button and light positions are drawn for illustration.",
 		"width": 640,
 		"height": 360
@@ -56,9 +63,16 @@
 		"height": 360
 	},
 	{
-		"name": "dongle-recovery",
-		"alt": "Placeholder drawing. A finger holds the dongle's update button while the dongle is plugged into the computer, and lets go once it is in. The dongle's real shape and button position are not shown.",
-		"caption": "Placeholder drawing: the dongle's shape and the position of its button are not confirmed. Hold the button while you plug the dongle in, then let go.",
+		"name": "dongle-recovery-laird",
+		"alt": "The Laird dongle, a black stick with a pinhole near its far end, plugged into the computer. A paperclip presses the pinhole and lifts away, and the dongle's small blue light starts fading in and out.",
+		"caption": "Laird dongle: leave it plugged in and press and release the pinhole with a paperclip. Its blue light fades in and out while it is in update mode.",
+		"width": 640,
+		"height": 360
+	},
+	{
+		"name": "dongle-recovery-fanstel",
+		"alt": "The Fanstel dongle, a black block with a USB plug at one end, unplugged and with its cover off. A finger holds the small button on the board inside while the dongle is plugged into the computer, then lets go, and a red light on the board turns on.",
+		"caption": "Fanstel dongle: its update button is on the board inside the case. Hold the button while you plug the dongle in, then let go. Its red light stays on while it is in update mode.",
 		"width": 640,
 		"height": 360
 	}

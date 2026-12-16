@@ -8,13 +8,27 @@ The tracker finds the screen by its six infrared markers. Put them around the sc
 
 ## Place the markers
 
-Most setups put three markers along the top edge of the screen and three along the bottom edge, just outside the picture.
+The most common layout puts three markers along the top edge of the screen and three along the bottom edge, just outside the picture.
 
 {% animation name="marker-placement" /%}
 
 1. Put one marker above the top edge in the middle, and one above the top edge a fifth of the way in from each side.
 2. Put the other three below the bottom edge, in line with the top three.
-3. Fix each marker in place. If a marker moves after you calibrate, calibrate the screen again.
+3. Turn the markers so that no two in the same row have the same numbered side against the screen's edge. See [Turn each marker differently](#turn-each-marker-differently).
+4. Fix each marker in place. If a marker moves after you calibrate, calibrate the screen again.
+
+### If the bottom edge doesn't work
+
+Markers along the bottom edge often get blocked by a stand, a soundbar or the players, and a table or floor below the screen can reflect them. A reflection looks like one more marker to the camera. If that happens, keep the top three where they are and move the bottom three to the sides of the screen.
+
+{% animation name="marker-placement-sides" /%}
+
+1. Put one marker beside the left edge, halfway down.
+2. Put two markers beside the right edge, one a little above the middle and one a little below it. Turn them so they have different numbered sides against the edge.
+
+### Turn each marker differently
+
+Each marker's sides are numbered, and its light sits off-centre, so a marker looks different depending on which side faces the screen. Odyssey needs that variety. Markers in a row along the same edge must not all have the same numbered side against the edge. Turn each one so a different side faces the screen.
 
 Other layouts work too, as long as they follow these rules:
 

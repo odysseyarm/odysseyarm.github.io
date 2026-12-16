@@ -97,7 +97,7 @@ Visitors who ask for reduced motion, and browsers without JavaScript, see the
 still. Every animation has a pause button.
 
 Draw only what the product really looks like and does. Where we don't know
-yet, as with the dongle's update button, use dashed outlines and say so in
+yet, as with the marker board's button, use dashed outlines and say so in
 the caption.
 
 ## Developing

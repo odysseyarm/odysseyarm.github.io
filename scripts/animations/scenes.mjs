@@ -1,8 +1,9 @@
 // The animations on the setup and usage guides. Each scene is drawn from the
 // product itself: marker positions from the calibration wizard's reference
 // pattern, light timings from the tracker firmware, button presses from the
-// Odyssey app. Shapes whose real look we have not confirmed are drawn with
-// dashed outlines, and their captions say so.
+// Odyssey app, and the hardware's real shapes. Shapes whose
+// real look we have not confirmed are drawn with dashed outlines, and their
+// captions say so.
 
 import { circle, ellipse, kf, layer, path, rect } from './lib.mjs';
 
@@ -79,14 +80,20 @@ function markerSpots({ x, y, w, h }, gap = 19) {
 	return [0.2, 0.5, 0.8].flatMap((f) => [[x - w / 2 + f * w, top], [x - w / 2 + f * w, bottom]]).sort((a, b) => a[1] - b[1] || a[0] - b[0]);
 }
 
-/** One marker pad, and its light as a separate layer so it can switch on. */
-function marker(name, [x, y], { s, on = 0 } = {}) {
+/**
+ * One marker: a rounded box 56 by 41 mm
+ * whose light sits off-centre, 22 mm from one long side's end and 15 mm from
+ * the other side. Its light is a separate layer so it can switch on. `r` turns
+ * the marker, and the light turns with it.
+ */
+const MARKER = { w: 24, h: 18, led: [24 * (22 / 56 - 0.5), 18 * (15 / 41 - 0.5)] };
+function marker(name, at, { s, on = 0, r = 0 } = {}) {
 	return [
-		layer(`${name} pad`, [rect({ w: 14, h: 14, r: 2, fill: '#111111', stroke: C.muted, sw: 1.5 })], { p: [x, y], s }),
+		layer(`${name} pad`, [rect({ w: MARKER.w, h: MARKER.h, r: 4, fill: '#111111', stroke: C.muted, sw: 1.5 }), circle({ x: MARKER.led[0], y: MARKER.led[1], d: 6, fill: '#2a2828' })], { p: at, s, r }),
 		layer(
 			`${name} light`,
-			[circle({ d: 30, fill: C.accent, fo: 22 }), circle({ d: 9, fill: C.accent })],
-			{ p: [x, y], o: on },
+			[circle({ x: MARKER.led[0], y: MARKER.led[1], d: 30, fill: C.accent, fo: 22 }), circle({ x: MARKER.led[0], y: MARKER.led[1], d: 9, fill: C.accent })],
+			{ p: at, o: on, r },
 		),
 	];
 }
@@ -116,15 +123,38 @@ function tracker(name, { x, y, w = 110, h = 34, s }) {
 	);
 }
 
+/**
+ * The Laird (Ezurio) BL654 USB dongle seen from its logo side: a black stick
+ * with a USB-A plug, ridges on the rounded far end, and a reset pinhole with
+ * a small light window next to it. Origin is the tip of the plug.
+ */
+function lairdShapes({ led = C.off } = {}) {
+	const shapes = [
+		rect({ x: 9, y: 0, w: 18, h: 12, r: 1, fill: '#9a9595' }),
+		rect({ x: 56, y: 0, w: 80, h: 22, r: 4, fill: '#121212', stroke: C.line, sw: 1.5 }),
+		rect({ x: 88, y: 0, w: 24, h: 22, r: 10, fill: '#121212', stroke: C.line, sw: 1.5 }),
+		rect({ x: 44, y: 0, w: 24, h: 5, r: 2, fill: '#3d3b3b' }),
+		circle({ x: 72, y: 0, d: 4, fill: '#000000', stroke: '#4a4747', sw: 1 }),
+		ellipse({ x: 80, y: 0, w: 6, h: 4, fill: led }),
+	];
+	for (const rx of [88, 92, 96]) shapes.push(path({ pts: [[rx, -7], [rx, 7]], stroke: '#2c2a2a', sw: 1.5 }));
+	return shapes;
+}
+
+/**
+ * The Fanstel USB840F dongle: a black block with the USB-A plug out of one
+ * short end. Origin is the tip of the plug.
+ */
+function fanstelShapes() {
+	return [
+		rect({ x: 9, y: 0, w: 18, h: 12, r: 1, fill: '#9a9595' }),
+		rect({ x: 68, y: 0, w: 100, h: 42, r: 5, fill: '#121212', stroke: C.line, sw: 1.5 }),
+	];
+}
+
+/** The dongle Odyssey ships, the Fanstel. */
 function dongle(name, { x, y, p, o, s }) {
-	return layer(
-		name,
-		[
-			rect({ x: -12, y: 0, w: 18, h: 12, r: 1, fill: '#9a9595' }),
-			rect({ x: 16, y: 0, w: 42, h: 18, r: 5, fill: C.body, stroke: C.line, sw: 1.5 }),
-		],
-		{ p: p ?? [x, y], o, s },
-	);
+	return layer(name, fanstelShapes(), { p: p ?? [x, y], o, s });
 }
 
 /** Bezier cable from a to b, sagging by `sag`. */
@@ -157,30 +187,33 @@ function pressRing(name, [x, y], at) {
 
 const screenBox = { x: 320, y: 168, w: 400, h: 225 };
 
+/** How each marker is turned, in the order of markerSpots: top row left to right, then bottom row. */
+const placementTurns = [0, 90, 180, 270, 0, 90];
+
 const markerPlacement = () => {
 	const spots = markerSpots(screenBox);
-	const order = [0, 1, 2, 3, 4, 5];
 	return {
 		name: 'marker-placement',
-		caption: "Three markers along the top edge and three along the bottom edge, at one fifth, half and four fifths of the screen's width.",
-		alt: 'A TV with three markers along its top edge and three along its bottom edge, at one fifth, half and four fifths of its width.',
+		caption: "Three markers along the top edge and three along the bottom edge, at one fifth, half and four fifths of the screen's width. In each row, turn the markers so a different side faces the screen.",
+		alt: 'A TV with three markers along its top edge and three along its bottom edge, at one fifth, half and four fifths of its width. The markers start all turned the same way, then turn so that in each row a different side faces the screen.',
 		w: W,
 		h: H,
 		fps: FPS,
-		frames: 180,
-		poster: 150,
+		frames: 210,
+		poster: 190,
 		layers: [
 			background(),
 			...tv('tv', screenBox),
-			...order.flatMap((i) =>
-				marker(`marker ${i + 1}`, spots[i], {
+			...spots.flatMap((spot, i) =>
+				marker(`marker ${i + 1}`, spot, {
 					s: popIn(12 + i * 9),
-					on: steps([0, 0], [80 + i * 3, 100], [180, 100]),
+					r: kf([0, 0], [80 + i * 4, 0, { ease: 'inOut' }], [100 + i * 4, placementTurns[i]], [210, placementTurns[i]]),
+					on: steps([0, 0], [130 + i * 3, 100], [210, 100]),
 				}),
 			),
 			layer('top row', [path({ pts: [[spots[0][0] - 30, spots[0][1]], [spots[2][0] + 30, spots[2][1]]], stroke: C.white, sw: 1.5, dash: [5, 6], so: 70 })], {
-				o: kf([110, 0], [122, 100]),
-				ip: 110,
+				o: kf([150, 0], [162, 100]),
+				ip: 150,
 			}),
 		],
 	};
@@ -233,7 +266,7 @@ const markerView = () => {
 };
 
 const pairTracker = () => {
-	const lap = { x: 250, y: 160, w: 240, h: 150 };
+	const lap = { x: 275, y: 160, w: 240, h: 150 };
 	const rows = [lap.y - 30, lap.y + 30];
 	const button = (y) => [lap.x + 75, y];
 	const plugY = lap.y + lap.h / 2 + 16;
@@ -251,8 +284,9 @@ const pairTracker = () => {
 		);
 		layers.push(pressRing(`press ${i}`, button(y), press));
 	});
-	// Mirrored so it plugs into the left side.
-	layers.push(dongle('dongle', { p: kf([0, [port[0] - 12, plugY]], [195, [port[0] - 12, plugY], { ease: 'inOut' }], [207, [port[0] - 42, plugY]], [220, [port[0] - 42, plugY]], [232, [port[0] - 12, plugY]]), s: [-100, 100] }));
+	// Mirrored so it plugs into the left side, and drawn smaller to fit beside the laptop.
+	const tip = port[0] + 4;
+	layers.push(dongle('dongle', { p: kf([0, [tip, plugY]], [195, [tip, plugY], { ease: 'inOut' }], [207, [tip - 20, plugY]], [220, [tip - 20, plugY]], [232, [tip, plugY]]), s: [-75, 75] }));
 	const trk = [535, 215];
 	layers.push(cable('tracker cable', [lap.x + 164, plugY], [trk[0] - 55, trk[1]], { sag: 60 }));
 	layers.push(layer('tracker plug', [rect({ w: 18, h: 12, r: 1, fill: '#9a9595' })], { p: [lap.x + 164, plugY] }));
@@ -264,7 +298,7 @@ const pairTracker = () => {
 				`signal ${i}`,
 				[circle({ d: 170, stroke: C.accent, sw: 3 })],
 				{
-					p: [port[0] - 30, plugY],
+					p: [port[0] - 50, plugY],
 					s: kf([start, 8, { ease: 'out' }], [start + 50, 100]),
 					o: kf([start, 100], [start + 50, 0]),
 					ip: start,
@@ -302,7 +336,7 @@ const calibrateScreen = () => {
 		layers.push(layer(`dots ${row}`, dots, { o: kf([44 + row * 4, 0], [50 + row * 4, 100], [150, 100], [158, 0]), ip: 44, op: 160 }));
 	}
 	markerSpots(box, 19).forEach((spot, i) => {
-		layers.push(...marker(`marker ${i + 1}`, spot, { on: kf([170 + i * 3, 0], [176 + i * 3, 100]) }));
+		layers.push(...marker(`marker ${i + 1}`, spot, { r: placementTurns[i], on: kf([170 + i * 3, 0], [176 + i * 3, 100]) }));
 	});
 	// Viewfinder corners: the camera sees the whole screen and the markers.
 	const fx = box.w / 2 + 30;
@@ -446,32 +480,43 @@ const trackerLight = () => {
 	};
 };
 
-/** The marker board's power button cycling Auto, On, Off. */
+/**
+ * The marker board's power button turning the markers on and off. The board
+ * is seen from the lid: a bar 106 by
+ * 34 mm with four numbered cable slots along one long side, a notch near one
+ * end of the other side, and the USB port in that end. Where the button and
+ * light are is not settled yet, so they stay dashed.
+ */
 const markerBoardPower = () => {
-	const board = [320, 120];
-	const led = [board[0] + 70, board[1]];
-	const button = [board[0] + 112, board[1]];
-	const pads = [140, 212, 284, 356, 428, 500].map((x) => [x, 285]);
+	const board = { x: 320, y: 118, w: 330, h: 106 };
+	const left = board.x - board.w / 2;
+	const top = board.y - board.h / 2;
+	const bottom = board.y + board.h / 2;
+	const led = [left + board.w - 58, board.y - 14];
+	const button = [left + board.w - 58, board.y + 18];
+	const pads = [140, 212, 284, 356, 428, 500].map((x) => [x, 290]);
 	// Off (yellow) 0-80, press: on (green) 80-180, press: off (yellow) 180-240.
 	const ledColor = kf([0, C.yellow, { hold: true }], [80, C.green, { hold: true }], [180, C.yellow, { hold: true }], [240, C.yellow]);
 	const markersOn = steps([0, 0], [80, 100], [180, 0], [240, 0]);
+	const slots = [0.103, 0.34, 0.577, 0.814].map((f) => rect({ x: left + f * board.w, y: bottom - 5, w: 24, h: 10, fill: C.bg }));
 	const layers = [background()];
-	pads.forEach((pad, i) => layers.push(cable(`cable ${i}`, [board[0] - 100 + i * 40, board[1] + 22], [pad[0], pad[1] - 8], { sag: 20, sw: 3 })));
 	layers.push(
 		layer('board', [
-			rect({ x: board[0], y: board[1], w: 300, h: 56, r: 10, fill: C.black, stroke: C.line, sw: 1.5 }),
-			rect({ x: board[0] - 60, y: board[1], w: 110, h: 8, r: 4, fill: '#2a2828' }),
+			rect({ x: board.x, y: board.y, w: board.w, h: board.h, r: 10, fill: C.black, stroke: C.line, sw: 1.5 }),
+			...slots,
+			rect({ x: left + 0.905 * board.w, y: top + 4, w: 30, h: 8, fill: C.bg }),
+			rect({ x: board.x - 40, y: board.y, w: 140, h: 16, r: 4, fill: '#2a2828' }),
 			circle({ x: button[0], y: button[1], d: 24, fill: '#2a2828', stroke: C.muted, sw: 2, dash: [4, 3] }),
-			circle({ x: led[0], y: led[1], d: 12, fill: C.off }),
+			circle({ x: led[0], y: led[1], d: 12, fill: C.off, stroke: C.muted, sw: 1.5, dash: [3, 3] }),
 		]),
 	);
 	layers.push(layer('light', [circle({ d: 34, fill: ledColor, fo: 30 }), circle({ d: 12, fill: ledColor })], { p: led }));
-	pads.forEach((pad, i) => layers.push(...marker(`marker ${i + 1}`, pad, { on: markersOn })));
+	pads.forEach((pad, i) => layers.push(...marker(`marker ${i + 1}`, pad, { r: [0, 90, 180, 270, 0, 90][i], on: markersOn })));
 	[80, 180].forEach((t, i) => layers.push(pressRing(`press ${i}`, button, t - 4)));
 	return {
 		name: 'marker-board-power',
 		caption: 'The board starts with the markers off and its light yellow. Press the button to turn the markers on, and the light turns green. Press it again to turn them off. The button and light positions are drawn for illustration.',
-		alt: 'A marker board with its markers off and a yellow light. A press of the button turns the markers on and the light green. Another press turns the markers off and the light yellow again.',
+		alt: 'A marker board, a long black bar with four cable slots along one side, with its markers off and a yellow light. A press of the button turns the markers on and the light green. Another press turns the markers off and the light yellow again.',
 		w: W,
 		h: H,
 		fps: FPS,
@@ -517,48 +562,171 @@ const firmwareUpdate = () => {
 	};
 };
 
-/** Placeholder: holding a dongle's update button while plugging it in. */
-const dongleRecovery = () => {
-	const lap = { x: 210, y: 150, w: 240, h: 150 };
-	const plugY = lap.y + lap.h / 2 + 16;
-	const port = lap.x + 155;
-	const dx = 0;
-	const travel = kf([20, [port + 110, plugY], { ease: 'inOut' }], [80, [port + 12, plugY]], [180, [port + 12, plugY]]);
+/** How much bigger the dongle is drawn in the recovery scenes, so its details show. */
+const K = 1.7;
+const recoveryLaptop = { x: 160, y: 140, w: 200, h: 125 };
+/** Where the plug's tip sits when the dongle is in the laptop's port. */
+const recoveryTip = [recoveryLaptop.x + 131, recoveryLaptop.y + recoveryLaptop.h / 2 + 16];
+
+/** Laird dongle: stays plugged in while a pin presses the reset pinhole. */
+const dongleRecoveryLaird = () => {
+	const lap = recoveryLaptop;
+	const [tx, ty] = recoveryTip;
+	const hole = [tx + 72 * K, ty];
+	const led = [tx + 80 * K, ty];
+	// Bootloader mode fades the blue light in and out.
+	const glow = kf([0, 0], [70, 0], [85, 100], [105, 20], [125, 100], [145, 20], [165, 100], [185, 20], [205, 100], [240, 100]);
+	const clip = (y) => [hole[0], y];
 	return {
-		name: 'dongle-recovery',
-		caption: "Placeholder drawing: the dongle's shape and the position of its button are not confirmed. Hold the button while you plug the dongle in, then let go.",
-		alt: "Placeholder drawing. A finger holds the dongle's update button while the dongle is plugged into the computer, and lets go once it is in. The dongle's real shape and button position are not shown.",
+		name: 'dongle-recovery-laird',
+		caption: 'Laird dongle: leave it plugged in and press and release the pinhole with a paperclip. Its blue light fades in and out while it is in update mode.',
+		alt: "The Laird dongle, a black stick with a pinhole near its far end, plugged into the computer. A paperclip presses the pinhole and lifts away, and the dongle's small blue light starts fading in and out.",
 		w: W,
 		h: H,
 		fps: FPS,
-		frames: 180,
-		poster: 70,
+		frames: 240,
+		poster: 125,
+		layers: [
+			background(),
+			...laptop('laptop', lap),
+			layer('dongle', lairdShapes(), { p: [tx, ty], s: K * 100 }),
+			layer('light', [ellipse({ w: 30, h: 24, fill: C.blue, fo: 35 }), ellipse({ w: 6 * K, h: 4 * K, fill: C.blue })], { p: led, o: glow }),
+			layer(
+				'paperclip',
+				[
+					path({ pts: [[0, 0], [0, -80]], stroke: '#c9c4c4', sw: 3.5 }),
+					path({ pts: [[0, -80], [20, -80], [20, -130], [-10, -130], [-10, -45]], stroke: '#c9c4c4', sw: 3.5 }),
+				],
+				{
+					p: kf([0, clip(ty - 100), { ease: 'inOut' }], [30, clip(ty - 2)], [52, clip(ty - 2), { ease: 'inOut' }], [62, clip(ty - 12)], [80, clip(ty - 100)]),
+					o: kf([0, 0], [8, 100], [70, 100], [80, 0]),
+					op: 81,
+				},
+			),
+			pressRing('press', hole, 36),
+			checkBadge('in update mode', lap.x, lap.y, 90),
+		],
+	};
+};
+
+/**
+ * Fanstel dongle: its update button is on the board inside the case, so the
+ * cover comes off, the button is held, and the dongle is plugged in.
+ */
+const dongleRecoveryFanstel = () => {
+	const lap = recoveryLaptop;
+	const [tx, ty] = recoveryTip;
+	const away = 120;
+	const at = (dx, dy, off) => [tx + off + dx * K, ty + dy * K];
+	const slide = (dx, dy) => kf([0, at(dx, dy, away), { hold: true }], [60, at(dx, dy, away), { ease: 'inOut' }], [110, at(dx, dy, 0)], [240, at(dx, dy, 0)]);
+	const button = [74, -8];
+	const led = [104, 10];
+	return {
+		name: 'dongle-recovery-fanstel',
+		caption: 'Fanstel dongle: its update button is on the board inside the case. Hold the button while you plug the dongle in, then let go. Its red light stays on while it is in update mode.',
+		alt: 'The Fanstel dongle, a black block with a USB plug at one end, unplugged and with its cover off. A finger holds the small button on the board inside while the dongle is plugged into the computer, then lets go, and a red light on the board turns on.',
+		w: W,
+		h: H,
+		fps: FPS,
+		frames: 240,
+		poster: 150,
 		layers: [
 			background(),
 			...laptop('laptop', lap),
 			layer(
 				'dongle',
 				[
-					rect({ x: -12 + dx, y: 0, w: 18, h: 12, r: 1, fill: '#9a9595' }),
-					rect({ x: 30, y: 0, w: 70, h: 26, r: 6, fill: C.body, stroke: C.muted, sw: 2, dash: [6, 5] }),
-					circle({ x: 40, y: 0, d: 12, fill: '#2a2828', stroke: C.accent, sw: 2, dash: [3, 3] }),
+					...fanstelShapes(),
+					rect({ x: 68, y: 0, w: 92, h: 34, r: 2, fill: '#1d3a2b' }),
+					rect({ x: button[0], y: button[1], w: 12, h: 12, r: 2, fill: '#b9b4b4' }),
+					circle({ x: button[0], y: button[1], d: 7, fill: '#2a2828' }),
+					rect({ x: led[0], y: led[1], w: 7, h: 5, r: 1, fill: '#5a2020' }),
 				],
-				{ p: travel },
+				{ p: slide(0, 0), s: K * 100 },
 			),
-			layer('finger', [ellipse({ x: 0, y: -18, w: 26, h: 40, fill: C.muted })], {
-				p: travel,
-				a: [-40, 0],
-				o: kf([0, 0], [8, 100], [100, 100], [112, 0]),
-				s: kf([95, 100], [110, 120]),
+			layer('light', [circle({ d: 34, fill: C.red, fo: 35 }), rect({ w: 7 * K, h: 5 * K, r: 1, fill: C.red })], {
+				p: at(led[0], led[1], 0),
+				o: steps([0, 0], [112, 100], [240, 100]),
+				ip: 112,
+			}),
+			layer('cover', [rect({ w: 100, h: 42, r: 5, fill: '#121212', stroke: C.line, sw: 1.5 }), rect({ x: -6, y: -4, w: 54, h: 9, r: 2, fill: '#3d3b3b' })], {
+				p: kf([0, at(68, 0, away), { ease: 'inOut' }], [26, at(68, -45, away)]),
+				s: K * 100,
+				o: kf([0, 100], [22, 100], [34, 0]),
+				op: 35,
+			}),
+			layer('finger', [ellipse({ x: 0, y: -30, w: 34, h: 60, fill: C.muted })], {
+				p: slide(...button),
+				o: kf([30, 0], [40, 100], [125, 100], [137, 0]),
+				s: kf([40, 100], [50, 88], [120, 88], [130, 100]),
+				ip: 30,
+				op: 138,
+			}),
+			checkBadge('in update mode', lap.x, lap.y, 140),
+		],
+	};
+};
+
+/**
+ * The second layout: the bottom row gets blocked and reflects off the table,
+ * so its three markers move, one to the left edge and two to the right edge.
+ */
+const markerPlacementSides = () => {
+	const box = { x: 320, y: 150, w: 360, h: 203 };
+	const spots = markerSpots(box);
+	const top = spots.slice(0, 3);
+	const bottom = spots.slice(3);
+	const gap = 19;
+	const sides = [
+		[box.x - box.w / 2 - gap, box.y],
+		[box.x + box.w / 2 + gap, box.y - box.h * 0.22],
+		[box.x + box.w / 2 + gap, box.y + box.h * 0.22],
+	];
+	const tableY = box.y + box.h / 2 + 52;
+	const move = 120;
+	const layers = [background(), ...tv('tv', box)];
+	layers.push(layer('table', [rect({ x: box.x, y: tableY + 8, w: 520, h: 16, r: 3, fill: '#3a3636', stroke: C.line, sw: 1.5 })]));
+	// Reflections of the bottom row on the table top.
+	bottom.forEach(([x], i) =>
+		layers.push(
+			layer(`reflection ${i}`, [ellipse({ w: 34, h: 8, fill: C.accent, fo: 45 })], {
+				p: [x, tableY + 2],
+				o: kf([40, 0], [52, 100], [104, 100], [114, 0]),
+				ip: 40,
 				op: 115,
 			}),
-			checkBadge('in update mode', lap.x, lap.y, 125),
-		],
+		),
+	);
+	top.forEach((spot, i) => layers.push(...marker(`top ${i + 1}`, spot, { r: placementTurns[i], on: steps([0, 0], [20, 100], [240, 100]) })));
+	// The left marker and the two on the right turn as they move, so the two on the right differ.
+	const sideTurns = [90, 270, 0];
+	bottom.forEach((spot, i) => {
+		const to = sides[i];
+		layers.push(
+			...marker(`moved ${i + 1}`, kf([0, spot, { hold: true }], [move, spot, { ease: 'inOut' }], [move + 40, to], [240, to]), {
+				r: kf([0, placementTurns[3 + i], { hold: true }], [move, placementTurns[3 + i], { ease: 'inOut' }], [move + 40, sideTurns[i]], [240, sideTurns[i]]),
+				on: kf([0, 0], [20, 0, { hold: true }], [21, 100], [114, 100], [116, 0, { hold: true }], [move + 40, 0, { hold: true }], [move + 46, 100], [240, 100]),
+			}),
+		);
+	});
+	layers.push(crossBadge('reflections', box.x, box.y, 60, { op: 116 }));
+	layers.push(checkBadge('works', box.x, box.y, move + 50));
+	return {
+		name: 'marker-placement-sides',
+		caption: 'When markers along the bottom edge get blocked or reflect off the table, move them: one on the left edge and two on the right edge, with the top three where they were. The two on the right face the screen with different sides.',
+		alt: 'A TV on a table with three markers along its top edge and three along its bottom edge. The bottom markers reflect off the table top, so they move: one to the middle of the left edge and two to the right edge.',
+		w: W,
+		h: H,
+		fps: FPS,
+		frames: 240,
+		poster: 210,
+		layers,
 	};
 };
 
 export const scenes = [
 	markerPlacement(),
+	markerPlacementSides(),
 	markerView(),
 	pairTracker(),
 	calibrateScreen(),
@@ -566,5 +734,6 @@ export const scenes = [
 	trackerLight(),
 	markerBoardPower(),
 	firmwareUpdate(),
-	dongleRecovery(),
+	dongleRecoveryLaird(),
+	dongleRecoveryFanstel(),
 ];
