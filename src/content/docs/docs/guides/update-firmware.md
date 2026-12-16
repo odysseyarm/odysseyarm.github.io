@@ -42,14 +42,14 @@ If a device says **Needs a factory update**, it keeps working with the firmware 
 
 ## Put a dongle in update mode by hand
 
-You should almost never need this. Dongles update through Odyssey like any other device. Odyssey asks you to put a dongle in update mode by hand only when it sets up a new dongle, or when it recovers one that the steps above couldn't. If it does, check which dongle you have. Most are the Fanstel dongle, a black block with no pinhole. A few are the Laird dongle, a narrow black stick with a pinhole near its far end.
-
-**Fanstel dongle**: its update button is on the board inside the case. Unplug the dongle and take its cover off. Hold the button while you plug the dongle back into the same USB port, then let go. Its red light stays on while it is in update mode.
-
-{% animation name="dongle-recovery-fanstel" /%}
+You should almost never need this. Dongles update through Odyssey like any other device. In rare cases an update has to be done by hand instead, and Odyssey tells you when that's necessary. It also asks for this when it sets up a new dongle, or when it recovers one that the steps above couldn't. If it does, check which dongle you have. Most are the Laird dongle, a narrow black stick with a pinhole near its far end. A few are the Fanstel dongle, a black block with no pinhole.
 
 **Laird dongle**: leave it plugged in, then press and release the pinhole with a paperclip. Its blue light fades in and out while it is in update mode.
 
 {% animation name="dongle-recovery-laird" /%}
+
+**Fanstel dongle**: its update button is on the board inside the case. Unplug the dongle and take its cover off. Hold the button while you plug the dongle back into the same USB port, then let go. Its red light stays on while it is in update mode.
+
+{% animation name="dongle-recovery-fanstel" /%}
 
 Then select **Set up dongle** and leave the dongle plugged in.

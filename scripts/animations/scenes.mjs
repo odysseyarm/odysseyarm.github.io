@@ -152,9 +152,9 @@ function fanstelShapes() {
 	];
 }
 
-/** The dongle Odyssey ships, the Fanstel. */
+/** The dongle Odyssey ships, the Laird. */
 function dongle(name, { x, y, p, o, s }) {
-	return layer(name, fanstelShapes(), { p: p ?? [x, y], o, s });
+	return layer(name, lairdShapes(), { p: p ?? [x, y], o, s });
 }
 
 /** Bezier cable from a to b, sagging by `sag`. */
@@ -286,7 +286,7 @@ const pairTracker = () => {
 	});
 	// Mirrored so it plugs into the left side, and drawn smaller to fit beside the laptop.
 	const tip = port[0] + 4;
-	layers.push(dongle('dongle', { p: kf([0, [tip, plugY]], [195, [tip, plugY], { ease: 'inOut' }], [207, [tip - 20, plugY]], [220, [tip - 20, plugY]], [232, [tip, plugY]]), s: [-75, 75] }));
+	layers.push(dongle('dongle', { p: kf([0, [tip, plugY]], [195, [tip, plugY], { ease: 'inOut' }], [207, [tip - 20, plugY]], [220, [tip - 20, plugY]], [232, [tip, plugY]]), s: [-90, 90] }));
 	const trk = [535, 215];
 	layers.push(cable('tracker cable', [lap.x + 164, plugY], [trk[0] - 55, trk[1]], { sag: 60 }));
 	layers.push(layer('tracker plug', [rect({ w: 18, h: 12, r: 1, fill: '#9a9595' })], { p: [lap.x + 164, plugY] }));
@@ -370,14 +370,101 @@ const calibrateScreen = () => {
 	};
 };
 
-const zeroTracker = () => {
+/** The zeroing scene's screen: a target, and a red crosshair that wanders off-center until `snap`, then moves onto the center. */
+function zeroScreen(snap) {
 	const box = { x: 320, y: 140, w: 380, h: 214 };
 	const center = [box.x, box.y];
 	const off = [center[0] + 62, center[1] - 38];
+	return [
+		...tv('tv', { ...box, feet: false }),
+		layer('target', [
+			circle({ x: center[0], y: center[1], d: 150, fill: C.white }),
+			circle({ x: center[0], y: center[1], d: 112, fill: C.black }),
+			circle({ x: center[0], y: center[1], d: 76, fill: C.white }),
+			circle({ x: center[0], y: center[1], d: 40, fill: C.black }),
+			circle({ x: center[0], y: center[1], d: 10, fill: C.accent }),
+		]),
+		layer(
+			'crosshair',
+			[
+				circle({ d: 34, stroke: C.red, sw: 3 }),
+				path({ pts: [[-26, 0], [-8, 0]], stroke: C.red, sw: 3 }),
+				path({ pts: [[8, 0], [26, 0]], stroke: C.red, sw: 3 }),
+				path({ pts: [[0, -26], [0, -8]], stroke: C.red, sw: 3 }),
+				path({ pts: [[0, 8], [0, 26]], stroke: C.red, sw: 3 }),
+			],
+			{
+				p: kf(
+					[0, off],
+					[25, [off[0] + 6, off[1] + 4]],
+					[50, [off[0] - 3, off[1] + 2]],
+					[snap + 4, off, { ease: 'inOut' }],
+					[snap + 26, center],
+					[snap + 51, [center[0] + 2, center[1] - 2]],
+					[snap + 76, [center[0] - 2, center[1] + 1]],
+					[snap + 96, center],
+				),
+			},
+		),
+	];
+}
+
+/** Zeroing with a shot, the usual way. */
+const zeroTrackerShot = () => {
+	const button = [236, 318];
+	const flash = [352, 318];
+	const armed = 22;
+	const shot = 74;
+	const star = [];
+	for (let i = 0; i < 16; i++) {
+		const a = (i / 16) * Math.PI * 2 - Math.PI / 2;
+		const r = i % 2 ? 9 : 24;
+		star.push([Math.round(Math.cos(a) * r * 10) / 10, Math.round(Math.sin(a) * r * 10) / 10]);
+	}
+	return {
+		name: 'zero-tracker-shot',
+		caption: 'Select Zero on next shot, aim at the center of the target and fire. The red crosshair moves to where you aim.',
+		alt: 'A target on the screen and a red crosshair off to one side. Zero on next shot is selected, a shot is fired, and the crosshair moves onto the center of the target.',
+		w: W,
+		h: H,
+		fps: FPS,
+		frames: 210,
+		poster: 185,
+		layers: [
+			background(),
+			...zeroScreen(shot),
+			layer(
+				'zero on next shot',
+				[
+					rect({ w: 132, h: 40, r: 8, fill: kf([armed - 2, C.ui, { hold: true }], [armed, C.accent, { hold: true }], [shot, C.accent, { hold: true }], [shot + 2, C.ui]) }),
+					circle({ x: -42, d: 18, stroke: kf([armed - 2, C.white, { hold: true }], [armed, C.black, { hold: true }], [shot, C.black, { hold: true }], [shot + 2, C.white]), sw: 2.5 }),
+					circle({ x: -42, d: 5, fill: kf([armed - 2, C.white, { hold: true }], [armed, C.black, { hold: true }], [shot, C.black, { hold: true }], [shot + 2, C.white]) }),
+					rect({ x: 14, y: 0, w: 66, h: 6, r: 3, fill: kf([armed - 2, C.muted, { hold: true }], [armed, '#3d2a12', { hold: true }], [shot, '#3d2a12', { hold: true }], [shot + 2, C.muted]) }),
+				],
+				{
+					p: button,
+					s: kf([armed - 3, 100], [armed, 92], [armed + 8, 92], [armed + 12, 100], [shot - 16, 100], [shot - 8, 104], [shot, 100]),
+				},
+			),
+			pressRing('press', button, armed),
+			layer('shot', [path({ pts: star, closed: true, fill: C.accent }), circle({ d: 14, fill: C.white })], {
+				p: flash,
+				s: kf([shot, 40, { ease: 'out' }], [shot + 5, 115], [shot + 14, 90]),
+				o: kf([shot, 100], [shot + 10, 100], [shot + 16, 0]),
+				ip: shot,
+				op: shot + 17,
+			}),
+			checkBadge('saved', 448, 318, 160),
+		],
+	};
+};
+
+/** Zeroing with the Z key, the other way. */
+const zeroTrackerKey = () => {
 	const key = [320, 318];
 	return {
-		name: 'zero-tracker',
-		caption: 'Aim at the center of the target and press Z. The red crosshair moves to where you aim.',
+		name: 'zero-tracker-key',
+		caption: 'Or aim at the center of the target and press Z. The red crosshair moves to where you aim.',
 		alt: 'A target on the screen and a red crosshair off to one side. The Z key is pressed and the crosshair moves onto the center of the target.',
 		w: W,
 		h: H,
@@ -386,36 +473,7 @@ const zeroTracker = () => {
 		poster: 185,
 		layers: [
 			background(),
-			...tv('tv', { ...box, feet: false }),
-			layer('target', [
-				circle({ x: center[0], y: center[1], d: 150, fill: C.white }),
-				circle({ x: center[0], y: center[1], d: 112, fill: C.black }),
-				circle({ x: center[0], y: center[1], d: 76, fill: C.white }),
-				circle({ x: center[0], y: center[1], d: 40, fill: C.black }),
-				circle({ x: center[0], y: center[1], d: 10, fill: C.accent }),
-			]),
-			layer(
-				'crosshair',
-				[
-					circle({ d: 34, stroke: C.red, sw: 3 }),
-					path({ pts: [[-26, 0], [-8, 0]], stroke: C.red, sw: 3 }),
-					path({ pts: [[8, 0], [26, 0]], stroke: C.red, sw: 3 }),
-					path({ pts: [[0, -26], [0, -8]], stroke: C.red, sw: 3 }),
-					path({ pts: [[0, 8], [0, 26]], stroke: C.red, sw: 3 }),
-				],
-				{
-					p: kf(
-						[0, off],
-						[25, [off[0] + 6, off[1] + 4]],
-						[50, [off[0] - 3, off[1] + 2]],
-						[78, off, { ease: 'inOut' }],
-						[100, center],
-						[125, [center[0] + 2, center[1] - 2]],
-						[150, [center[0] - 2, center[1] + 1]],
-						[170, center],
-					),
-				},
-			),
+			...zeroScreen(74),
 			layer(
 				'z key',
 				[
@@ -730,7 +788,8 @@ export const scenes = [
 	markerView(),
 	pairTracker(),
 	calibrateScreen(),
-	zeroTracker(),
+	zeroTrackerShot(),
+	zeroTrackerKey(),
 	trackerLight(),
 	markerBoardPower(),
 	firmwareUpdate(),

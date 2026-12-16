@@ -35,9 +35,16 @@
 		"height": 360
 	},
 	{
-		"name": "zero-tracker",
+		"name": "zero-tracker-shot",
+		"alt": "A target on the screen and a red crosshair off to one side. Zero on next shot is selected, a shot is fired, and the crosshair moves onto the center of the target.",
+		"caption": "Select Zero on next shot, aim at the center of the target and fire. The red crosshair moves to where you aim.",
+		"width": 640,
+		"height": 360
+	},
+	{
+		"name": "zero-tracker-key",
 		"alt": "A target on the screen and a red crosshair off to one side. The Z key is pressed and the crosshair moves onto the center of the target.",
-		"caption": "Aim at the center of the target and press Z. The red crosshair moves to where you aim.",
+		"caption": "Or aim at the center of the target and press Z. The red crosshair moves to where you aim.",
 		"width": 640,
 		"height": 360
 	},
