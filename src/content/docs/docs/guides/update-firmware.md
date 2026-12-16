@@ -21,7 +21,7 @@ Odyssey Desktop comes with the latest firmware for each device. When an update i
 2. Select **Update dongle**.
 3. Leave the dongle plugged in until Odyssey says the update is complete.
 
-Trackers and accessories connected through the dongle stop responding during the update.
+Trackers and accessories connected through the dongle stop responding during the update. You don't need to press anything on the dongle.
 
 ## Update a marker board
 
@@ -38,13 +38,18 @@ A device whose update was interrupted shows **In update mode** on the **Devices*
 - **Dongle**: leave it plugged into the same USB port and select **Recover dongle** or **Retry update**, whichever Odyssey offers. Leave it plugged in until recovery is complete.
 - **Marker board**: leave it plugged in with its USB cable and select **Recover device**. Leave it plugged in until recovery is complete.
 
-If Odyssey asks you to put a dongle in update mode yourself:
+If a device says **Needs a factory update**, it keeps working with the firmware it has. Contact support to get the update.
 
-- **Laird dongle**: leave it plugged in, then press and release its pinhole button.
-- **Fanstel dongle**: unplug it, then hold its update button while you plug it back into the same USB port.
+## Put a dongle in update mode by hand
 
-{% animation name="dongle-recovery" /%}
+You should almost never need this. Dongles update through Odyssey like any other device. Odyssey asks you to put a dongle in update mode by hand only when it sets up a new dongle, or when it recovers one that the steps above couldn't. If it does, check which dongle you have. Most are the Fanstel dongle, a black block with no pinhole. A few are the Laird dongle, a narrow black stick with a pinhole near its far end.
+
+**Fanstel dongle**: its update button is on the board inside the case. Unplug the dongle and take its cover off. Hold the button while you plug the dongle back into the same USB port, then let go. Its red light stays on while it is in update mode.
+
+{% animation name="dongle-recovery-fanstel" /%}
+
+**Laird dongle**: leave it plugged in, then press and release the pinhole with a paperclip. Its blue light fades in and out while it is in update mode.
+
+{% animation name="dongle-recovery-laird" /%}
 
 Then select **Set up dongle** and leave the dongle plugged in.
-
-If a device says **Needs a factory update**, it keeps working with the firmware it has. Contact support to get the update.
