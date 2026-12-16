@@ -170,16 +170,19 @@ sections:
         rows:
           - label: Aiming Accuracy
             value: >-
-              ±0.5 MOA at the center of the screen, 1 MOA at the edges, at 15 ft
-              (4.6 m)
+              0.5 MOA on average at 15 ft (4.6 m), and within 1.5 MOA for 99
+              shots in 100
+            link: /docs/guides/accuracy/
             highlight: false
-          - label: Pose Precision
-            value: ±3 mm at 15 ft (4.6 m) on a 65-inch HDTV
+          - label: Position Precision
+            value: ±3.6 mm toward the screen at 15 ft (4.6 m) on a 65-inch HDTV
+            link: /docs/guides/accuracy/
             highlight: false
-          - label: Pose Accuracy
+          - label: 3D Position Accuracy
             value: >-
-              Within 1% of the shooting distance on an HDTV, 1.5% on a
-              projection screen
+              1.6 cm on average at 15 ft (4.6 m) on a 65-inch HDTV, 3.4 cm on a
+              120-inch projection screen
+            link: /docs/guides/accuracy/
             highlight: false
           - label: Screens at Once
             value: Up to 6, with 2 side by side

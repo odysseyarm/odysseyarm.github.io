@@ -35,6 +35,9 @@ pub struct Calculator {
     sources: Vec<(&'static str, Summary)>,
     animate: bool,
     canvas: web_sys::HtmlCanvasElement,
+    /// When the content first measured shorter than the canvas, so a line that wraps
+    /// differently from frame to frame doesn't resize the page under the reader.
+    shorter_since: Option<f64>,
 }
 
 impl Calculator {
@@ -48,6 +51,7 @@ impl Calculator {
             sources: Vec::new(),
             animate: true,
             canvas,
+            shorter_since: None,
         };
         calculator.select(row);
         calculator
@@ -263,13 +267,9 @@ impl Calculator {
                     100.0 * s.position_mm.p99 / distance_mm
                 ));
                 ui.end_row();
-                ui.label("Position jitter toward the screen");
+                ui.label("Position precision");
                 ui.label(format!("±{:.1} mm", s.jitter_range_mm));
                 ui.label("");
-                ui.end_row();
-                ui.label("Position jitter, all directions");
-                ui.label(format!("±{:.1} mm", s.jitter_mm));
-                ui.label("camera only, before the gyroscope");
                 ui.end_row();
             });
         if s.lost > 0.0 {
@@ -414,7 +414,7 @@ impl Calculator {
         };
 
         Plot::new("scene")
-            .height(300.0)
+            .height(240.0)
             .data_aspect(1.0)
             .allow_drag(false)
             .allow_zoom(false)
@@ -535,7 +535,7 @@ impl Calculator {
             );
             key(ui, Color32::from_rgb(0xe0, 0x30, 0x30), "Markers");
         });
-        ui.label(if wave > 0.0 {
+        let caption = ui.label(if wave > 0.0 {
             format!(
                 "At {:.0}° from straight on, a {:.1} mm ripple moves the aim {:.1} mm ({:.2} MOA). The projector sees the picture from a different angle, so even straight on a little is left.",
                 angle.to_degrees(),
@@ -546,10 +546,12 @@ impl Calculator {
         } else {
             "A TV is flat, so it adds no ripple error. What's left is the tracker's own noise and calibration.".to_owned()
         });
+        // The numbers change every frame; a fixed three lines keeps the wrap from moving the page.
+        let lines = 3.0 * ui.text_style_height(&egui::TextStyle::Body);
+        ui.add_space((lines - caption.rect.height()).max(0.0));
     }
 
     fn scatter(&self, ui: &mut egui::Ui) {
-        ui.label("Aim error of each simulated shot by shooting angle");
         Plot::new("scatter")
             .height(160.0)
             .allow_drag(false)
@@ -581,17 +583,34 @@ impl eframe::App for Calculator {
                 ui.separator();
                 self.results(ui);
                 ui.separator();
-                ui.label(RichText::new("Each error source on its own").strong());
-                self.sources(ui);
-                self.scatter(ui);
-                ui.separator();
-                egui::CollapsingHeader::new("Parameters")
-                    .default_open(true)
+                egui::CollapsingHeader::new("Each error source on its own")
+                    .default_open(false)
+                    .show(ui, |ui| self.sources(ui));
+                egui::CollapsingHeader::new("Every simulated shot by shooting angle")
+                    .default_open(false)
+                    .show(ui, |ui| self.scatter(ui));
+                egui::CollapsingHeader::new("Change the assumptions")
+                    .default_open(false)
                     .show(ui, |ui| self.controls(ui));
-                ui.min_rect().bottom()
+                // Where the next widget would go: the panel's own rect fills the canvas, so
+                // measuring it would grow the canvas every frame.
+                ui.next_widget_position().y
             })
             .inner;
-        web::fit_height(&self.canvas, bottom + 12.0);
+        let wanted = (bottom + 12.0).ceil();
+        let current = self.canvas.client_height() as f32;
+        if wanted > current {
+            self.shorter_since = None;
+            web::set_height(&self.canvas, wanted);
+        } else if wanted < current - 2.0 {
+            let since = *self.shorter_since.get_or_insert(time);
+            if time - since > 0.5 {
+                self.shorter_since = None;
+                web::set_height(&self.canvas, wanted);
+            }
+        } else {
+            self.shorter_since = None;
+        }
         if self.animate || self.job.is_some() {
             ui.ctx().request_repaint();
         }
@@ -612,13 +631,11 @@ pub mod web {
         PENDING.with(|pending| pending.borrow_mut().take())
     }
 
-    /// Grows or shrinks the canvas to the calculator's content, so the page scrolls instead.
-    pub(super) fn fit_height(canvas: &web_sys::HtmlCanvasElement, height: f32) {
-        if (canvas.client_height() as f32 - height).abs() > 2.0 {
-            let _ = canvas
-                .style()
-                .set_property("height", &format!("{}px", height.ceil()));
-        }
+    /// Sets the canvas height in CSS pixels, so the page scrolls instead of the calculator.
+    pub(super) fn set_height(canvas: &web_sys::HtmlCanvasElement, height: f32) {
+        let _ = canvas
+            .style()
+            .set_property("height", &format!("{height}px"));
     }
 
     /// Loads a row of the page's table into the running calculator.

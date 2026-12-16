@@ -254,9 +254,10 @@ export default config({
 												{
 													label: fields.text({ label: 'Name' }),
 													value: fields.text({ label: 'Value' }),
+													link: fields.text({ label: 'Link (optional)', description: 'A path such as /docs/guides/accuracy/' }),
 													highlight: fields.checkbox({ label: 'Orange' }),
 												},
-												{ layout: [5, 5, 2] },
+												{ layout: [3, 4, 3, 2] },
 											),
 											{ label: 'Table', itemLabel: (item) => item.fields.label.value || 'Row' },
 										),

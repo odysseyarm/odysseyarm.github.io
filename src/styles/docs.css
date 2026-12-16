@@ -176,7 +176,7 @@
 .accuracy-calculator canvas {
 	display: block;
 	width: 100%;
-	height: 900px;
+	height: 560px;
 	border: 1px solid var(--sl-color-hairline);
 	border-radius: 0.75rem;
 }

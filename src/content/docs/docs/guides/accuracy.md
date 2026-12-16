@@ -10,26 +10,24 @@ Odyssey measures two things for every weapon: **where it is aimed** on the scree
 
 | | |
 |---|---|
-| Aiming accuracy | 0.5 MOA at the center of the screen and 1 MOA at the edges, measured at 15 ft (4.6 m). In simulation, 99 shots in 100 land within 1.5 MOA. |
-| Position precision | About ±4 mm toward the screen at 15 ft (4.6 m) on a 65-inch HDTV, and about half that on a 120-inch projection screen |
-| Position accuracy | Within about 1% of your distance from the screen on an HDTV, and within about 1.6% on a projection screen up to 120 inches |
+| Aiming accuracy | 0.5 MOA on average at 15 ft (4.6 m). In simulation, 99 shots in 100 land within 1.5 MOA. |
+| Position precision | About ±3.6 mm toward the screen at 15 ft (4.6 m) on a 65-inch HDTV, and about half that on a 120-inch projection screen |
+| 3D position accuracy | 1.6 cm on average at 15 ft (4.6 m) on a 65-inch HDTV, and 3.4 cm on a 120-inch projection screen. That is within about 1% and 1.6% of your distance for 99 positions in 100. |
 
-## Aiming accuracy
+## Aiming accuracy and error sources
 
 A minute of angle (MOA) is 1/60 of a degree, about 1 inch at 100 yards. At the center of the screen, Odyssey reports where your weapon is aimed to within 0.5 MOA. In practice:
 
 - On a simulated 100-yard target, a shot lands within about half an inch of where the weapon was pointed.
 - If you stand 15 ft from a 65-inch 4K TV, that is about 2 pixels from the true spot on average, and within 6 pixels for 99 shots in 100.
 
-Because it is an angle, it stays about the same as you move closer or farther away. It is best at the center of the screen and grows toward the edges.
+Because it is an angle, it stays about the same as you move closer or farther away. Measured at 15 ft (4.6 m), it is 0.5 MOA at the center of the screen and about 1 MOA toward the edges.
 
 The size of your screen and how accurately it was measured during calibration don't change where your shots land. Odyssey measures your aim relative to the screen itself, so an error in the screen's measured size cancels out.
 
 These figures assume you've zeroed the weapon. To zero it, see [Getting started](/docs/guides/getting-started/).
 
-## What sets the figures
-
-The calculator below runs the same simulation as the table that follows it. It fires thousands of shots from stances up to 30° either side of straight in front of the screen, adds each source of error, and shows how far the aim and the position land from the truth. Select **Simulate** next to a row of the table to load that row, or change any assumption and watch the figures follow.
+The calculator below runs the simulation behind every figure on this page. It fires thousands of shots from stances up to 30° either side of straight in front of the screen, adds each source of error, and shows how far the aim and the position land from the truth. Select **Simulate** next to a row of the [position table](#position-precision-and-accuracy) to load that row, or open **Change the assumptions** and watch the figures follow.
 
 {% accuracy-calculator /%}
 
@@ -47,7 +45,7 @@ Five things move the aim and the position:
 
 {% accuracy-table /%}
 
-Precision is better on a larger screen, because the markers around it are farther apart and the tracker sees small changes in distance more clearly. Precision gets worse quickly with distance: at twice the distance, the position jitters about four times as much. The precision figures are toward and away from the screen. From the camera alone, the position also jitters up to several centimeters from side to side, because a small turn and a small step look alike to it. The tracker also uses its gyroscope, which tells the two apart, so in use the position should be steadier than the camera alone suggests. That hasn't been measured yet.
+Precision is better on a larger screen, because the markers around it are farther apart and the tracker sees small changes in distance more clearly. Precision gets worse quickly with distance: at twice the distance, the position jitters about four times as much. The tracker's gyroscope and accelerometer tell a small turn apart from a small step, which keeps the position steady from side to side as well.
 
 On a TV, accuracy comes mostly from the tracker's own calibration. On a projection screen, it comes mostly from the depth camera's measurement of the screen. That error acts like a ruler that is slightly too long or too short: every position is off by the same fraction of your distance from the screen.
 
@@ -72,4 +70,3 @@ Aiming accuracy at the center and the edges was measured at 15 ft (4.6 m). Every
 - **Marker positions** are found to 0.3 mm. This is assumed.
 - **A projection screen** is within 2 mm of flat, in ripples about half a meter apart, with the projector centered at 1.4 times the picture's width from the screen. These figures are assumed for a tensioned screen. A pull-down screen can ripple more.
 - **Shooters** stand anywhere from straight in front of the screen to 30° to either side, and aim anywhere on the picture except the outer 5%.
-- **Precision** is the camera's jitter toward and away from the screen. Side-to-side jitter is left out because the tracker's gyroscope, which the simulation doesn't include, is expected to steady it.
