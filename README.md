@@ -1,34 +1,35 @@
 # odysseyarm.com
 
 The Odyssey website: the front page, news, downloads, product guides and the
-developer documentation. It is built with [Astro](https://astro.build), the docs
+developer documentation. It is built with [Astro](https://astro.build). The docs
 under `/docs` (for people using Odyssey) and `/developers` (for people building on
-it) use [Starlight](https://starlight.astro.build), and content is
-edited in [Keystatic](https://keystatic.com).
+it) use [Starlight](https://starlight.astro.build). Content is edited in
+[Keystatic](https://keystatic.com).
 
 ## Editing the site (no code needed)
 
-Go to **https://odysseyarm.com/keystatic** and log in with Keystatic Cloud.
+Go to **https://odysseyarm.com/keystatic** and sign in with Keystatic Cloud.
 (Ask a developer to invite you to the `odysseyarm/website` project.)
 
 | To change… | Open |
 |---|---|
-| The strip across the top of every page | **Announcement banner**. Tick *Show the banner* to turn it on. |
+| The strip across the top of every page | **Announcement banner**. Select *Show the banner* to turn it on. |
 | The front page | **Front page**. Sections can be added, removed and dragged into a new order. |
 | The text on the downloads page | **Downloads page**. The download buttons themselves update automatically when a new Odyssey Desktop release is published. |
 | The menu, contact details, footer | **Site settings** |
-| News | **Blog posts**. Tick *Draft* to save a post without publishing it. |
+| News | **Blog posts**. Select *Draft* to save a post without publishing it. |
 | How-to guides for customers | **Product guides**. They appear on the help pages at `/docs`. |
 
-Pressing **Save** on the `main` branch publishes: the live site updates in
-about two minutes.
+When you select **Save** on the `main` branch, the change goes live in about
+two minutes.
 
-**To try a change before it goes live**, work on a branch:
+To try a change before it goes live, work on a branch:
 
 1. In the branch menu at the top left of Keystatic, create a new branch. Name it
    with lowercase letters, numbers and dashes only, such as `spring-banner`.
-2. Edit and press **Save**. Saves go to your branch, not the live site.
-3. About two minutes after saving, press **Preview** (top right of the page you
+2. Make your changes and select **Save**. Saves go to your branch, not the live
+   site.
+3. About two minutes after saving, select **Preview** (top right of the page you
    are editing) to see the site as saved on your branch. Save again and refresh
    the preview to see further changes.
 4. When it looks right, open a pull request from the branch (Keystatic links to
@@ -72,6 +73,11 @@ blocks that appear together start 90ms apart. The script is at the bottom of
 Styling is plain CSS: shared variables in `tokens.css`, everything else scoped
 to the component that uses it.
 
+Words follow the writing rules in the odyssey repository's
+[`docs/design/writing.md`](https://github.com/odysseyarm/odyssey/blob/master/docs/design/writing.md).
+It covers site copy, guides and app text, and links the Nintendo, Apple,
+Microsoft and other pages each rule comes from.
+
 ## Developing
 
 Requires Node 22.23.4 or newer (`.nvmrc`).
@@ -87,7 +93,7 @@ set `ODYSSEY_DOCS_DIR` to point somewhere else, or `ODYSSEY_REF` to clone a
 branch other than `master`. Run `npm run sync-docs` again after editing them.
 
 While `npm run dev` runs, http://127.0.0.1:4321/keystatic edits the files on
-disk directly, without logging in.
+disk directly, without signing in.
 
 | Command | |
 |---|---|
@@ -95,42 +101,63 @@ disk directly, without logging in.
 | `npm run check` | Type-check |
 | `npm run preview` | Build, then serve `dist/` the way Cloudflare does (redirects included) |
 
-Rust API docs are hosted from public `odyssey-protocol` and `odyssey-hub-client`
-crates only. `npm run sync-api-docs` imports archives into `public/api/`:
-trusted master workflow artifact `rustdoc-master` contains one
-`rustdoc-master.tar.gz` file, whose tar members live under `api/master/`.
-Stable `odyssey-desktop-vX.Y.Z` release assets named `rustdoc-X.Y.Z.tar.gz`
-contain `api/X.Y.Z/`. Import validates archive paths/types and fails on missing
-master docs, malformed advertised release assets, or missing docs on newest
-stable release. Historical releases without archives are skipped (they predate
-hosted API docs); bootstrap by adding `rustdoc-X.Y.Z.tar.gz` to newest stable
-release before running importer. `/api/master/` serves current master API,
-`/api/X.Y.Z/` serves release API, and `/api/latest/` shows the newest
-documented stable Desktop release with links into its numbered crate docs.
-`/api/` lists documentation channels. `latest` points to newest stable release;
-numbered routes remain fixed snapshots, with newest snapshot represented by
-`latest` in navigation. `master` is unreleased development documentation, not
-a separate nightly release channel; master docs may be ahead of nightly.
-Astro renders the overview and version landing pages using the shared website
-layout. The importer discards archive landing pages, but leaves all crate
-pages, source views, scripts and styles unchanged.
+### Rust API docs
 
-Regular local builds leave Rust API docs untouched (no fake fallback). For
-local publishing, run `SYNC_API_DOCS=1 npm run sync-api-docs` before
-`npm run build`. Downloading Actions artifacts requires GitHub authentication.
-For local use, set `GITHUB_TOKEN` with Actions read access to `odysseyarm/odyssey`.
-Set the website's `ODYSSEY_API_DOCS_TOKEN` secret for cross-repository artifact
-access if its built-in token is insufficient. Production syncs automatically;
-previews do not fetch API archives. Run `node --test scripts/sync-api-docs.test.mjs`
-to check archive validation and version selection without network access.
+The site hosts Rust API docs for the public `odyssey-protocol` and
+`odyssey-hub-client` crates only. `npm run sync-api-docs` imports them into
+`public/api/` from two kinds of archive:
 
-Merge the Odyssey publishing workflow before enabling the website importer.
-Its first master push creates the master archive; a weekly build refreshes it
-within the 30-day artifact retention period. Bootstrap the latest stable release
-with the Rust API docs workflow's `version` and `tag` inputs. This attaches docs
-to that existing release without rebuilding or publishing application binaries.
+| Docs | Archive | Contents |
+|---|---|---|
+| Master | `rustdoc-master.tar.gz`, the one file in the trusted master workflow artifact `rustdoc-master` | Tar members under `api/master/` |
+| Stable releases | `rustdoc-X.Y.Z.tar.gz`, an asset of the `odyssey-desktop-vX.Y.Z` release | `api/X.Y.Z/` |
 
-The site is static files served by Cloudflare (`wrangler.jsonc`).
+The importer checks the path and type of every archive member. It fails if
+the master docs are missing, if an advertised release asset is malformed, or if
+the newest stable release has no docs. It skips older releases that have no
+archive, because they predate hosted API docs. To bootstrap, add
+`rustdoc-X.Y.Z.tar.gz` to the newest stable release before you run the
+importer.
+
+| Route | Serves |
+|---|---|
+| `/api/` | The list of documentation channels |
+| `/api/master/` | The current master API |
+| `/api/X.Y.Z/` | The API of release X.Y.Z |
+| `/api/latest/` | The newest documented stable Desktop release, with links into its numbered crate docs |
+
+`latest` points to the newest stable release. Numbered routes stay fixed
+snapshots, and navigation shows the newest snapshot as `latest`. `master` is
+unreleased development documentation, not a separate nightly release channel,
+so master docs may be ahead of nightly.
+
+Astro renders the overview and version landing pages with the shared website
+layout. The importer discards the landing pages in each archive and leaves all
+crate pages, source views, scripts and styles unchanged.
+
+Regular local builds don't touch the Rust API docs and don't put placeholder
+docs in their place. To publish locally, run `SYNC_API_DOCS=1 npm run sync-api-docs`
+before `npm run build`.
+
+Downloading Actions artifacts requires GitHub authentication. For local use,
+set `GITHUB_TOKEN` to a token with Actions read access to `odysseyarm/odyssey`.
+If the website's built-in token can't access artifacts in the other
+repository, set the website's `ODYSSEY_API_DOCS_TOKEN` secret. Production
+syncs the API docs automatically; previews don't fetch the archives.
+
+To check archive validation and version selection without network access, run
+`node --test scripts/sync-api-docs.test.mjs`.
+
+Merge the Odyssey publishing workflow before you enable the website importer.
+Its first push to master creates the master archive, and a weekly build
+refreshes it within the 30-day artifact retention period. To bootstrap the
+latest stable release, run the Rust API docs workflow with its `version` and
+`tag` inputs. This attaches docs to that existing release without rebuilding or
+publishing application binaries.
+
+### Deployment
+
+The site is a set of static files served by Cloudflare (`wrangler.jsonc`).
 `.github/workflows/site.yml` builds every push and pull request and:
 
 - deploys the default branch to production,
@@ -142,14 +169,14 @@ The site is static files served by Cloudflare (`wrangler.jsonc`).
 
 ### One-time setup
 
-1. **Cloudflare**: create an API token with the *Edit Cloudflare Workers*
-   template and add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` as
+1. In Cloudflare, create an API token with the *Edit Cloudflare Workers*
+   template, then add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` as
    secrets on this repository. The first deploy creates the `odysseyarm-site`
    Worker. Then add `odysseyarm.com` to it under *Settings → Domains & Routes*
    and stop serving the site from GitHub Pages.
-2. **odysseyarm/odyssey**: add a `SITE_DISPATCH_TOKEN` secret there, a
+2. In `odysseyarm/odyssey`, add a `SITE_DISPATCH_TOKEN` secret, a
    fine-grained token with *Contents: read and write* on this repository, so
    docs changes and releases trigger a rebuild.
-3. **Keystatic Cloud** (project `odysseyarm/website`): add
+3. In Keystatic Cloud (project `odysseyarm/website`), add
    `https://odysseyarm.com` as the primary URL, plus the preview domain
    (`*.workers.dev` URL of the Worker) if editors should use previews.
