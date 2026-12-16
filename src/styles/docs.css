@@ -171,3 +171,41 @@
 	stroke-linecap: round;
 	stroke-linejoin: round;
 }
+
+/* The accuracy calculator draws into the canvas and sets its height to fit. */
+.accuracy-calculator canvas {
+	display: block;
+	width: 100%;
+	height: 900px;
+	border: 1px solid var(--sl-color-hairline);
+	border-radius: 0.75rem;
+}
+
+.sl-markdown-content .accuracy-table :is(th, td) {
+	padding-inline: 0.4rem;
+}
+
+.sl-markdown-content .accuracy-table td:last-child {
+	text-align: end;
+}
+
+.accuracy-table .accuracy-show {
+	white-space: nowrap;
+	font: inherit;
+	font-size: var(--sl-text-sm);
+	padding: 0.15rem 0.7rem;
+	border: 1px solid var(--accent);
+	border-radius: 999px;
+	background: transparent;
+	color: var(--sl-color-text-accent);
+	cursor: pointer;
+}
+
+.accuracy-table .accuracy-show:hover {
+	background: var(--sl-color-accent-low);
+}
+
+.accuracy-table .accuracy-show:focus-visible {
+	outline: 3px solid var(--accent);
+	outline-offset: 2px;
+}

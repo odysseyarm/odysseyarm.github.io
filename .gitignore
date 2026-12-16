@@ -6,5 +6,9 @@ dist/
 .dev.vars
 public/api/
 
+# Built by scripts/build-accuracy.sh.
+public/accuracy/
+tools/accuracy/target/
+
 # Copied in from odysseyarm/odyssey by scripts/sync-docs.mjs. Edit them there.
 src/content/docs/developers/

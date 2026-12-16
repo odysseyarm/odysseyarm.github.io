@@ -68,9 +68,10 @@ const markdownBody = (directory: string, publicPath: string, components = {}) =>
 		components,
 	});
 
-// Animations a guide can show (insert it from the + menu). They are drawn in
+// Blocks a guide can show (insert them from the + menu). Animations are drawn in
 // code, in scripts/animations, and src/lib/markdown-animations.mjs turns the
-// saved tag into the player on the page.
+// saved tag into the player on the page. The accuracy blocks come from
+// tools/accuracy through src/lib/markdown-accuracy.mjs.
 const guideComponents = {
 	animation: block({
 		label: 'Animation',
@@ -82,6 +83,16 @@ const guideComponents = {
 				defaultValue: animations[0].name,
 			}),
 		},
+	}),
+	'accuracy-calculator': block({
+		label: 'Accuracy calculator',
+		description: 'The interactive accuracy model from tools/accuracy',
+		schema: {},
+	}),
+	'accuracy-table': block({
+		label: 'Accuracy table',
+		description: 'Aim and position figures for each screen and distance, from the accuracy model',
+		schema: {},
 	}),
 };
 

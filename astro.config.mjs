@@ -6,6 +6,7 @@ import keystatic from '@keystatic/astro';
 import starlightSidebarTopics from 'starlight-sidebar-topics';
 import { satteri } from '@astrojs/markdown-satteri';
 import { animationsPlugin } from './src/lib/markdown-animations.mjs';
+import { accuracyPlugin } from './src/lib/markdown-accuracy.mjs';
 
 // Keystatic's own integration adds server routes that edit files on disk. Use
 // it only for `astro dev`; the built site is fully static and the editor at
@@ -22,8 +23,9 @@ const keystaticDev = {
 
 export default defineConfig({
 	site: 'https://odysseyarm.com',
-	// `{% animation name="..." /%}` in a guide becomes an animated figure.
-	markdown: { processor: satteri({ mdastPlugins: [animationsPlugin] }) },
+	// `{% animation name="..." /%}` in a guide becomes an animated figure, and
+	// `{% accuracy-calculator /%}` and `{% accuracy-table /%}` the accuracy model's output.
+	markdown: { processor: satteri({ mdastPlugins: [animationsPlugin, accuracyPlugin] }) },
 	integrations: [
 		starlight({
 			title: 'Odyssey Arm',
