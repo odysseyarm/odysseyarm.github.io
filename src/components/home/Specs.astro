@@ -5,7 +5,11 @@ import type { HighlightItem, TwoTone } from './types';
 
 interface Props {
 	heading: TwoTone;
-	left: { title: string; text: string; rows: readonly { label: string; value: string; highlight: boolean }[] };
+	left: {
+		title: string;
+		text: string;
+		rows: readonly { label: string; value: string; link: string; highlight: boolean }[];
+	};
 	right: {
 		title: string;
 		text: string;
@@ -31,7 +35,14 @@ const { heading, left, right } = Astro.props;
 							{left.rows.map((row) => (
 								<div class:list={{ accent: row.highlight }}>
 									<dt>{row.label}</dt>
-									<dd>{row.value}</dd>
+									<dd>
+										{row.value}
+										{row.link && (
+											<a class="more" href={row.link} aria-label={`${row.label}: details`}>
+												Details
+											</a>
+										)}
+									</dd>
 								</div>
 							))}
 						</dl>
@@ -103,6 +114,11 @@ const { heading, left, right } = Astro.props;
 	}
 	dd {
 		margin: 0;
+	}
+	.more {
+		margin-inline-start: 0.5rem;
+		color: var(--accent);
+		white-space: nowrap;
 	}
 	.callout {
 		display: flex;
