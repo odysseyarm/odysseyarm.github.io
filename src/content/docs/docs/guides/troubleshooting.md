@@ -26,11 +26,10 @@ sidebar:
 2. [Zero the tracker](/docs/guides/zero-tracker/) again.
 3. If the aim is still far off, remove the zero and zero again.
 
-## The markers stay on or don't turn on
+## The markers don't turn on
 
-- Check the marker board's light. Magenta means **Off**: press the power button to change the mode. See [Set up the markers](/docs/guides/set-up-markers/).
-- In **Auto**, the markers turn on only while you zero or train on the screen the board is assigned to. Check the assignment on the **Accessories** page.
-- If they stay on after you finish, select **Reset automatic mode** on the **Accessories** page.
+- Check the marker board's light. Yellow means the markers are off: press the button once to turn them on. The light turns green. See [Set up the markers](/docs/guides/set-up-markers/).
+- If the light blinks white, the board is in update mode. Plug it in with a USB cable and finish the update. See [Update firmware](/docs/guides/update-firmware/).
 
 ## Send details to support
 

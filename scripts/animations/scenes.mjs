@@ -23,7 +23,6 @@ export const C = {
 	bad: '#f87171',
 	blue: '#60a5fa',
 	yellow: '#facc15',
-	magenta: '#e879f9',
 	red: '#ef4444',
 	green: '#22c55e',
 	white: '#f5f5f5',
@@ -448,14 +447,14 @@ const trackerLight = () => {
 };
 
 /** The marker board's power button cycling Auto, On, Off. */
-const markerBoardModes = () => {
+const markerBoardPower = () => {
 	const board = [320, 120];
 	const led = [board[0] + 70, board[1]];
 	const button = [board[0] + 112, board[1]];
 	const pads = [140, 212, 284, 356, 428, 500].map((x) => [x, 285]);
-	// Auto (markers on) 0-60, On 60-120, Off 120-180, Auto 180-240.
-	const ledColor = kf([0, C.green, { hold: true }], [60, C.yellow, { hold: true }], [120, C.magenta, { hold: true }], [180, C.green, { hold: true }], [240, C.green]);
-	const markersOn = steps([0, 100], [120, 0], [180, 100], [240, 100]);
+	// Off (yellow) 0-80, press: on (green) 80-180, press: off (yellow) 180-240.
+	const ledColor = kf([0, C.yellow, { hold: true }], [80, C.green, { hold: true }], [180, C.yellow, { hold: true }], [240, C.yellow]);
+	const markersOn = steps([0, 0], [80, 100], [180, 0], [240, 0]);
 	const layers = [background()];
 	pads.forEach((pad, i) => layers.push(cable(`cable ${i}`, [board[0] - 100 + i * 40, board[1] + 22], [pad[0], pad[1] - 8], { sag: 20, sw: 3 })));
 	layers.push(
@@ -468,16 +467,16 @@ const markerBoardModes = () => {
 	);
 	layers.push(layer('light', [circle({ d: 34, fill: ledColor, fo: 30 }), circle({ d: 12, fill: ledColor })], { p: led }));
 	pads.forEach((pad, i) => layers.push(...marker(`marker ${i + 1}`, pad, { on: markersOn })));
-	[60, 120, 180].forEach((t, i) => layers.push(pressRing(`press ${i}`, button, t - 4)));
+	[80, 180].forEach((t, i) => layers.push(pressRing(`press ${i}`, button, t - 4)));
 	return {
-		name: 'marker-board-modes',
-		caption: 'Each short press of the power button changes the mode: green is Auto, yellow is On, magenta is Off. The button and light positions are drawn for illustration.',
-		alt: 'A marker board with its markers. Each press of the power button changes the light: green for automatic with the markers on, yellow for on, magenta for off, then back to green.',
+		name: 'marker-board-power',
+		caption: 'The board starts with the markers off and its light yellow. Press the button to turn the markers on, and the light turns green. Press it again to turn them off. The button and light positions are drawn for illustration.',
+		alt: 'A marker board with its markers off and a yellow light. A press of the button turns the markers on and the light green. Another press turns the markers off and the light yellow again.',
 		w: W,
 		h: H,
 		fps: FPS,
 		frames: 240,
-		poster: 20,
+		poster: 120,
 		layers,
 	};
 };
@@ -565,7 +564,7 @@ export const scenes = [
 	calibrateScreen(),
 	zeroTracker(),
 	trackerLight(),
-	markerBoardModes(),
+	markerBoardPower(),
 	firmwareUpdate(),
 	dongleRecovery(),
 ];

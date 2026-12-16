@@ -25,7 +25,10 @@ Trackers and accessories connected through the dongle stop responding during the
 
 ## Update a marker board
 
-Open **Accessories**, find the marker board under **Added accessories**, and select **Update firmware over Bluetooth**. Keep the board switched on and nearby until the update finishes.
+1. Plug the marker board into the computer with a USB cable.
+2. Open **Devices** and open the marker board's **Advanced settings**.
+3. Select **Install update**.
+4. Leave the cable plugged in until Odyssey says the update is complete. The board's light blinks white while it is in update mode.
 
 ## If an update didn't finish
 
@@ -33,6 +36,7 @@ A device whose update was interrupted shows **In update mode** on the **Devices*
 
 - **Tracker**: plug it in with its USB cable and select **Recover tracker**. Leave it plugged in until recovery finishes.
 - **Dongle**: leave it plugged into the same USB port and select **Recover dongle** or **Retry update**, whichever Odyssey offers. Leave it plugged in until recovery is complete.
+- **Marker board**: leave it plugged in with its USB cable and select **Recover device**. Leave it plugged in until recovery is complete.
 
 If Odyssey asks you to put a dongle in update mode yourself:
 

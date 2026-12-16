@@ -1,6 +1,6 @@
 ---
 title: Set up the markers
-description: Where to put the six markers around your screen, and how to use and pair the marker board.
+description: Where to put the six markers around your screen, and how to turn them on with the marker board.
 sidebar:
   order: 2
 ---
@@ -33,32 +33,16 @@ Cover anything bright near the screen, or turn it off. If you can't, lower **Mar
 
 ## Turn the markers on and off
 
-The marker board powers the markers and has three modes. Press the board's power button to go to the next mode. Its light shows the mode.
+The marker board powers the markers. Its button turns them on and off, and its light shows which.
 
-{% animation name="marker-board-modes" /%}
+{% animation name="marker-board-power" /%}
 
-| Light | Mode |
+| Light | Markers |
 |---|---|
-| Green | **Auto**, markers on |
-| Off | **Auto**, markers off until a screen is in use |
-| Yellow | **On**: the markers stay on |
-| Magenta | **Off**: the markers stay off |
-| Blue | Ready to pair |
+| Yellow | Off |
+| Green | On |
+| Blinking white | The board is in update mode. See [Update firmware](/docs/guides/update-firmware/). |
 
-In **Auto**, the markers turn on when you zero or train on the screen, and turn off when the screen isn't in use. Auto needs the marker board to be paired with Odyssey Desktop and assigned to the screen.
+When the board starts, the markers are off and the light is yellow. Press and release the button to turn the markers on. The light turns green. Press it again to turn them off.
 
-## Pair the marker board
-
-Pair the marker board with the computer's Bluetooth or with an Odyssey dongle, so Odyssey can turn the markers on and off for you.
-
-1. In Odyssey Desktop, open **Accessories** and select **Pair accessories**.
-2. Choose **This computer's Bluetooth** or an Odyssey dongle.
-3. Press and hold the marker board's power button until the light turns red, about 3 seconds, then release it. The light turns blue while the board is ready to pair.
-4. Wait for the board to show **Ready to pair** under **Nearby**, then select **Pair accessory**. Keep the board nearby until pairing finishes.
-5. Under **Added accessories**, choose the screen the markers are on.
-
-The board stays ready to pair for 3 minutes. If the time runs out, hold the power button for 3 seconds again.
-
-The light stays red while you hold the button past 3 seconds, as a warning. If you keep holding it to 10 seconds, the board forgets every computer and dongle it is paired with. Its light flashes white four times, then the board is ready to pair again.
-
-If the markers stay on after you finish using the screen, open **Accessories** and select **Reset automatic mode**.
+Turn the markers on before you calibrate the screen, zero or train. Odyssey Desktop doesn't turn them on for you.

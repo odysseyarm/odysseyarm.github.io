@@ -42,9 +42,9 @@
 		"height": 360
 	},
 	{
-		"name": "marker-board-modes",
-		"alt": "A marker board with its markers. Each press of the power button changes the light: green for automatic with the markers on, yellow for on, magenta for off, then back to green.",
-		"caption": "Each short press of the power button changes the mode: green is Auto, yellow is On, magenta is Off. The button and light positions are drawn for illustration.",
+		"name": "marker-board-power",
+		"alt": "A marker board with its markers off and a yellow light. A press of the button turns the markers on and the light green. Another press turns the markers off and the light yellow again.",
+		"caption": "The board starts with the markers off and its light yellow. Press the button to turn the markers on, and the light turns green. Press it again to turn them off. The button and light positions are drawn for illustration.",
 		"width": 640,
 		"height": 360
 	},
