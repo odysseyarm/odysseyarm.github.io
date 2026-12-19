@@ -8,20 +8,20 @@ Odyssey Desktop comes with the latest firmware for each device. When an update i
 
 ## Update a tracker
 
+Trackers update only over the USB cable. A tracker connected through a dongle or Bluetooth shows **plug in USB to update** after its name.
+
 {% animation name="firmware-update" /%}
 
-1. Plug the tracker into the computer with its USB cable.
+1. Connect the tracker to this computer using the USB cable.
 2. Open **Devices** and open the tracker's **Advanced settings**.
 3. Select **Install update**.
-4. Leave the cable plugged in until Odyssey shows **Update complete**. The tracker restarts during the update, sometimes twice.
+4. Leave it plugged in until Odyssey shows **Update complete**. The tracker restarts during the update, sometimes twice.
 
 ## Update a dongle
 
 1. Open **Devices** and find the dongle.
 2. Select **Update dongle**.
-3. Leave the dongle plugged in until Odyssey says the update is complete.
-
-Trackers and accessories connected through the dongle stop responding during the update. You don't need to press anything on the dongle.
+3. Do not unplug the dongle or close Odyssey while the firmware update is in progress. Trackers and accessories connected through the dongle stop responding until the update is complete. You don't need to press anything on the dongle.
 
 ## Update a marker board
 
@@ -48,8 +48,8 @@ You should almost never need this. Dongles update through Odyssey like any other
 
 {% animation name="dongle-recovery-laird" /%}
 
-**Fanstel dongle**: its update button is on the board inside the case. Unplug the dongle and take its cover off. Hold the button while you plug the dongle back into the same USB port, then let go. Its red light stays on while it is in update mode.
+**Fanstel dongle**: its **Bootloader** button is on the board inside the case. Unplug the dongle and take its cover off. Press and hold the button while you plug the dongle back into the same USB port. Keep holding it for 2 seconds, then release it and leave the dongle plugged in. Its red light stays on while it is in update mode.
 
 {% animation name="dongle-recovery-fanstel" /%}
 
-Then select **Set up dongle** and leave the dongle plugged in.
+Then select **Set up dongle**, leave the dongle plugged in, and follow the steps on the screen.

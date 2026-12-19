@@ -8,7 +8,7 @@ A tracker works over its USB cable as soon as you plug it in. To use it without 
 
 ## Use the USB cable
 
-Plug the tracker into the computer with its USB cable. It appears under **2. Choose a tracker** on the **Setup** page. Select it.
+Connect the tracker to this computer using the USB cable. It appears under **2. Choose a tracker** on the **Setup** page. Select it.
 
 ## Pair with a dongle
 
@@ -17,19 +17,19 @@ Plug the tracker into the computer with its USB cable. It appears under **2. Cho
 1. Plug the dongle and the tracker into the computer. Use the tracker's USB cable.
 2. On the **Setup** page, select **Pair tracker**.
 3. Select **Start pairing** next to the dongle.
-4. Select **Start pairing** next to the tracker.
-5. Keep the tracker near the dongle and wait. Pairing can take up to 2 minutes.
+4. Press the button on the tracker, or select **Start pairing** next to the tracker.
+5. Keep the tracker within range of the dongle and wait. Pairing can take up to 2 minutes.
 6. When Odyssey shows **Paired with** and the dongle's name, unplug the dongle and plug it back in.
 7. Select **Back to Setup**.
 
-If pairing doesn't finish, keep the tracker near the dongle and select **Pair again**.
+If pairing fails, make sure the tracker is turned on and within range of the dongle, then select **Pair again**.
 
 ## Pair with this computer's Bluetooth
 
 1. Turn on the computer's Bluetooth.
 2. Plug the tracker in with its USB cable.
 3. On the **Setup** page, select **Pair tracker**, then select **Pair this computer**.
-4. Keep the tracker nearby and wait. Pairing can take up to 2 minutes.
+4. Keep the tracker within range of this computer and wait. Pairing can take up to 2 minutes.
 
 ## Switch between Bluetooth and USB
 
