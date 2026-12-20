@@ -2,14 +2,14 @@
 	{
 		"name": "marker-placement",
 		"alt": "A TV with three markers along its top edge and three along its bottom edge, at one fifth, half and four fifths of its width. Each marker turns so a numbered edge faces the picture: 1, 2 and 3 along the top from left to right, and 4, 1 and 2 along the bottom.",
-		"caption": "Three markers along the top edge and three along the bottom edge, at one fifth, half and four fifths of the screen's width. Turn each one so its number faces the picture: 1, 2 and 3 along the top, 4, 1 and 2 along the bottom.",
+		"caption": "Top and bottom, as the placement screen in Odyssey Desktop shows it. Each orange circle holds the number on the back of the marker that goes against the edge of the picture: 1, 2 and 3 along the top, 4, 1 and 2 along the bottom.",
 		"width": 640,
 		"height": 360
 	},
 	{
 		"name": "marker-placement-sides",
 		"alt": "A TV on a table with three markers along its top edge and three along its bottom edge. The bottom markers reflect off the table top, so they move: one to the middle of the left edge and two to the right edge, each turned so its number faces the picture.",
-		"caption": "When markers along the bottom edge get blocked or reflect off the table, keep the top three still and move the other three: one to the left edge with 4 facing the picture, and two to the right edge with 1 and 2 facing it.",
+		"caption": "Top and sides, for when markers along the bottom edge get blocked or reflect off the table. The top three stay still. The other three move: one to the left edge with 4 against the picture, and two to the right edge with 1 and 2 against it.",
 		"width": 640,
 		"height": 360
 	},
@@ -30,7 +30,7 @@
 	{
 		"name": "calibrate-screen",
 		"alt": "A dark screen with six markers around it and a round target. The ring around the target fills while the tracker is held still, turns green, and the target moves on. A small tracker picture tilts left, then right, then level. On the second target, the tracker moves and the ring starts again. A row of 15 dots fills one dot per finished target.",
-		"caption": "Hold the tracker steady on each target until the ring fills, tilted the way the target asks. If you move, the ring starts again. Each finished target keeps its dot.",
+		"caption": "After Start aiming, the display shows one target at a time. Hold the tracker steady until the ring fills, tilted the way the tracker picture at the bottom shows. If you move, the ring starts again. Each finished target fills a dot.",
 		"width": 640,
 		"height": 360
 	},

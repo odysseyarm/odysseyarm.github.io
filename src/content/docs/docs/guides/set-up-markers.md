@@ -1,58 +1,63 @@
 ---
 title: Set up the markers
-description: Where to put the six markers around your screen, and how to turn them on with the marker board.
+description: Where to put the six markers around your screen, which way to turn each one, and how to turn them on with the marker board.
 sidebar:
   order: 2
 ---
-The tracker finds the screen by its six infrared markers. Put them around the screen once, then calibrate the screen with them in place.
+The tracker finds the screen by its six infrared markers. You place them while you calibrate the screen: Odyssey Desktop shows a guide for each marker on the screen itself, and you put each marker where its guide is.
 
-## Place the markers
+## The numbers on each marker
 
-The most common layout puts three markers along the top edge of the screen and three along the bottom edge, just outside the picture. When you calibrate, Odyssey shows a guide for each marker on the screen, so you can match them there. See [Match the guides on the screen](#match-the-guides-on-the-screen).
+Each marker has its light on the front, off to one side, and the numbers 1 to 4 on the back, one beside each edge. Odyssey tells the markers apart by which numbered edge faces the picture, so each marker needs the right edge against the screen.
+
+Odyssey Desktop shows which edge that is. On the placement screen, each guide is a drawing of the front of a marker with an orange circle beside one edge. The number in the circle is the number on the back of the marker, and that edge goes against the edge of the picture.
+
+To match a marker to its guide:
+
+1. Turn the marker over and find that number on its back.
+2. Turn the marker back so the light faces the room, with the numbered edge against the edge of the picture.
+
+If the display is big enough, the middle of the placement screen also shows the selected marker from the back, with all four numbers and the one to use in orange. Beside it, the same marker turns over to show its front next to a block labeled **Picture**.
+
+## Place the markers with Odyssey Desktop
 
 {% animation name="marker-placement" /%}
 
-1. Put one marker above the top edge in the middle, and one above the top edge a fifth of the way in from each side.
-2. Put the other three below the bottom edge, in line with the top three.
-3. Turn each marker so the right number faces the picture. From left to right, the top row has 1, 2 and 3 against the screen's edge, and the bottom row has 4, 1 and 2. See [Turn each marker the right way](#turn-each-marker-the-right-way).
-4. Fix each marker in place. If a marker moves after you calibrate, calibrate the screen again.
+1. On the **Setup** page, under **1. Choose a display**, select **Calibrate manually**.
+2. On the **Manual screen calibration** page, fill in the **Screen**, **Screen size** and **Tracker** cards, then select **Show marker positions**. See [Calibrate your screen](/docs/guides/calibrate-screen/).
+3. The display you chose shows **Place your markers**, a thin orange line around the edge of the picture, and six guides just outside it. Choose a layout at the top: **Top and bottom** or **Top and sides**.
+4. Put each marker where its guide is, with the number in its orange circle against the edge of the picture.
+5. Fix each marker in place, then select **Start aiming**.
+
+With **Top and bottom**, three markers go above the top edge and three below the bottom edge, in the middle and a fifth of the way in from each side. From left to right, the top row has 1, 2 and 3 against the picture, and the bottom row has 4, 1 and 2.
+
+If a marker moves after you calibrate, calibrate the screen again.
 
 ### If the bottom edge doesn't work
 
-Markers along the bottom edge often get blocked by a stand, a soundbar or the players, and a table or floor below the screen can reflect them. A reflection looks like one more marker to the tracker. If that happens, keep the top three where they are and move the bottom three to the sides of the screen.
+Markers along the bottom edge often get blocked by a stand, a soundbar or the players, and a table or floor below the screen can reflect them. A reflection looks like one more marker to the tracker. On the placement screen, select **Top and sides**. The top three guides stay where they are, and the other three move to the sides.
 
 {% animation name="marker-placement-sides" /%}
 
-1. Put one marker beside the left edge, halfway down, with 4 against the edge.
-2. Put two markers beside the right edge, one a little above the middle with 1 against the edge, and one a little below it with 2 against the edge.
+With **Top and sides**, one marker goes beside the left edge halfway down, with 4 against the picture. Two go beside the right edge, one a little above the middle with 1 against the picture, and one a little below it with 2.
 
-### Turn each marker the right way
+### Move or turn a guide
 
-Each marker has the numbers 1 to 4 on its back, one at each edge, and its light sits off-center. So a marker looks different to the tracker depending on which edge faces the picture, and Odyssey tells the markers apart that way. Two markers along the same edge must not have the same number against it.
+To put a marker somewhere else, select **Freeform** on the placement screen.
 
-The guides on the screen show which number goes against the picture's edge. On the front of the marker, that is the edge with the number highlighted beside it.
+- **Move a guide**: drag it, or select it and use the arrow keys.
+- **Turn a guide**: right-click it, press R, or select **Turn selected marker**. Each turn moves the orange circle to the next number.
+- **Select the next guide**: press Space.
 
-## Match the guides on the screen
+You can also press T, S or F to choose a layout, Enter to start aiming, and Escape to close the placement screen.
 
-When you select **Show marker positions** during calibration, the display shows **Place your markers** and a guide for each marker, just outside the picture. A thin orange line marks the edge of the picture.
-
-1. Choose a layout: **Top and bottom**, **Top and sides** or **Freeform**. **Top and bottom** is recommended. Choose **Top and sides** if there's no room below the screen or you see reflections.
-2. Put each marker just outside the picture, where its guide is, with its highlighted number against the picture's edge.
-3. Select **Start aiming**.
-
-To change a guide, choose **Freeform**. Drag a guide to move it, or use the arrow keys. Right-click a guide or press R to turn it. Space selects the next guide. You can also press T, S or F to choose a layout, Enter to start and Escape to cancel.
+The line above **Start aiming** tells you when a layout won't work:
 
 | Odyssey says | What to do |
 |---|---|
 | **Move the markers farther apart.** | Space the guides out. |
 | **Turn the markers so no two along one edge have the same number against it.** | Turn one of the guides, then turn its marker to match. |
 | **Line up three markers across the top. Keep the others below them.** | Put three guides in a row along the top edge. |
-
-Other layouts work too, as long as they follow these rules:
-
-- **All six at once.** All six markers must be turned on and in the tracker's view at the same time.
-- **Three across the top.** Three markers must lie in a row across the top, with the others below them.
-- **Not too close together.** Markers so close that they look like one spot count as one.
 
 ## Keep other bright lights away from the screen
 
