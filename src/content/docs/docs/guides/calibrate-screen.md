@@ -20,25 +20,32 @@ Before you start:
 
 {% animation name="calibrate-screen" /%}
 
-1. On the **Setup** page, under **1. Choose a display**, choose the display and select **Calibrate manually**.
-2. Under **Screen**, choose the screen number to save the calibration as.
-3. Under **Screen size**, check the size in inches, corner to corner, as listed on the box. If the display reports its size, Odyssey fills it in. If the field is empty or the number looks wrong, [measure the screen by hand](#measure-the-screen-by-hand).
-4. Under **Tracker**, choose your tracker.
-5. Select **Show marker positions**. The display shows six guides. Move your markers to match them, then select **Start aiming**. See [Match the guides on the screen](/docs/guides/set-up-markers/#match-the-guides-on-the-screen).
-6. Aim at the first target and hold steady until the ring fills. Do the same for each target that follows. See [Follow the targets](#follow-the-targets).
-7. Odyssey reports the check error in millimeters. Select **Save screen and zero**.
+1. In Odyssey Desktop, open the **Setup** page. Under **1. Choose a display**, choose the display and select **Calibrate manually**. The **Manual screen calibration** page opens.
+2. On that page, fill in each card:
+   - **Display**: the display you're calibrating.
+   - **Screen**: the screen number to save the calibration as.
+   - **Screen size**: the size in inches, corner to corner, as listed on the box. If the display reports its size, Odyssey fills it in. If the field is empty or the number looks wrong, [measure the screen by hand](#measure-the-screen-by-hand).
+   - **Tracker**: your tracker.
+3. Select **Show marker positions** at the bottom of the page. The display you chose shows **Place your markers** and six guides around the picture. Put each marker on its guide, with the number in the guide's orange circle against the edge of the picture. [Set up the markers](/docs/guides/set-up-markers/) explains the numbers and layouts.
+4. Select **Start aiming**. The display goes dark and shows the first target.
+5. Aim at the target and hold steady until the ring around it fills. Do the same for each target that follows. See [Follow the targets](#follow-the-targets).
+6. After the last target, the display closes and the **Manual screen calibration** page shows **Check error across three aims** and a number of millimeters, and the sight offset that Odyssey measured. Select **Save screen and zero**.
 
 Saving replaces this screen's calibration for all trackers, and the zero for this tracker only. Other trackers may need to be zeroed again. See [Zero your tracker](/docs/guides/zero-tracker/).
 
 ### Follow the targets
 
-Each target says where to stand and how to hold the tracker:
+The display shows one target at a time: a white dot with a ring around it. Opposite the target, at the top or bottom of the display, Odyssey shows:
 
-- **How far**: **Near**, **Midway** or **Far** from the screen.
-- **How high**: for example **Eye level**, **Raise the tracker** or **Low on the left**.
-- **How to tilt**: **Tilt 25° left**, **Tilt 25° right** or **Keep level**. The tracker picture leans the same way.
+- **Aim** and the target's number out of 15, with a dot for each target. The last three read **Check aim**.
+- How far to stand: **Near**, **Midway** or **Far** from the screen.
+- How high to hold the tracker: for example **Eye level**, **Raise the tracker** or **Low on the left**.
+- How to tilt it: **Tilt 25° left**, **Tilt 25° right** or **Keep level**, beside a picture of the tracker that leans the same way.
+- A line that says what to do now, from the table below.
 
-The ring fills while you hold steady. If you move or the tracker loses sight of a marker, the ring starts again, but the targets you've finished stay done. The last 3 of the 15 targets are checks. They measure how far off the result is, and don't change it.
+The **Manual screen calibration** page in Odyssey Desktop shows the same target number, distance and height, if you can see it.
+
+The ring fills while you hold steady. If you move or the tracker loses sight of a marker, the ring starts again, but the targets you've finished keep their dots. The last 3 of the 15 targets are checks. They measure how far off the result is, and don't change it.
 
 | Odyssey shows | What to do |
 |---|---|
@@ -48,9 +55,12 @@ The ring fills while you hold steady. If you move or the tracker loses sight of 
 | **Step farther back** | Move back from the screen. **Far** needs to be clearly farther than your first target. |
 | **Check the markers and tilt** | Check that the markers match the guides, and tilt the tracker the way the target asks. |
 
-To stop, press Escape.
+To stop, press Escape. **Esc to cancel** shows in the bottom right corner of the display.
 
 ### If the check fails
+
+If the result doesn't hold up, the **Manual screen calibration** page shows a red message near the bottom, and no **Save screen and zero** button.
+
 
 | Odyssey says | What to do |
 |---|---|
@@ -58,28 +68,29 @@ To stop, press Escape.
 | **Match the six marker guides and keep the tracker within 30° of level.** | Check that each marker sits on its guide, then start again. |
 | **Step closer and farther away, and tilt the tracker both ways when prompted.** | Move to each distance and tilt that the targets ask for. |
 | **The marker views disagree.** | Check that no marker moved, then start again and hold still at each target. |
-| **Check error** and a number of millimeters | Check the marker positions, then select **Start over**. |
+| **Check error** and a number of millimeters | Check the marker positions, then select **Start over** on the same page. |
 
 ### Measure the screen by hand
 
 If the display doesn't report its size, measure it with a tape measure or a credit card. It takes about a minute. The tape measure is more accurate. The card is quicker.
 
+Both start in the **Screen size** card on the **Manual screen calibration** page. Under **Measure the size by hand**, select **Use a tape measure** or **Use a credit card**. The card then shows the steps, with **Tape measure** and **Credit card** at the top to switch between them.
+
 **With a tape measure**:
 
-1. Under **Screen size**, select **Use a tape measure**.
-2. Select **Show the line**. A line with a tick at each end fills the screen.
-3. Lay the tape along the line and read the length from the middle of one tick to the middle of the other. Press Escape to return.
-4. Enter the length you read, and choose **in**, **cm** or **mm**.
-5. Select **Use this size**.
+1. Select **Show the line**. The display you're calibrating shows a line with a tick at each end. If Odyssey Desktop is on that display, the line fills the window.
+2. Lay the tape along the line and read the length from the middle of one tick to the middle of the other. If the line fills the Odyssey Desktop window, press Escape to return.
+3. In the **Screen size** card, enter the length you read, and choose **in**, **cm** or **mm**.
+4. Select **Use this size**.
 
 **With a credit card**: any bank card, driver's license or ID card works.
 
-1. Under **Screen size**, select **Use a credit card**.
-2. Select **Show the frame**. A white frame fills the screen.
-3. Hold the card flat against the screen, inside the frame, and look straight at it. Use the arrow keys to resize the frame until it matches the card. Page Up and Page Down resize it in bigger steps. Press Enter to return.
+1. Select **Show the frame**. The display you're calibrating shows a white frame.
+2. Hold the card flat against the screen, inside the frame, and look straight at it.
+3. Resize the frame until it matches the card exactly, with no dark gap and none of the frame covered. If the frame fills the Odyssey Desktop window, use the arrow keys, or Page Up and Page Down for bigger steps, then press Enter to return. If it's on another display, move the slider in the **Screen size** card.
 4. Select **Use this size**.
 
-Odyssey shows how wide the picture is and, if the TV reports a size, how close the two are.
+Before you select **Use this size**, the card shows how wide the picture is and, if the TV reports a size, how close the two are.
 
 ## Calibrate with the depth camera
 
@@ -88,16 +99,16 @@ Automatic calibration measures the screen and markers with the Orbbec depth came
 {% animation name="calibrate-screen-camera" /%}
 
 1. Plug the Orbbec depth camera into the computer. A USB 3 port directly on the computer works best.
-2. On the **Setup** page, under **1. Choose a display**, select **Automatic calibration**.
-3. Answer each question: what you're calibrating (**TV or monitor** or **Projector**), which display, which camera, and how big the screen is. For a projector, the size is optional. Then select **Next**. If Odyssey asks for the camera software, select **Get camera software**. You need to accept Orbbec's End User License Agreement to install it.
-4. Point the camera at the screen so the whole screen is in view, then select **Start**. After the countdown, a pattern of white dots fills the screen. Keep the camera still. If the dots aren't clear and white on black, adjust **Brightness**.
-5. The screen goes dark. Keep the camera where it is and turn on all six markers. If the marker board's light is yellow, press its button once to turn it green. When Odyssey shows **All 6 markers found**, select **Measure**.
-6. Check the result and select **Save calibration**.
-7. Zero your tracker again. See [Zero your tracker](/docs/guides/zero-tracker/).
+2. On the **Setup** page, under **1. Choose a display**, select **Automatic calibration**. It's the small button below **Calibrate manually**. The automatic calibration page opens, with its steps across the top: **Setup**, **Position**, **Measure**, **Markers** and **Review**.
+3. In **Setup**, answer each numbered question: **1. What are you calibrating?** (**TV or monitor** or **Projector**), **2. Which display?**, **3. Which camera?** and **4. How big is the screen?** For a projector, the size is optional. If Odyssey asks for the camera software under **3. Which camera?**, select **Get camera software**. You need to accept Orbbec's End User License Agreement to install it. Then select **Next**.
+4. In **Position**, point the camera at the screen so the whole screen is in view, then select **Start**. After the countdown, a pattern of white dots fills the display. Keep the camera still. If the dots aren't clear and white on black, move the **Brightness** slider on the page.
+5. In **Markers**, the display goes dark. Keep the camera where it is and turn on all six markers. If the marker board's light is yellow, press its button once to turn it green. When the page shows **All 6 markers found**, select **Measure**.
+6. In **Review**, check the result and select **Save calibration**.
+7. The page shows **All done**. Select **Zero tracker** to zero your tracker again. See [Zero your tracker](/docs/guides/zero-tracker/).
 
 Odyssey starts using the new calibration within 2 seconds.
 
-The result reads:
+In **Review**, the result reads:
 
 - **Calibration looks good**: save it.
 - **Calibration could be more accurate**: follow the advice on the page and select **Recalibrate**, or select **Save anyway**.
@@ -112,4 +123,4 @@ If the calibration stops:
 
 ## Go back to an earlier calibration
 
-On the **Setup** page, select **Calibration history** under the display. Find the calibration under **Earlier calibrations**, select **Restore**, then select **Restore calibration**. This replaces the current calibration and removes every adjustment made after it.
+On the **Setup** page, in the **1. Choose a display** card, select **Calibration history** below the display's status line. Find the calibration under **Earlier calibrations**, select **Restore**, then select **Restore calibration**. This replaces the current calibration and removes every adjustment made after it.
