@@ -1,22 +1,22 @@
 [
 	{
 		"name": "marker-placement",
-		"alt": "A TV with three markers along its top edge and three along its bottom edge, at one fifth, half and four fifths of its width. The markers start all turned the same way, then turn so that in each row a different side faces the screen.",
-		"caption": "Three markers along the top edge and three along the bottom edge, at one fifth, half and four fifths of the screen's width. In each row, turn the markers so a different side faces the screen.",
+		"alt": "A TV with three markers along its top edge and three along its bottom edge, at one fifth, half and four fifths of its width. Each marker turns so a numbered edge faces the picture: 1, 2 and 3 along the top from left to right, and 4, 1 and 2 along the bottom.",
+		"caption": "Three markers along the top edge and three along the bottom edge, at one fifth, half and four fifths of the screen's width. Turn each one so its number faces the picture: 1, 2 and 3 along the top, 4, 1 and 2 along the bottom.",
 		"width": 640,
 		"height": 360
 	},
 	{
 		"name": "marker-placement-sides",
-		"alt": "A TV on a table with three markers along its top edge and three along its bottom edge. The bottom markers reflect off the table top, so they move: one to the middle of the left edge and two to the right edge.",
-		"caption": "When markers along the bottom edge get blocked or reflect off the table, move them: one on the left edge and two on the right edge, with the top three where they were. The two on the right face the screen with different sides.",
+		"alt": "A TV on a table with three markers along its top edge and three along its bottom edge. The bottom markers reflect off the table top, so they move: one to the middle of the left edge and two to the right edge, each turned so its number faces the picture.",
+		"caption": "When markers along the bottom edge get blocked or reflect off the table, keep the top three still and move the other three: one to the left edge with 4 facing the picture, and two to the right edge with 1 and 2 facing it.",
 		"width": 640,
 		"height": 360
 	},
 	{
 		"name": "marker-view",
-		"alt": "Two camera views. On the left, the six markers show as six bright dots around the screen. On the right, a lamp adds a seventh bright dot, which the calibration can't tell from a marker.",
-		"caption": "What the camera sees. Left: six markers, ready to measure. Right: a lamp adds a seventh bright spot, so the measurement can't go on until it is covered.",
+		"alt": "Two views from the tracker. On the left, the six markers show as six bright dots around the screen. On the right, a lamp adds a seventh bright dot, which Odyssey can't tell from a marker.",
+		"caption": "What the tracker sees. Left: the six markers. Right: a lamp adds a seventh bright spot, which looks like one more marker until it is covered.",
 		"width": 640,
 		"height": 360
 	},
@@ -29,15 +29,29 @@
 	},
 	{
 		"name": "calibrate-screen",
-		"alt": "A depth camera in front of the TV with the whole screen in view. The TV shows a pattern of white dots, then goes dark while the six markers switch on.",
-		"caption": "The camera measures the screen from the dot pattern, then the screen goes dark and the camera finds the six markers.",
+		"alt": "A dark screen with six markers around it and a round target. The ring around the target fills while the tracker is held still, turns green, and the target moves on. A small tracker picture tilts left, then right, then level. On the second target, the tracker moves and the ring starts again. A row of 15 dots fills one dot per finished target.",
+		"caption": "Hold the tracker steady on each target until the ring fills, tilted the way the target asks. If you move, the ring starts again. Each finished target keeps its dot.",
 		"width": 640,
 		"height": 360
 	},
 	{
-		"name": "zero-tracker",
+		"name": "calibrate-screen-camera",
+		"alt": "A depth camera in front of the TV with the whole screen in view. The TV shows a pattern of white dots, then goes dark while the six markers turn on.",
+		"caption": "The depth camera measures the screen from the dot pattern, then the screen goes dark and the camera finds the six markers.",
+		"width": 640,
+		"height": 360
+	},
+	{
+		"name": "zero-tracker-shot",
+		"alt": "A target on the screen and a red crosshair off to one side. Keep zeroing on each shot is checked, a shot is fired, and the crosshair moves onto the center of the target.",
+		"caption": "With Keep zeroing on each shot checked, aim at the center of the target and fire. The red crosshair moves to where you aim.",
+		"width": 640,
+		"height": 360
+	},
+	{
+		"name": "zero-tracker-key",
 		"alt": "A target on the screen and a red crosshair off to one side. The Z key is pressed and the crosshair moves onto the center of the target.",
-		"caption": "Aim at the center of the target and press Z. The red crosshair moves to where you aim.",
+		"caption": "Or aim at the center of the target and press Z. The red crosshair moves to where you aim.",
 		"width": 640,
 		"height": 360
 	},
