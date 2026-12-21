@@ -39,8 +39,10 @@ The bar at the top of every page shows a mark for each tracker, dongle and marke
 1. Check that the markers haven't moved since you calibrated. If they have, [calibrate the screen](/docs/guides/calibrate-screen/) again.
 2. Make sure the camera on the tracker is clean, and that there are no obstructions between the tracker and the markers.
 3. [Zero the tracker](/docs/guides/zero-tracker/) again.
-4. If you moved the tracker's mount, [calibrate the sight offset](/docs/guides/zero-tracker/#calibrate-the-sight-offset) again.
+4. If you moved the tracker's mount, [change the sight offset](/docs/guides/zero-tracker/#change-the-sight-offset).
 5. If the aim is still far off, remove the zero and zero again.
+
+If the point on the screen stutters, check the **Screen groups** card on the **Setup** page. **Exposure** should be set to **From group**. **Auto** is experimental and can make tracking stutter. See [Screens with different marker power](/docs/guides/calibrate-screen/#screens-with-different-marker-power).
 
 ## The markers don't turn on
 
