@@ -4,7 +4,7 @@ description: Align your point of aim with your point of impact, measure the sigh
 sidebar:
   order: 5
 ---
-Zeroing aligns your point of aim with your point of impact. When you [calibrate the screen](/docs/guides/calibrate-screen/) with your tracker, Odyssey zeroes that tracker too. Zero again after you mount a tracker on a weapon, and zero your other trackers after you calibrate a screen.
+Zeroing aligns your point of aim with your point of impact. Zero each tracker after you mount it on a weapon, and again after you calibrate a screen. If you [calibrate with your tracker](/docs/guides/calibrate-screen/#calibrate-with-your-tracker) and select **Save screen and zero**, that tracker is zeroed too, but check it here before you rely on it.
 
 Keep the training weapon's sights set like your real weapon's, and zero in Odyssey rather than moving the sights.
 
@@ -14,8 +14,8 @@ On the **Setup** page, under **3. Check your aim**, select **Zero tracker**. The
 
 - A line that says whether the tracker is ready, for example **Ready. Aim at the center of the target and fire.**
 - The **Keep zeroing on each shot** checkbox, checked each time the window opens.
-- The sight offset picture and **Calibrate sight offset**.
 - **Zero without a shot (Z key)**.
+- The sight offset picture and **Edit sight offset**.
 - **Save zero**, once the zero has changed, under a yellow note that says it isn't saved yet.
 - **Advanced settings**, for the shot delay and for undoing or removing a zero.
 
@@ -47,19 +47,16 @@ If you'd rather not fire, you can zero with the Z key instead. **Zero without a 
 3. Check that the red crosshair follows your aim.
 4. Select **Save zero** in the panel.
 
-## Calibrate the sight offset
+## Change the sight offset
 
-Odyssey needs to know where the tracker sits relative to your sights. Calibrating the screen with your tracker measures it. If you move the tracker's mount, measure it again. Zeroing doesn't change it.
+Odyssey needs to know where the tracker sits relative to your sight. Manual calibration asks for it under **Where is the sight?**, and otherwise Odyssey assumes a typical mount. Change it here if you move the tracker's mount.
 
-The Zero window's panel shows the sight offset as a picture, looking toward the screen. The ring is your sights and the box is the tracker. Below it, Odyssey says how far the tracker sits from the sights, for example **72 mm below sight**, and whether that was **Calibrated** or is **Assumed, not measured yet**.
+The Zero window's panel shows the sight offset as a picture, looking toward the screen. The ring is your sight and the box is the tracker. Below it, Odyssey says how far the tracker sits from the sight, for example **64 mm below sight**, and whether that was **Calibrated** or is **Assumed, not measured yet**.
 
-1. In the Zero window, save or undo any changes to the zero. **Calibrate sight offset** can't be selected while the zero has unsaved changes.
-2. Select **Calibrate sight offset**, below the sight offset picture. The **Calibrate sight offset** page opens in Odyssey Desktop.
-3. Select **Start aiming**. The display shows a target in the center.
-4. Aim at the center from each of the five positions that the display asks for: near, far, tilted 25° left, tilted 25° right, and once more as a check. Hold steady until the ring fills each time. No shots are needed.
-5. The **Calibrate sight offset** page shows **Check aim** and how many millimeters the check was off target. Select **Save sight offset**.
-
-Saving replaces this tracker's sight offset and zero. The screen's calibration stays the same. The display must be calibrated first.
+1. In the Zero window's panel, select **Edit sight offset**, below the sight offset picture.
+2. Enter **Left of sight (mm)** and **Below sight (mm)**, measured from the middle of the tracker to the sight line. Use negative values for right or above.
+3. Zero again, with a shot or the Z key. The new offset applies to that zero, and the fields close. **Save zero** can't be selected while the fields are open.
+4. Select **Save zero** to keep the zero and the new offset. To leave the offset as it was, select **Cancel sight offset edit** instead of zeroing.
 
 ## Shot delay
 

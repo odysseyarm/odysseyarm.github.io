@@ -8,7 +8,7 @@ Odyssey Desktop comes with the latest firmware for each device. Open the **Devic
 
 ## Update a tracker
 
-Trackers update only over the USB cable. A tracker connected through a dongle or Bluetooth shows **[plug in USB to update]** after its name, and its card says **To update, connect it to this computer using the USB cable.**
+Trackers update only over the USB cable. A tracker connected only through a dongle or Bluetooth shows **[plug in USB to update]** after its name, and its card says **Update from** one version **to** another, with **To update, connect it to this computer using the USB cable.** below it. If the tracker is connected both ways, Odyssey uses the USB cable for the update.
 
 {% animation name="firmware-update" /%}
 
@@ -24,6 +24,8 @@ Trackers update only over the USB cable. A tracker connected through a dongle or
 3. Do not unplug the dongle or close Odyssey while the firmware update is in progress. Trackers and accessories connected through the dongle stop responding until the update is complete. You don't need to press anything on the dongle.
 
 ## Update a marker board
+
+When a marker board needs an update, its row on the **Accessories** page may show **Marker board firmware update available.**, or **Marker board needs a firmware update. Connect it by USB and select Install update in Devices.**
 
 1. Plug the marker board into the computer with a USB cable.
 2. On the **Devices** page, in the marker board's card, select **Advanced settings**.
