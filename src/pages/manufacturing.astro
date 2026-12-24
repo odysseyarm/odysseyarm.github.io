@@ -1,0 +1,301 @@
+---
+import Base from '../layouts/Base.astro';
+import { factoryImages } from '../lib/releases';
+
+// For the people who build Odyssey hardware, so it isn't in the menu or in search results.
+// src/lib/unit-file.ts makes the file in the browser; worker/index.ts fetches the firmware
+// from GitHub. `?nightly` tests with the Nightly firmware.
+const images = await factoryImages();
+---
+
+<Base title="Manufacturing" description="Program and check Odyssey hardware." noindex>
+	<section class="section">
+		<div class="container" id="manufacturing" data-images={JSON.stringify(images)}>
+			<div class="tabs" role="group" aria-label="What are you building?">
+				<button type="button" aria-pressed="true" data-tab="unit">Trackers and marker boards</button>
+				<button type="button" aria-pressed="false" data-tab="dongle">Dongles</button>
+			</div>
+
+			<div class="card" data-panel="unit">
+				<h1>Program a unit</h1>
+				<p>Make a file with the firmware and this unit's serial number, then write it with nRF Connect Programmer.</p>
+				<p class="notice" id="notice" hidden></p>
+				<ol class="steps">
+					<li>
+						<h2>Enter the unit's details</h2>
+						<p>Copy them from the production log. Use each serial number for one unit only.</p>
+						<form id="unit-form" novalidate>
+							<div class="field wide">
+								<label for="product">Product</label>
+								<select id="product" name="product">
+									<option value="lite1">ATS Lite1</option>
+									<option value="marker">Marker board</option>
+								</select>
+							</div>
+							<div class="field wide">
+								<label for="serial">Serial number</label>
+								<input id="serial" name="serial" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="serial-hint" />
+								<p id="serial-hint" class="hint">L1- and six digits, such as L1-000001</p>
+							</div>
+							<div class="field">
+								<label for="revision">Hardware revision</label>
+								<input id="revision" name="revision" autocomplete="off" spellcheck="false" aria-describedby="revision-hint" />
+								<p id="revision-hint" class="hint">Up to 8 characters, such as A.1</p>
+							</div>
+							<div class="field">
+								<label for="batch">Batch</label>
+								<input id="batch" name="batch" autocomplete="off" spellcheck="false" aria-describedby="batch-hint" />
+								<p id="batch-hint" class="hint">Up to 16 characters, such as B01</p>
+							</div>
+							<div class="field">
+								<label for="date">Manufacture date</label>
+								<input id="date" name="date" type="date" aria-describedby="date-hint" />
+								<p id="date-hint" class="hint">The day this unit was made</p>
+							</div>
+							<div class="action wide">
+								<button class="button" id="download" type="submit" disabled>Download file</button>
+								<p id="file-status" role="status"></p>
+							</div>
+						</form>
+					</li>
+					<li>
+						<h2>Write the file to the board</h2>
+						<p>Use nRF Connect Programmer on this computer.</p>
+						<ol class="actions">
+							<li>Connect the J-Link to the board and turn the board on.</li>
+							<li>In Programmer, remove the last unit's file, then add <strong id="file-name">this unit's file</strong>.</li>
+							<li>Select <strong>Erase &amp; write</strong>. Leave the board connected until it finishes.</li>
+						</ol>
+					</li>
+					<li>
+						<h2>Check the unit</h2>
+						<p>Connect the unit with USB. In Odyssey, open <strong>Settings</strong>, select <strong>Show USB diagnostics</strong>, then <strong>Copy report</strong>. Paste it here.</p>
+						<label for="unit-report">USB report from Odyssey</label>
+						<textarea id="unit-report" rows="6" spellcheck="false" autocomplete="off"></textarea>
+						<p class="check" id="unit-check" role="status"></p>
+						<button class="button secondary" id="next-unit" type="button">Next unit</button>
+					</li>
+				</ol>
+			</div>
+
+			<div class="card" data-panel="dongle" hidden>
+				<h1>Set up a dongle</h1>
+				<p>Odyssey installs the dongle firmware over USB. You don't need a J-Link or a file.</p>
+				<ol class="steps">
+					<li>
+						<h2>Plug in the dongle</h2>
+						<p>Use a USB port on this computer and open Odyssey.</p>
+					</li>
+					<li>
+						<h2>Select Set up dongle</h2>
+						<p>Follow the steps in Odyssey. Leave the dongle in the same USB port until setup finishes.</p>
+					</li>
+					<li>
+						<h2>Check the dongle</h2>
+						<p>In Odyssey, open <strong>Settings</strong>, select <strong>Show USB diagnostics</strong>, then <strong>Copy report</strong>. Paste it here.</p>
+						<label for="dongle-report">USB report from Odyssey</label>
+						<textarea id="dongle-report" rows="5" spellcheck="false" autocomplete="off"></textarea>
+						<p class="check" id="dongle-check" role="status"></p>
+						<button class="button secondary" id="next-dongle" type="button">Next dongle</button>
+					</li>
+				</ol>
+			</div>
+			<noscript><p>Turn on JavaScript to use this page.</p></noscript>
+		</div>
+	</section>
+</Base>
+
+<script src="../scripts/manufacturing.ts"></script>
+
+<style>
+	.section {
+		padding-block: 2rem 4rem;
+	}
+	.tabs {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.6rem;
+		margin-bottom: 1.5rem;
+	}
+	.tabs button {
+		min-height: 2.75rem;
+		padding: 0 1.25rem;
+		border: 1px solid var(--border);
+		border-radius: 999px;
+		background: none;
+		color: var(--text);
+		font: inherit;
+		cursor: pointer;
+	}
+	.tabs button[aria-pressed='true'] {
+		border-color: var(--accent);
+		background: #3d2510;
+		color: var(--text-strong);
+		font-weight: 600;
+	}
+	.card {
+		padding: clamp(1.25rem, 3vw, 2rem);
+		border: 1px solid var(--border);
+		border-radius: var(--radius);
+		background: var(--bg-raised);
+	}
+	h1 {
+		font-size: clamp(2rem, 4vw, 2.5rem);
+		margin-bottom: 0.5rem;
+	}
+	h2 {
+		font-size: 1.375rem;
+		margin-bottom: 0.25rem;
+	}
+	strong {
+		color: var(--text-strong);
+	}
+	.notice {
+		padding: 0.75rem 1rem;
+		border-radius: 10px;
+		background: var(--warning-bg);
+		color: var(--warning-text);
+		font-weight: 600;
+	}
+	.steps {
+		list-style: none;
+		counter-reset: step;
+		margin: 1.5rem 0 0;
+		padding: 0;
+	}
+	.steps > li {
+		counter-increment: step;
+		position: relative;
+		padding: 1.5rem 0 1.5rem 3.5rem;
+		border-top: 1px solid var(--border);
+	}
+	.steps > li:last-child {
+		padding-bottom: 0;
+	}
+	.steps > li::before {
+		content: counter(step);
+		position: absolute;
+		left: 0;
+		top: 1.4rem;
+		display: grid;
+		place-items: center;
+		width: 2.25rem;
+		height: 2.25rem;
+		border-radius: 50%;
+		background: #3d2510;
+		color: var(--accent);
+		font-weight: 700;
+	}
+	.steps p {
+		max-width: 40rem;
+	}
+	.actions {
+		display: grid;
+		gap: 0.5rem;
+		margin: 0;
+		padding-left: 1.4rem;
+	}
+	form {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1.1rem 1rem;
+		max-width: 47.5rem;
+		margin-top: 1rem;
+	}
+	.field {
+		flex: 1 1 12.5rem;
+		min-width: 0;
+	}
+	.wide {
+		flex-basis: 100%;
+	}
+	label {
+		display: block;
+		margin-bottom: 0.35rem;
+		color: var(--text-strong);
+		font-weight: 600;
+	}
+	input,
+	select,
+	textarea {
+		width: 100%;
+		border: 1px solid #857f7e;
+		border-radius: 10px;
+		background: var(--bg-deep);
+		color: var(--text-strong);
+		font: inherit;
+	}
+	input,
+	select {
+		min-height: 3rem;
+		padding: 0 1rem;
+	}
+	textarea {
+		padding: 0.75rem 1rem;
+		font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+		font-size: 0.9rem;
+		resize: vertical;
+	}
+	:is(button, input, select, textarea):focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: 2px;
+	}
+	input[aria-invalid='true'] {
+		border-color: #ff7b72;
+	}
+	.hint {
+		margin: 0.35rem 0 0;
+		color: var(--text-muted);
+		font-size: 0.9rem;
+	}
+	input[aria-invalid='true'] + .hint {
+		color: #ff7b72;
+	}
+	.action {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.75rem 1.25rem;
+	}
+	#file-name {
+		white-space: nowrap;
+	}
+	.action p {
+		margin: 0;
+		min-width: 0;
+		overflow-wrap: anywhere;
+		color: var(--text-muted);
+	}
+	.button {
+		font-family: inherit;
+		cursor: pointer;
+	}
+	.button:disabled {
+		opacity: 0.45;
+		cursor: not-allowed;
+		transform: none;
+	}
+	.check {
+		margin: 0.75rem 0 1rem;
+		font-weight: 600;
+	}
+	[data-status='waiting'] {
+		color: var(--text-muted);
+	}
+	[data-status='good'] {
+		color: #4ac26b;
+	}
+	.check[data-status='bad'],
+	.action p[data-status='bad'] {
+		color: #ff7b72;
+	}
+	@media (max-width: 40rem) {
+		.steps > li {
+			padding-left: 0;
+		}
+		.steps > li::before {
+			position: static;
+			margin-bottom: 0.75rem;
+		}
+	}
+</style>
