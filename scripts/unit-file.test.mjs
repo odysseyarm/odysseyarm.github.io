@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { checkDongle, checkUnit, invalidFields, manufacturingRecord, unitFile } from '../src/lib/unit-file.ts';
+import { checkDongle, checkUnit, chooseRelease, invalidFields, manufacturingRecord, unitFile } from '../src/lib/unit-file.ts';
 
 const lite1 = { product: 'lite1', serial: 'L1-000014', revision: 'A.1', batch: 'B01', date: '2026-12-24' };
 const marker = {
@@ -97,4 +97,21 @@ test('reads the USB report', () => {
 	assert.equal(checkDongle(dongle).status, 'good');
 	assert.equal(checkDongle(report('L1-000014')).status, 'bad');
 	assert.equal(checkDongle(dongle.replace('0.1.15', "Couldn't read version")).status, 'bad');
+});
+
+test('the address chooses the firmware, and never falls back to another version', () => {
+	const images = (version) => ({ version, path: `/firmware/${version}`, sha256: '' });
+	const releases = { stable: [images('0.7.7'), images('0.7.6')], nightly: images('0.7.8-nightly') };
+	const chosen = (search, from = releases) => chooseRelease(search, from).release?.version;
+	assert.equal(chosen(''), '0.7.7');
+	assert.equal(chooseRelease('', releases).notice, '');
+	assert.equal(chosen('?version=0.7.6'), '0.7.6');
+	assert.match(chooseRelease('?version=0.7.6', releases).notice, /not the newest/);
+	assert.equal(chooseRelease('?version=0.7.7', releases).notice, '');
+	assert.equal(chosen('?nightly'), '0.7.8-nightly');
+	for (const search of ['?version=0.7.5', '?version=', '?version=0.7.5&nightly']) {
+		assert.equal(chosen(search), undefined);
+		assert.match(chooseRelease(search, releases).notice, /Check the link/);
+	}
+	assert.equal(chosen('', { stable: [], nightly: null }), undefined);
 });

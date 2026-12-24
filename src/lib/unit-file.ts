@@ -4,6 +4,7 @@
 // The record format and flash addresses come from odysseyarm/odyssey:
 // firmware/firmware-image/src/manufacturing.rs, firmware/memory/*.kdl and
 // crates/xtask/src/firmware/provision.rs. The tests compare records with that Rust code.
+import type { FactoryImages, FactoryReleases } from './releases';
 
 export type ProductId = 'lite1' | 'marker';
 
@@ -246,4 +247,29 @@ export function checkDongle(report: string): Check {
 		return { status: 'bad', text: `Couldn't read the dongle's firmware version. Plug it in again, ${again}` };
 	}
 	return { status: 'good', text: `This dongle is set up. Firmware version: ${version}` };
+}
+
+/**
+ * The firmware to use, from the page's address: the newest stable release, or an older one with
+ * `?version=0.7.6`, or the current Nightly with `?nightly`. A version that isn't there gives no
+ * release, so the page never uses different firmware than the link asked for.
+ */
+export function chooseRelease(
+	search: string,
+	{ stable, nightly }: FactoryReleases,
+): { release: FactoryImages | null; notice: string } {
+	const params = new URLSearchParams(search);
+	const version = params.get('version');
+	if (version !== null) {
+		const release = stable.find((images) => images.version === version) ?? null;
+		if (!release) return { release, notice: `There is no firmware for new units from Odyssey ${version}. Check the link.` };
+		return {
+			release,
+			notice: release === stable[0] ? '' : `This link uses firmware from Odyssey ${version}, not the newest release.`,
+		};
+	}
+	const testing = params.has('nightly');
+	const release = (testing ? nightly : stable[0]) ?? null;
+	if (!release) return { release, notice: 'No Odyssey release has firmware for new units yet.' };
+	return { release, notice: testing ? "Test firmware. Don't use it for units that will be sold." : '' };
 }

@@ -4,13 +4,13 @@ import { factoryImages } from '../lib/releases';
 
 // For the people who build Odyssey hardware, so it isn't in the menu or in search results.
 // src/lib/unit-file.ts makes the file in the browser; worker/index.ts fetches the firmware
-// from GitHub. `?nightly` tests with the Nightly firmware.
-const images = await factoryImages();
+// from GitHub. `?version=0.7.6` uses an older stable release and `?nightly` the Nightly firmware.
+const releases = await factoryImages();
 ---
 
 <Base title="Manufacturing" description="Program and check Odyssey hardware." noindex>
 	<section class="section">
-		<div class="container" id="manufacturing" data-images={JSON.stringify(images)}>
+		<div class="container" id="manufacturing" data-releases={JSON.stringify(releases)}>
 			<div class="tabs" role="group" aria-label="What are you building?">
 				<button type="button" aria-pressed="true" data-tab="unit">Trackers and marker boards</button>
 				<button type="button" aria-pressed="false" data-tab="dongle">Dongles</button>

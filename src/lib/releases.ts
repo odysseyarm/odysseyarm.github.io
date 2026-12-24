@@ -97,15 +97,21 @@ function swdZip(release: GitHubRelease | undefined): FactoryImages | null {
 	return null;
 }
 
-/** Images of the newest stable release, if it has them, and of the current Nightly, for testing. */
-export async function factoryImages(): Promise<{ stable: FactoryImages | null; nightly: FactoryImages | null }> {
+export interface FactoryReleases {
+	/** Every stable release that has images, newest first. */
+	stable: FactoryImages[];
+	nightly: FactoryImages | null;
+}
+
+/** Names and checksums only: the images themselves are downloaded when a file is made. */
+export async function factoryImages(): Promise<FactoryReleases> {
 	cache ??= fetchReleases();
 	const published = (await cache).filter((r) => !r.draft);
-	const [stable] = published
-		.filter((r) => !r.prerelease && r.tag_name.startsWith('odyssey-desktop-v'))
-		.sort((a, b) => Date.parse(b.published_at) - Date.parse(a.published_at));
 	return {
-		stable: swdZip(stable),
+		stable: published
+			.filter((r) => !r.prerelease && r.tag_name.startsWith('odyssey-desktop-v'))
+			.sort((a, b) => Date.parse(b.published_at) - Date.parse(a.published_at))
+			.flatMap((r) => swdZip(r) ?? []),
 		nightly: swdZip(published.find((r) => r.tag_name === 'odyssey-desktop-nightly')),
 	};
 }

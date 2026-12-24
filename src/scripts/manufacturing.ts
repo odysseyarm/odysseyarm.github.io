@@ -1,10 +1,11 @@
 // The manufacturing page (src/pages/manufacturing.astro): checks the unit's details, makes its
 // file from the release's factory image, and checks the USB report pasted from Odyssey.
 import { unzipSync } from 'fflate';
-import type { FactoryImages } from '../lib/releases';
+import type { FactoryImages, FactoryReleases } from '../lib/releases';
 import {
 	checkDongle,
 	checkUnit,
+	chooseRelease,
 	invalidFields,
 	PRODUCTS,
 	unitFile,
@@ -25,11 +26,8 @@ const inputs = Object.fromEntries(
 ) as Record<Field, HTMLInputElement>;
 const product = get<HTMLSelectElement>('product');
 
-const images: { stable: FactoryImages | null; nightly: FactoryImages | null } = JSON.parse(
-	get('manufacturing').dataset.images!,
-);
-const testing = new URLSearchParams(location.search).has('nightly');
-const release = testing ? images.nightly : images.stable;
+const releases: FactoryReleases = JSON.parse(get('manufacturing').dataset.releases!);
+const { release, notice } = chooseRelease(location.search, releases);
 let busy = false;
 
 const unit = (): Unit => ({
@@ -147,14 +145,8 @@ for (const tab of tabs) {
 	});
 }
 
-const notice = get('notice');
-if (!release) {
-	notice.textContent = 'No Odyssey release has firmware for new units yet.';
-	notice.hidden = false;
-} else if (testing) {
-	notice.textContent = "Test firmware. Don't use it for units that will be sold.";
-	notice.hidden = false;
-}
+get('notice').textContent = notice;
+get('notice').hidden = !notice;
 if (!inputs.date.value) {
 	const now = new Date();
 	inputs.date.value = [now.getFullYear(), now.getMonth() + 1, now.getDate()]
