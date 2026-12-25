@@ -10,5 +10,12 @@ public/api/
 public/accuracy/
 tools/accuracy/target/
 
+# Built by scripts/build-calibrate.sh.
+public/tools/calibrate/
+tools/calibrate/target/
+
+# Written by scripts/site-config.sh.
+wrangler.no-drop-box.jsonc
+
 # Copied in from odysseyarm/odyssey by scripts/sync-docs.mjs. Edit them there.
 src/content/docs/developers/
