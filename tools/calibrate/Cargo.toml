@@ -12,7 +12,7 @@ crate-type = ["cdylib", "rlib"]
 [dependencies]
 # The page has to go on reading the codes of every Odyssey version in use, so any newer commit
 # works. See `VERSION` in the crate's src/invite.rs.
-odyssey-phone-capture = { git = "https://github.com/odysseyarm/odyssey", rev = "6216f20fa04515d5764910b64d5305b0ab424aa5", default-features = false, features = ["web"] }
+odyssey-phone-capture = { git = "https://github.com/odysseyarm/odyssey", rev = "c72dc4ea0a08de5b8c348bf2946541236c024235", default-features = false, features = ["web"] }
 # Must equal the wasm-bindgen CLI version that scripts/build-calibrate.sh and CI install.
 wasm-bindgen = "=0.2.127"
 
