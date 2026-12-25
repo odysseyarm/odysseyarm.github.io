@@ -108,10 +108,14 @@ jobs:
       - name: Deploy to production
         if: env.IS_PRODUCTION == 'true' && env.CLOUDFLARE_API_TOKEN != ''
         run: |
-          npx wrangler deploy
+          # First, because the site passes requests on to it. The site doesn't wait for it.
+          npx wrangler deploy --config worker/drop-box/wrangler.jsonc ||
+            echo "::warning::The calibration page's drop box was not deployed."
+          config=$(scripts/site-config.sh)
+          npx wrangler deploy --config "$config"
           # Also publish this build at the "main" preview address, so
           # Keystatic's Preview button (keystatic.config.ts) works on main too.
-          npx wrangler versions upload --preview-alias main
+          npx wrangler versions upload --config "$config" --preview-alias main
 
       - name: Upload preview
         id: preview
@@ -125,13 +129,14 @@ jobs:
           # Previews are versions of the production Worker, so it has to exist.
           # The first run creates it (on workers.dev only; the custom domain is
           # attached separately in the Cloudflare dashboard).
+          config=$(scripts/site-config.sh)
           if ! npx wrangler deployments list > /dev/null 2>&1; then
             echo "Worker does not exist yet; creating it with a first deploy."
-            npx wrangler deploy
+            npx wrangler deploy --config "$config"
           fi
           # Alias = branch name made DNS-safe, e.g. claude/foo-bar → claude-foo-bar.
           alias=$(echo "$BRANCH" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+//' | cut -c1-30 | sed -E 's/-+$//')
-          npx wrangler versions upload --preview-alias "$alias" | tee upload.log
+          npx wrangler versions upload --config "$config" --preview-alias "$alias" | tee upload.log
           url=$(grep -oE "https://${alias}-[^ ]+\.workers\.dev" upload.log | head -n1)
           echo "url=$url" >> "$GITHUB_OUTPUT"
           echo "### Preview: $url" >> "$GITHUB_STEP_SUMMARY"

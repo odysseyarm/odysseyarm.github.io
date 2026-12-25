@@ -137,6 +137,17 @@ run `cargo update -p odyssey-phone-capture` there, and commit both files. Then
 `npm run build-calibrate` builds the page into `public/tools/calibrate/`. It
 needs the same tools as the accuracy calculator.
 
+When the phone and the computer can't reach each other, for example on guest
+Wi-Fi, the phone leaves the result in the drop box and Desktop picks it up there.
+That is a small Worker of its own, `worker/drop-box/`, with no address of its own:
+the site's Worker passes `/tools/calibrate/drop/` on to it. Results are encrypted
+with a key from the QR code, which the website never gets. Each one is removed
+once Desktop has it, or after 10 minutes. A deploy of `main` deploys both Workers.
+Previews use the deployed drop box, and have none until the first such deploy.
+
+To try both here, run `npm run build` and then
+`npx wrangler dev -c wrangler.jsonc -c worker/drop-box/wrangler.jsonc`.
+
 Don't move the page. Installed versions of Odyssey Desktop have its address
 built in, and phones that opened it keep a copy for places without internet.
 
