@@ -13,6 +13,8 @@ interface Product {
 	code: number;
 	/** Heading of the unit in Odyssey's USB report. */
 	reportName: string;
+	/** The last startup stage a working unit reports, in the firmware's words. */
+	started: string[];
 	serial: RegExp;
 	serialExample: string;
 	/** File inside the release's SWD zip. */
@@ -34,6 +36,7 @@ export const PRODUCTS: Record<ProductId, Product> = {
 	lite1: {
 		code: 1,
 		reportName: 'ATS Lite1',
+		started: ['Tracker loop started'],
 		serial: /^L1-\d{6}$/,
 		serialExample: 'L1-000001',
 		image: 'lite1-merged.hex',
@@ -48,6 +51,7 @@ export const PRODUCTS: Record<ProductId, Product> = {
 	marker: {
 		code: 2,
 		reportName: 'Odyssey Marker Control Board',
+		started: ['Starting Bluetooth and output services', 'Manual control (Bluetooth disabled)'],
 		serial: /^M-\d{6}$/,
 		serialExample: 'M-000001',
 		image: 'marker-control-board-merged.hex',
@@ -203,7 +207,7 @@ function reportDevices(report: string) {
 				{
 					name: lines[start].replace(/ \(USB .*$/, ''),
 					serial: value('Product serial'),
-					version: value('Firmware version'),
+					startup: value('Startup status'),
 				},
 			];
 		});
@@ -230,23 +234,18 @@ export function checkUnit(product: ProductId, serial: string, report: string): C
 	if (found !== serial) {
 		return bad(`The unit reports ${found}, not ${serial}. Write the right file to the board, ${again}`);
 	}
-	return { status: 'good', text: `Serial number ${serial} matches. This unit is ready to label.` };
-}
-
-export function checkDongle(report: string): Check {
-	if (!report.trim()) return { status: 'waiting', text: 'Paste the report to check this dongle.' };
-	const dongles = reportDevices(report).filter((device) => device.name === 'Odyssey Dongle');
-	if (!dongles.length) {
-		return { status: 'bad', text: `The report has no dongle that is set up. Finish step 2, ${again}` };
+	// "<stage>. Previous crash: <stage>. Reset flags: 0x00000000", with the last two optional.
+	const [stage, ...details] = (units[0].startup ?? '').split('. ');
+	const crash = details.find((detail) => detail.startsWith('Previous crash: '));
+	if (crash) {
+		return bad(`The unit crashed earlier (${crash.slice('Previous crash: '.length)}). Turn it off and on, ${again} If it crashes again, set it aside.`);
 	}
-	if (dongles.length > 1) {
-		return { status: 'bad', text: `The report has more than one dongle. Unplug the others, ${again}` };
+	if (!PRODUCTS[product].started.includes(stage)) {
+		return bad(
+			`The unit hasn't finished starting (${stage || 'no startup status'}). Wait 10 seconds, ${again} If this stays the same, set it aside.`,
+		);
 	}
-	const version = dongles[0].version;
-	if (!version || !/^\d/.test(version)) {
-		return { status: 'bad', text: `Couldn't read the dongle's firmware version. Plug it in again, ${again}` };
-	}
-	return { status: 'good', text: `This dongle is set up. Firmware version: ${version}` };
+	return { status: 'good', text: `Serial number ${serial} matches and the unit started. It's ready to label.` };
 }
 
 /**

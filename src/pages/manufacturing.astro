@@ -11,12 +11,7 @@ const releases = await factoryImages();
 <Base title="Manufacturing" description="Program and check Odyssey hardware." noindex>
 	<section class="section">
 		<div class="container" id="manufacturing" data-releases={JSON.stringify(releases)}>
-			<div class="tabs" role="group" aria-label="What are you building?">
-				<button type="button" aria-pressed="true" data-tab="unit">Trackers and marker boards</button>
-				<button type="button" aria-pressed="false" data-tab="dongle">Dongles</button>
-			</div>
-
-			<div class="card" data-panel="unit">
+			<div class="card">
 				<h1>Program a unit</h1>
 				<p>Make a file with the firmware and this unit's serial number, then write it with nRF Connect Programmer.</p>
 				<p class="notice" id="notice" hidden></p>
@@ -77,29 +72,6 @@ const releases = await factoryImages();
 					</li>
 				</ol>
 			</div>
-
-			<div class="card" data-panel="dongle" hidden>
-				<h1>Set up a dongle</h1>
-				<p>Odyssey installs the dongle firmware over USB. You don't need a J-Link or a file.</p>
-				<ol class="steps">
-					<li>
-						<h2>Plug in the dongle</h2>
-						<p>Use a USB port on this computer and open Odyssey.</p>
-					</li>
-					<li>
-						<h2>Select Set up dongle</h2>
-						<p>Follow the steps in Odyssey. Leave the dongle in the same USB port until setup finishes.</p>
-					</li>
-					<li>
-						<h2>Check the dongle</h2>
-						<p>In Odyssey, open <strong>Settings</strong>, select <strong>Show USB diagnostics</strong>, then <strong>Copy report</strong>. Paste it here.</p>
-						<label for="dongle-report">USB report from Odyssey</label>
-						<textarea id="dongle-report" rows="5" spellcheck="false" autocomplete="off"></textarea>
-						<p class="check" id="dongle-check" role="status"></p>
-						<button class="button secondary" id="next-dongle" type="button">Next dongle</button>
-					</li>
-				</ol>
-			</div>
 			<noscript><p>Turn on JavaScript to use this page.</p></noscript>
 		</div>
 	</section>
@@ -110,28 +82,6 @@ const releases = await factoryImages();
 <style>
 	.section {
 		padding-block: 2rem 4rem;
-	}
-	.tabs {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.6rem;
-		margin-bottom: 1.5rem;
-	}
-	.tabs button {
-		min-height: 2.75rem;
-		padding: 0 1.25rem;
-		border: 1px solid var(--border);
-		border-radius: 999px;
-		background: none;
-		color: var(--text);
-		font: inherit;
-		cursor: pointer;
-	}
-	.tabs button[aria-pressed='true'] {
-		border-color: var(--accent);
-		background: #3d2510;
-		color: var(--text-strong);
-		font-weight: 600;
 	}
 	.card {
 		padding: clamp(1.25rem, 3vw, 2rem);

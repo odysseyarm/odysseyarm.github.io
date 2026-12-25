@@ -3,7 +3,6 @@
 import { unzipSync } from 'fflate';
 import type { FactoryImages, FactoryReleases } from '../lib/releases';
 import {
-	checkDongle,
 	checkUnit,
 	chooseRelease,
 	invalidFields,
@@ -20,7 +19,6 @@ const form = get<HTMLFormElement>('unit-form');
 const download = get<HTMLButtonElement>('download');
 const fileStatus = get('file-status');
 const report = get<HTMLTextAreaElement>('unit-report');
-const dongleReport = get<HTMLTextAreaElement>('dongle-report');
 const inputs = Object.fromEntries(
 	(['serial', 'revision', 'batch', 'date'] as const).map((field) => [field, get<HTMLInputElement>(field)]),
 ) as Record<Field, HTMLInputElement>;
@@ -127,24 +125,6 @@ get('next-unit').addEventListener('click', () => {
 	inputs.serial.focus();
 });
 
-const updateDongle = () => show(get('dongle-check'), checkDongle(dongleReport.value));
-dongleReport.addEventListener('input', updateDongle);
-get('next-dongle').addEventListener('click', () => {
-	dongleReport.value = '';
-	updateDongle();
-	dongleReport.focus();
-});
-
-const tabs = document.querySelectorAll<HTMLButtonElement>('[data-tab]');
-for (const tab of tabs) {
-	tab.addEventListener('click', () => {
-		for (const other of tabs) other.setAttribute('aria-pressed', String(other === tab));
-		for (const panel of document.querySelectorAll<HTMLElement>('[data-panel]')) {
-			panel.hidden = panel.dataset.panel !== tab.dataset.tab;
-		}
-	});
-}
-
 get('notice').textContent = notice;
 get('notice').hidden = !notice;
 if (!inputs.date.value) {
@@ -154,4 +134,3 @@ if (!inputs.date.value) {
 		.join('-');
 }
 update();
-updateDongle();
