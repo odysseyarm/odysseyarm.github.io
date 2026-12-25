@@ -10,5 +10,9 @@ public/api/
 public/accuracy/
 tools/accuracy/target/
 
+# Built by scripts/build-calibrate.sh.
+public/tools/calibrate/
+tools/calibrate/target/
+
 # Copied in from odysseyarm/odyssey by scripts/sync-docs.mjs. Edit them there.
 src/content/docs/developers/

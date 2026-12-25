@@ -1,0 +1,21 @@
+[package]
+name = "odyssey-calibrate"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "The page that calibrates a screen with a phone"
+
+[lib]
+name = "calibrate"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# The page has to go on reading the codes of every Odyssey version in use, so any newer commit
+# works. See `VERSION` in the crate's src/invite.rs.
+odyssey-phone-capture = { git = "https://github.com/odysseyarm/odyssey", rev = "ba943a4beb4da3084ba8d6ac0203bd40dc880e35", default-features = false, features = ["web"] }
+# Must equal the wasm-bindgen CLI version that scripts/build-calibrate.sh and CI install.
+wasm-bindgen = "=0.2.127"
+
+[profile.release]
+lto = true
+codegen-units = 1

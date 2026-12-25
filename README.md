@@ -60,6 +60,8 @@ The developer docs (`/developers`) are not edited here; see below.
 | `scripts/animations/` | The guide animations, drawn in code (see below) |
 | `public/animations/`, `src/data/animations.json` | **Generated** by `npm run animations`: each animation and its still |
 | `tools/accuracy/` | The accuracy model and calculator, in Rust with egui (see below) |
+| `tools/calibrate/` | Builds the page that calibrates a screen with a phone (see below) |
+| `public/tools/calibrate/` | **Generated** by `npm run build-calibrate`: that page |
 | `public/accuracy/`, `src/data/accuracy.json` | **Generated** by `npm run build-accuracy`: the calculator, and the accuracy table's figures |
 
 ## Design notes
@@ -118,6 +120,23 @@ writes the table's figures to `src/data/accuracy.json`. Commit the JSON after
 a model change. It needs Rust with the `wasm32-unknown-unknown` target and
 the `wasm-bindgen` CLI at the version `tools/accuracy/Cargo.toml` pins. CI
 builds both and fails when the committed JSON doesn't match the model.
+
+### Phone calibration page
+
+https://odysseyarm.com/tools/calibrate/ is the page that the QR code in Odyssey
+Desktop opens on a phone. It takes the photos with the live camera, measures the
+screen on the phone, and sends the result to the computer over a direct link.
+The page and its code are in the odyssey repository, in
+[`crates/odyssey-phone-capture`](https://github.com/odysseyarm/odyssey/tree/master/crates/odyssey-phone-capture).
+`tools/calibrate/` only builds them for the browser.
+
+To update the page, set `rev` in `tools/calibrate/Cargo.toml` to a newer commit,
+run `cargo update -p odyssey-phone-capture` there, and commit both files. Then
+`npm run build-calibrate` builds the page into `public/tools/calibrate/`. It
+needs the same tools as the accuracy calculator.
+
+Don't move the page. Installed versions of Odyssey Desktop have its address
+built in, and phones that opened it keep a copy for places without internet.
 
 ## Developing
 

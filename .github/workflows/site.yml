@@ -59,7 +59,7 @@ jobs:
 
       - run: npm ci
 
-      - name: Install Rust for the accuracy calculator
+      - name: Install Rust for the accuracy calculator and the calibration page
         run: rustup target add wasm32-unknown-unknown
       - uses: taiki-e/install-action@v2
         with:
@@ -69,6 +69,8 @@ jobs:
         run: |
           npm run build-accuracy
           git diff --exit-code src/data/accuracy.json
+      - name: Build the calibration page
+        run: npm run build-calibrate
 
       - name: Label preview builds
         if: env.IS_PRODUCTION != 'true'

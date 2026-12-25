@@ -12,7 +12,8 @@
 		"deploy": "npm run build && wrangler deploy",
 		"astro": "astro",
 		"check": "astro check",
-		"build-accuracy": "bash scripts/build-accuracy.sh"
+		"build-accuracy": "bash scripts/build-accuracy.sh",
+		"build-calibrate": "bash scripts/build-calibrate.sh"
 	},
 	"dependencies": {
 		"@astrojs/markdown-satteri": "^0.4.6",
