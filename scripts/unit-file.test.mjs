@@ -79,7 +79,7 @@ test('checks every field', () => {
 	assert.deepEqual(invalidFields(bad), ['revision', 'batch', 'date']);
 });
 
-const report = (serial, startup = 'Tracker loop started. Reset flags: 0x00000001') =>
+const report = (serial, startup = 'Tracker loop started [ready]. Reset flags: 0x00000001') =>
 	`ATS Lite1 (USB 1915:5211)\n${serial ? `Product serial: ${serial}\n` : ''}USB serial number: 0123456789AB\nFirmware version: 0.1.24\nStartup status: ${startup}`;
 
 test('reads the USB report', () => {
@@ -100,18 +100,19 @@ test('a unit passes only when it finished starting', () => {
 	const text = (startup) => checkUnit('lite1', 'L1-000014', report('L1-000014', startup)).text;
 	assert.match(text(), /ready to label/);
 	// A tracker whose motion sensor failed stays at "Starting services".
-	for (const startup of ['Starting services. Reset flags: 0x00000001', 'Tracking failed', '', 'Tracker loop']) {
+	for (const startup of ['Starting services. Reset flags: 0x00000001', 'Tracker loop started', 'ready', '']) {
 		assert.match(text(startup), /hasn't finished starting/);
 	}
-	assert.match(text('Tracker loop started. Previous crash: Loading settings. Reset flags: 0x00000004'), /crashed/);
+	assert.match(text('Tracker loop started [ready]. Previous crash: Loading settings. Reset flags: 0x00000004'), /crashed/);
 	const marker = (startup) =>
 		checkUnit(
 			'marker',
 			'M-000001',
 			`Odyssey Marker Control Board (USB 1915:5213)\nProduct serial: M-000001\nStartup status: ${startup}`,
 		).status;
-	assert.equal(marker('Starting Bluetooth and output services'), 'good');
-	assert.equal(marker('Manual control (Bluetooth disabled)'), 'good');
+	assert.equal(marker('Bluetooth and output services started [ready]'), 'good');
+	assert.equal(marker('Manual control (Bluetooth disabled) [ready]'), 'good');
+	assert.equal(marker('Starting manual control'), 'bad');
 	assert.equal(marker('Marker output initialization failed'), 'bad');
 });
 

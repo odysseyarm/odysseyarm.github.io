@@ -13,8 +13,6 @@ interface Product {
 	code: number;
 	/** Heading of the unit in Odyssey's USB report. */
 	reportName: string;
-	/** The last startup stage a working unit reports, in the firmware's words. */
-	started: string[];
 	serial: RegExp;
 	serialExample: string;
 	/** File inside the release's SWD zip. */
@@ -32,11 +30,13 @@ interface Product {
 /** Keeps the nRF5340's debug access open on both cores, as `provision-lite1` does. */
 const APPROTECT_DISABLED = 0x50fa50fa;
 
+/** Ends the startup stage of a working unit: `STARTUP_READY` in crates/odyssey-protocol/src/usb_diagnostics.rs. */
+const READY = ' [ready]';
+
 export const PRODUCTS: Record<ProductId, Product> = {
 	lite1: {
 		code: 1,
 		reportName: 'ATS Lite1',
-		started: ['Tracker loop started'],
 		serial: /^L1-\d{6}$/,
 		serialExample: 'L1-000001',
 		image: 'lite1-merged.hex',
@@ -51,7 +51,6 @@ export const PRODUCTS: Record<ProductId, Product> = {
 	marker: {
 		code: 2,
 		reportName: 'Odyssey Marker Control Board',
-		started: ['Starting Bluetooth and output services', 'Manual control (Bluetooth disabled)'],
 		serial: /^M-\d{6}$/,
 		serialExample: 'M-000001',
 		image: 'marker-control-board-merged.hex',
@@ -234,13 +233,13 @@ export function checkUnit(product: ProductId, serial: string, report: string): C
 	if (found !== serial) {
 		return bad(`The unit reports ${found}, not ${serial}. Write the right file to the board, ${again}`);
 	}
-	// "<stage>. Previous crash: <stage>. Reset flags: 0x00000000", with the last two optional.
+	// "<stage> [ready]. Previous crash: <stage>. Reset flags: 0x00000000", with all but the stage optional.
 	const [stage, ...details] = (units[0].startup ?? '').split('. ');
 	const crash = details.find((detail) => detail.startsWith('Previous crash: '));
 	if (crash) {
 		return bad(`The unit crashed earlier (${crash.slice('Previous crash: '.length)}). Turn it off and on, ${again} If it crashes again, set it aside.`);
 	}
-	if (!PRODUCTS[product].started.includes(stage)) {
+	if (!stage.endsWith(READY)) {
 		return bad(
 			`The unit hasn't finished starting (${stage || 'no startup status'}). Wait 10 seconds, ${again} If this stays the same, set it aside.`,
 		);
