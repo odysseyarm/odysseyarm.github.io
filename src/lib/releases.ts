@@ -23,7 +23,7 @@ interface GitHubRelease {
 	published_at: string;
 	draft: boolean;
 	prerelease: boolean;
-	assets: { name: string; browser_download_url: string; size: number }[];
+	assets: { name: string; browser_download_url: string; size: number; digest?: string | null }[];
 }
 
 const DESKTOP_ASSETS: { match: RegExp; label: string; platform: Download['platform'] }[] = [
@@ -78,6 +78,42 @@ export async function desktopNightly(): Promise<{ url: string } | undefined> {
 		(r) => r.tag_name === 'odyssey-desktop-nightly' && !r.draft && r.prerelease,
 	);
 	return release ? { url: release.html_url } : undefined;
+}
+
+/** Full firmware images for new units: the SWD zip of an Odyssey Desktop release. */
+export interface FactoryImages {
+	version: string;
+	/** Where worker/index.ts serves the zip from. */
+	path: string;
+	sha256: string;
+}
+
+function swdZip(release: GitHubRelease | undefined): FactoryImages | null {
+	for (const { name, digest } of release?.assets ?? []) {
+		const version = /^Odyssey-(.+)-swd\.zip$/.exec(name)?.[1];
+		const sha256 = /^sha256:([0-9a-f]{64})$/.exec(digest ?? '')?.[1];
+		if (release && version && sha256) return { version, path: `/firmware/${release.tag_name}/${name}`, sha256 };
+	}
+	return null;
+}
+
+export interface FactoryReleases {
+	/** Every stable release that has images, newest first. */
+	stable: FactoryImages[];
+	nightly: FactoryImages | null;
+}
+
+/** Names and checksums only: the images themselves are downloaded when a file is made. */
+export async function factoryImages(): Promise<FactoryReleases> {
+	cache ??= fetchReleases();
+	const published = (await cache).filter((r) => !r.draft);
+	return {
+		stable: published
+			.filter((r) => !r.prerelease && r.tag_name.startsWith('odyssey-desktop-v'))
+			.sort((a, b) => Date.parse(b.published_at) - Date.parse(a.published_at))
+			.flatMap((r) => swdZip(r) ?? []),
+		nightly: swdZip(published.find((r) => r.tag_name === 'odyssey-desktop-nightly')),
+	};
 }
 
 export const formatSize = (bytes: number) => `${(bytes / 1024 / 1024).toFixed(0)} MB`;

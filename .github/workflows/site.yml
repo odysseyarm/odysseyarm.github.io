@@ -92,6 +92,8 @@ jobs:
         run: npm run sync-api-docs
       - name: Test Rust API import
         run: node --test scripts/sync-api-docs.test.mjs
+      - name: Test the manufacturing page's unit files
+        run: node --test scripts/unit-file.test.mjs
       - name: Build
         env:
           # Previews use the odyssey branch with the same name as this one when

@@ -56,6 +56,8 @@ The developer docs (`/developers`) are not edited here; see below.
 | `src/styles/tokens.css` | Brand colors, shared with the docs |
 | `src/styles/site.css` | Type, buttons, spacing and the scroll reveal animation |
 | `src/lib/releases.ts` | Reads the Odyssey Desktop downloads from GitHub releases |
+| `src/pages/manufacturing.astro` | `/manufacturing`, for the people who build the hardware. Not in the menu. It makes each unit's HEX file in the browser (`src/lib/unit-file.ts`) from the newest stable release's SWD zip. Add `?version=0.7.6` to use an older stable release, or `?nightly` to test with Nightly firmware |
+| `worker/index.ts` | Passes those zips through from GitHub releases, because GitHub doesn't let other sites' pages read them |
 | `public/_redirects` | Redirects, including old URLs from the previous site |
 | `scripts/animations/` | The guide animations, drawn in code (see below) |
 | `public/animations/`, `src/data/animations.json` | **Generated** by `npm run animations`: each animation and its still |
