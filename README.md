@@ -137,6 +137,10 @@ run `cargo update -p odyssey-phone-capture` there, and commit both files. Then
 `npm run build-calibrate` builds the page into `public/tools/calibrate/`. It
 needs the same tools as the accuracy calculator.
 
+The page saves itself on the phone, and `sw.js` lists the hash of each of its
+files. So nothing on the way may change them, such as a Cloudflare setting that
+rewrites pages: phones would then keep their old version.
+
 When the phone and the computer can't reach each other, for example on guest
 Wi-Fi, the phone leaves the result in the drop box and Desktop picks it up there.
 That is a small Worker of its own, `worker/drop-box/`, with no address of its own:

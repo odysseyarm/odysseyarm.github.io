@@ -8,7 +8,7 @@ root="$(cd "$(dirname "$0")/.." && pwd)"
 out="$root/public/tools/calibrate"
 cd "$root/tools/calibrate"
 
-cargo run --release --locked --quiet --bin calibrate-files "$out"
 cargo build --release --locked --lib --target wasm32-unknown-unknown
 wasm-bindgen --target web --no-typescript --out-dir "$out" \
 	target/wasm32-unknown-unknown/release/calibrate.wasm
+cargo run --release --locked --quiet --bin calibrate-files "$out"

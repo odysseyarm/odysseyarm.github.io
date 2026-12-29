@@ -10,9 +10,9 @@ name = "calibrate"
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-# The page has to go on reading the codes of every Odyssey version in use, so any newer commit
-# works. See `VERSION` in the crate's src/invite.rs.
-odyssey-phone-capture = { git = "https://github.com/odysseyarm/odyssey", rev = "b1001d27a9b79129fea490b4fc534d622c10c4d4", default-features = false, features = ["web"] }
+# The page only works with an Odyssey Desktop of the same format version, `VERSION` in the crate's
+# src/invite.rs. When that changes, update this together with the Desktop release.
+odyssey-phone-capture = { git = "https://github.com/odysseyarm/odyssey", rev = "d26309e895d537500be9028b943ef9e90ae816ea", default-features = false, features = ["web"] }
 # Must equal the wasm-bindgen CLI version that scripts/build-calibrate.sh and CI install.
 wasm-bindgen = "=0.2.127"
 
