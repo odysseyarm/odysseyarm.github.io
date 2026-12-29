@@ -94,6 +94,8 @@ jobs:
         run: node --test scripts/sync-api-docs.test.mjs
       - name: Test the manufacturing page's unit files
         run: node --test scripts/unit-file.test.mjs
+      - name: Test the calibration page's drop box
+        run: node --test scripts/drop-box.test.mjs
       - name: Build
         env:
           # Previews use the odyssey branch with the same name as this one when
