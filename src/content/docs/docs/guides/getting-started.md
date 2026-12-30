@@ -24,11 +24,11 @@ The point on the screen now follows where you aim. **Zero tracker** stays on **H
 
 If you have more than one display or tracker, **Home** shows the ones in use at the bottom. Select **Change** to choose another.
 
-## Close and reopen Odyssey Desktop
+## Keep Odyssey Desktop running while you play
 
-Closing the Odyssey Desktop window doesn't quit it. Odyssey keeps running in the system tray, so your trackers stay connected.
+Your trackers work in games only while Odyssey Desktop is running. While you play, leave its window open or minimize it.
 
-To open the window again, click the Odyssey icon in the system tray, select **Open** from the icon's menu, or start Odyssey Desktop again. To quit, select **Quit** from the icon's menu. If your system has no tray, closing the window quits Odyssey.
+To quit, close the window. If a game is using a tracker, or something isn't saved, Odyssey asks first.
 
 ## Update firmware
 
