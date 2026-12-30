@@ -15,7 +15,7 @@ On **Home**, select **Zero tracker**. A target fills the display, and an orange 
 {% animation name="zero-tracker-key" /%}
 
 1. Use a stable shooting position and aim at the center of the target.
-2. Press the Z key. The orange cross moves to where you aimed.
+2. Press the Z key, or select **Now** in the panel. The orange cross moves to where you aimed.
 3. Aim at the center again. If the cross is on the center, select **Save zero**. If it isn't, press Z again.
 
 If you leave without saving, the zero stays in use until you close Odyssey. **Home** reminds you and offers **Go back**.
@@ -24,11 +24,11 @@ If you leave without saving, the zero stays in use until you close Odyssey. **Ho
 
 {% animation name="zero-tracker-shot" /%}
 
-1. In the panel, tick **Zero on each shot**.
+1. In the panel, select **Next shot**.
 2. Aim at the center of the target and fire. The orange cross moves to where you aimed.
-3. Aim at the center again. If the cross is on the center, select **Save zero**. If it isn't, fire again.
+3. Aim at the center again. If the cross is on the center, select **Save zero**. If it isn't, select **Next shot** and fire again.
 
-Each shot zeroes again until you untick **Zero on each shot** or leave the page.
+To zero with each shot instead, select **Every shot**. It stays on until you save, select it again, or leave the page.
 
 ## Change the sight offset
 

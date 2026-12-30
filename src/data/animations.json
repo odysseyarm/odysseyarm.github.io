@@ -43,8 +43,8 @@
 	},
 	{
 		"name": "zero-tracker-shot",
-		"alt": "A target on the screen and an orange cross off to one side. Zero on each shot is on, a shot is fired, and the cross moves onto the center of the target.",
-		"caption": "With Zero on each shot turned on, aim at the center of the target and fire. The orange cross moves to where you aim.",
+		"alt": "A target on the screen and an orange cross off to one side. Next shot, a small target with one hit, is selected. A shot is fired, and the cross moves onto the center of the target.",
+		"caption": "Select Next shot, then aim at the center of the target and fire. The orange cross moves to where you aim.",
 		"width": 640,
 		"height": 360
 	},
