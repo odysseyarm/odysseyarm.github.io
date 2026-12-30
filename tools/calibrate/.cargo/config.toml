@@ -1,0 +1,4 @@
+# Makes looking at the live camera about twice as fast. Every browser that can open the page
+# (Safari 16.4, Chrome 91, Firefox 89) has it.
+[target.wasm32-unknown-unknown]
+rustflags = ["-C", "target-feature=+simd128"]

@@ -17,7 +17,7 @@ Connect the tracker to this computer using the USB cable. On the **Setup** page,
 1. Plug the dongle and the tracker into the computer. Use the tracker's USB cable.
 2. On the **Setup** page, in the **2. Choose a tracker** card, select **Pair tracker**. The **Pair tracker** page lists the dongle under **Dongles** and the tracker under **Trackers**.
 3. Select **Start pairing** next to the dongle.
-4. Press the button on the tracker, or select **Start pairing** next to the tracker.
+4. Select **Start pairing** next to the tracker.
 5. Keep the tracker within range of the dongle and wait. Pairing can take up to 2 minutes.
 6. When the **Pair tracker** page shows **Paired with**, unplug the dongle and plug it back in.
 7. Select **Back to Setup**.

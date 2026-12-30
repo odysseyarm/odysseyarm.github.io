@@ -1,0 +1,18 @@
+{
+	// The drop box of the phone calibration page. The site's Worker passes requests on to it, so it
+	// has no address of its own. It is a Worker of its own because Cloudflare gives no preview URLs
+	// to a Worker with a Durable Object, and the site needs them.
+	"$schema": "../../node_modules/wrangler/config-schema.json",
+	"name": "odyssey-drop-box",
+	"main": "./index.ts",
+	"compatibility_date": "2026-10-01",
+	"workers_dev": false,
+	"preview_urls": false,
+	"durable_objects": { "bindings": [{ "name": "DROPS", "class_name": "Drop" }] },
+	"migrations": [{ "tag": "v1", "new_sqlite_classes": ["Drop"] }],
+	// For each visitor. Desktop looks every 2 seconds, and several people can share an address.
+	"ratelimits": [
+		{ "name": "LEAVING", "namespace_id": "8766", "simple": { "limit": 30, "period": 60 } },
+		{ "name": "LOOKING", "namespace_id": "8767", "simple": { "limit": 600, "period": 60 } }
+	]
+}

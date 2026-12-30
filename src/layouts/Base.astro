@@ -9,10 +9,12 @@ interface Props {
 	title?: string;
 	description?: string | null;
 	image?: string;
+	/** Keeps the page out of search results. */
+	noindex?: boolean;
 }
 
 const settings = await getSettings();
-const { title, description, image } = Astro.props;
+const { title, description, image, noindex } = Astro.props;
 const pageTitle = title ? `${title} | Odyssey Arm` : 'Odyssey Arm';
 const pageDescription = description || settings.description;
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -26,6 +28,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 		<title>{pageTitle}</title>
 		<meta name="description" content={pageDescription} />
 		<link rel="canonical" href={canonical} />
+		{noindex && <meta name="robots" content="noindex" />}
 		<link rel="icon" href="/favicon.ico" sizes="48x48" />
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 		<meta name="theme-color" content="#272525" />
