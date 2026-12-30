@@ -521,11 +521,13 @@ function zeroScreen(snap) {
 	];
 }
 
-/** Zeroing with a shot, the usual way: Zero on each shot is on, so the shot zeroes. */
+/** Zeroing with a shot: Next shot is selected, the shot zeroes, and Next shot turns itself off. */
 const zeroTrackerShot = () => {
-	const box = [236, 318];
-	const flash = [352, 318];
+	const tile = [250, 318];
+	const flash = [345, 318];
+	const select = 24;
 	const shot = 74;
+	const edge = kf([select, C.line, { hold: true }], [select + 2, C.accent, { hold: true }], [shot + 26, C.line]);
 	const star = [];
 	for (let i = 0; i < 16; i++) {
 		const a = (i / 16) * Math.PI * 2 - Math.PI / 2;
@@ -534,8 +536,8 @@ const zeroTrackerShot = () => {
 	}
 	return {
 		name: 'zero-tracker-shot',
-		caption: 'With Zero on each shot turned on, aim at the center of the target and fire. The orange cross moves to where you aim.',
-		alt: 'A target on the screen and an orange cross off to one side. Zero on each shot is on, a shot is fired, and the cross moves onto the center of the target.',
+		caption: 'Select Next shot, then aim at the center of the target and fire. The orange cross moves to where you aim.',
+		alt: 'A target on the screen and an orange cross off to one side. Next shot, a small target with one hit, is selected. A shot is fired, and the cross moves onto the center of the target.',
 		w: W,
 		h: H,
 		fps: FPS,
@@ -545,15 +547,17 @@ const zeroTrackerShot = () => {
 			background(),
 			...zeroScreen(shot),
 			layer(
-				'zero on each shot',
+				'next shot',
 				[
-					rect({ x: -16, y: -5, w: 88, h: 6, r: 3, fill: C.muted }),
-					rect({ x: -26, y: 7, w: 68, h: 4, r: 2, fill: C.line }),
-					rect({ x: 58, w: 36, h: 20, r: 10, fill: C.accent }),
-					circle({ x: 66, d: 14, fill: C.white }),
+					rect({ w: 62, h: 62, r: 9, fill: '#383433', stroke: edge, sw: 2.5 }),
+					circle({ d: 44, fill: PAPER }),
+					circle({ d: 30, stroke: C.muted, sw: 1 }),
+					circle({ d: 16, fill: C.black }),
+					circle({ d: 6, fill: C.accent }),
 				],
-				{ p: box, s: kf([shot - 16, 100], [shot - 8, 104], [shot, 100]) },
+				{ p: tile, s: kf([select - 2, 100], [select + 1, 92], [select + 8, 100]) },
 			),
+			pressRing('press', tile, select),
 			layer('shot', [path({ pts: star, closed: true, fill: C.accent }), circle({ d: 14, fill: C.white })], {
 				p: flash,
 				s: kf([shot, 40, { ease: 'out' }], [shot + 5, 115], [shot + 14, 90]),
