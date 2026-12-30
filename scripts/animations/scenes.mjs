@@ -239,7 +239,7 @@ const markerPlacement = () => {
 	const turnAt = (i) => 80 + i * 6;
 	return {
 		name: 'marker-placement',
-		caption: "Top and bottom, as the placement screen in Odyssey Desktop shows it. Each orange circle holds the number on the back of the marker that goes against the edge of the picture: 1, 2 and 3 along the top, 4, 1 and 2 along the bottom.",
+		caption: "Top and bottom. Each orange circle holds the number on the back of the marker that goes against the edge of the picture: 1, 2 and 3 along the top, 4, 1 and 2 along the bottom.",
 		alt: "A TV with three markers along its top edge and three along its bottom edge, at one fifth, half and four fifths of its width. Each marker turns so a numbered edge faces the picture: 1, 2 and 3 along the top from left to right, and 4, 1 and 2 along the bottom.",
 		w: W,
 		h: H,
@@ -309,174 +309,131 @@ const markerView = () => {
 
 const pairTracker = () => {
 	const lap = { x: 275, y: 160, w: 240, h: 150 };
-	const rows = [lap.y - 30, lap.y + 30];
-	const button = (y) => [lap.x + 75, y];
+	const rows = [lap.y - 44, lap.y - 14];
+	const button = [lap.x - 72, lap.y + 38];
+	const press = 40;
+	const paired = 110;
 	const plugY = lap.y + lap.h / 2 + 16;
 	const port = [lap.x - 155, plugY];
 	const layers = [background(), ...laptop('laptop', lap)];
-	rows.forEach((y, i) => {
-		const press = i === 0 ? 30 : 60;
-		layers.push(
-			layer(`row ${i}`, [
-				rect({ x: lap.x, y, w: lap.w - 28, h: 40, r: 8, fill: C.ui }),
-				circle({ x: lap.x - 85, y, d: 16, fill: C.muted }),
-				rect({ x: lap.x - 30, y, w: 60, h: 7, r: 3, fill: C.muted }),
-				rect({ x: button(y)[0], y, w: 64, h: 22, r: 11, stroke: C.accent, sw: 2, fill: C.accent, fo: kf([press, 0], [press + 3, 100], [press + 18, 100], [press + 26, 0]) }),
+	layers.push(
+		layer(
+			'names',
+			rows.flatMap((y) => [
+				rect({ x: lap.x - 80, y, w: 44, h: 6, r: 3, fill: C.muted }),
+				rect({ x: lap.x - 2, y, w: 84, h: 8, r: 4, fill: C.white }),
 			]),
-		);
-		layers.push(pressRing(`press ${i}`, button(y), press));
-	});
+		),
+	);
+	layers.push(
+		layer('pair', [rect({ w: 68, h: 28, r: 8, fill: C.accent }), rect({ w: 28, h: 6, r: 3, fill: C.black })], {
+			p: button,
+			s: kf([press - 4, 100], [press, 90], [press + 6, 100]),
+		}),
+	);
+	layers.push(pressRing('press', button, press));
 	// Mirrored so it plugs into the left side, and drawn smaller to fit beside the laptop.
-	const tip = port[0] + 4;
-	layers.push(dongle('dongle', { p: kf([0, [tip, plugY]], [195, [tip, plugY], { ease: 'inOut' }], [207, [tip - 20, plugY]], [220, [tip - 20, plugY]], [232, [tip, plugY]]), s: [-90, 90] }));
+	layers.push(dongle('dongle', { p: [port[0] + 4, plugY], s: [-90, 90] }));
 	const trk = [535, 215];
-	layers.push(cable('tracker cable', [lap.x + 164, plugY], [trk[0] - 55, trk[1]], { sag: 60 }));
-	layers.push(layer('tracker plug', [rect({ w: 18, h: 12, r: 1, fill: '#9a9595' })], { p: [lap.x + 164, plugY] }));
+	const plugged = (x) => kf([170, x], [186, 0]);
+	layers.push(cable('tracker cable', [lap.x + 164, plugY], [trk[0] - 55, trk[1]], { sag: 60, so: plugged(100) }));
+	layers.push(layer('tracker plug', [rect({ w: 18, h: 12, r: 1, fill: '#9a9595' })], { p: [lap.x + 164, plugY], o: plugged(100) }));
 	layers.push(tracker('tracker', { x: trk[0], y: trk[1] }));
-	for (let i = 0; i < 3; i++) {
-		const start = 80 + i * 25;
+	for (let i = 0; i < 2; i++) {
+		const start = press + 8 + i * 22;
 		layers.push(
-			layer(
-				`signal ${i}`,
-				[circle({ d: 170, stroke: C.accent, sw: 3 })],
-				{
-					p: [port[0] - 50, plugY],
-					s: kf([start, 8, { ease: 'out' }], [start + 50, 100]),
-					o: kf([start, 100], [start + 50, 0]),
-					ip: start,
-					op: start + 51,
-				},
-			),
+			layer(`signal ${i}`, [circle({ d: 170, stroke: C.accent, sw: 3 })], {
+				p: [port[0] - 50, plugY],
+				s: kf([start, 8, { ease: 'out' }], [start + 50, 100]),
+				o: kf([start, 100], [start + 50, 0]),
+				ip: start,
+				op: start + 51,
+			}),
 		);
 	}
-	layers.push(layer('dim', [rect({ ...lap, fill: '#000000', fo: 55 })], { o: kf([170, 0], [178, 100]), ip: 170 }));
-	layers.push(checkBadge('paired', lap.x, lap.y, 172));
+	layers.push(layer('dim', [rect({ ...lap, fill: '#000000', fo: 55 })], { o: kf([paired - 2, 0], [paired + 6, 100]), ip: paired - 2 }));
+	layers.push(checkBadge('paired', lap.x, lap.y, paired));
 	return {
 		name: 'pair-tracker',
-		caption: 'Press Start pairing for the dongle, then for the tracker, and keep them close until pairing finishes. Then unplug the dongle and plug it back in.',
-		alt: 'A computer with the dongle and a tracker plugged in. Start pairing is pressed for the dongle and then for the tracker, the dongle finds the tracker, and the dongle is unplugged and plugged back in.',
+		caption: 'Plug the dongle and the tracker into the computer and select Pair. After about a second, you can unplug the tracker.',
+		alt: 'A computer with the dongle and a tracker plugged in. Pair is pressed, a check mark shows that they are paired, and the tracker is unplugged.',
 		w: W,
 		h: H,
 		fps: FPS,
 		frames: 240,
-		poster: 120,
+		poster: 60,
 		layers,
 	};
 };
 
-/**
- * Calibrating with the tracker: the screen goes dark, and the player holds
- * steady on each target until its ring fills. A movement resets the ring,
- * and finished targets keep their dots. The tracker picture tilts the way
- * each target asks.
- */
-const calibrateScreen = () => {
-	const box = { x: 320, y: 160, w: 400, h: 225 };
-	const HOLD = 26; // 850 ms of steady aim
-	const targets = [
-		{ at: [box.x - 115, box.y - 45], tilt: -25 },
-		{ at: [box.x + 120, box.y - 55], tilt: 25 },
-		{ at: [box.x + 10, box.y - 15], tilt: 0 },
-	];
-	// When each ring starts filling, and the movement that resets the second one.
-	const fills = [[16], [60, 86], [130]];
-	const reset = { at: 78, from: 60 };
-	const full = fills.map((f) => f[f.length - 1] + HOLD);
-	const moves = [full[0] + 6, full[1] + 6];
-	const layers = [background(), ...tv('tv', { ...box, screen: C.dark })];
-	markerSpots(box).forEach((spot, i) => layers.push(...marker(`marker ${i + 1}`, spot, { r: placementTurns[i], on: 100 })));
-
-	const pos = kf(
-		[0, targets[0].at, { hold: true }],
-		[moves[0], targets[0].at, { ease: 'out' }],
-		[moves[0] + 9, targets[1].at, { hold: true }],
-		[moves[1], targets[1].at, { ease: 'out' }],
-		[moves[1] + 9, targets[2].at],
-	);
-	layers.push(
-		layer(
-			'target',
-			[circle({ d: 56, stroke: C.line, sw: 1 }), circle({ d: 30, stroke: C.line, sw: 1 }), circle({ d: 8, fill: C.white })],
-			{ p: pos, s: popIn(6) },
-		),
-	);
-
-	// The ring, as short arcs that light one after another clockwise from the top.
-	const N = 36;
-	const R = 22;
-	const arcs = [];
-	for (let j = 0; j < N; j++) {
-		const a0 = (j / N) * Math.PI * 2 - Math.PI / 2;
-		const a1 = ((j + 1) / N) * Math.PI * 2 - Math.PI / 2;
-		const pts = [0, 0.5, 1].map((f) => {
-			const a = a0 + (a1 - a0) * f;
-			return [Math.round(Math.cos(a) * R * 100) / 100, Math.round(Math.sin(a) * R * 100) / 100];
-		});
-		const lit = (start) => start + ((j + 1) / N) * HOLD;
-		const keys = [[0, 0]];
-		const on = (t) => keys.push([Math.round(t), 100]);
-		const off = (t) => keys.push([Math.round(t), 0]);
-		on(lit(fills[0][0]));
-		off(moves[0]);
-		if (lit(reset.from) <= reset.at) {
-			on(lit(reset.from));
-			off(reset.at);
+/** The white dots that calibration shows on a screen. */
+const dotRows = (box, show) => {
+	const left = box.x - box.w / 2;
+	const top = box.y - box.h / 2;
+	return [0, 1, 2, 3, 4].map((row) => {
+		const dots = [];
+		for (let col = 0; col < 9; col++) {
+			dots.push(circle({ x: left + 30 + col * 35, y: top + 23 + row * 36, d: 9, fill: C.white }));
 		}
-		on(lit(fills[1][1]));
-		off(moves[1]);
-		on(lit(fills[2][0]));
-		const opacity = kf(...keys.sort((x, y) => x[0] - y[0]).map(([t, v]) => [t, v, { hold: true }]));
-		const color = kf(
-			[0, C.accent, { hold: true }],
-			[full[0], C.good, { hold: true }],
-			[moves[0], C.accent, { hold: true }],
-			[full[1], C.good, { hold: true }],
-			[moves[1], C.accent, { hold: true }],
-			[full[2], C.good, { hold: true }],
-		);
-		arcs.push(path({ pts, stroke: color, sw: 3.5, so: opacity }));
-	}
-	layers.push(layer('ring', arcs, { p: pos }));
+		return layer(`dots ${row}`, dots, show(row));
+	});
+};
 
-	// The prompt along the bottom: the tracker picture tilts the way each target asks,
-	// and a dot fills for each finished target.
-	const promptY = box.y + box.h / 2 - 32;
-	layers.push(layer('prompt', [rect({ w: 230, h: 40, r: 20, fill: C.body, stroke: C.line, sw: 1 })], { p: [box.x, promptY] }));
-	const tilt = kf(
-		[0, targets[0].tilt, { hold: true }],
-		[moves[0], targets[0].tilt, { ease: 'out' }],
-		[moves[0] + 9, targets[1].tilt],
-		[reset.at - 4, targets[1].tilt],
-		[reset.at - 2, targets[1].tilt + 7],
-		[reset.at, targets[1].tilt - 6],
-		[reset.at + 2, targets[1].tilt, { hold: true }],
-		[moves[1], targets[1].tilt, { ease: 'out' }],
-		[moves[1] + 9, targets[2].tilt],
-	);
+/** Calibrating with a phone: it takes a photo from the middle and from both sides. */
+const calibrateScreenPhone = () => {
+	const box = { x: 320, y: 128, w: 340, h: 191 };
+	const y = 318;
+	const layers = [background(), ...tv('tv', { ...box, screen: C.black }), ...dotRows(box, () => ({}))];
+	markerSpots(box, 19).forEach((spot, i) => layers.push(...marker(`marker ${i + 1}`, spot, { r: placementTurns[i], on: 100 })));
+	const spots = [320, 130, 510];
+	const shots = [34, 96, 172];
 	layers.push(
 		layer(
-			'tracker picture',
-			[rect({ w: 34, h: 13, r: 4, fill: C.screen, stroke: C.muted, sw: 1.2 }), circle({ x: 11, d: 6, fill: C.accent })],
-			{ p: [box.x - 85, promptY], r: tilt },
+			'phone',
+			[
+				rect({ w: 92, h: 48, r: 8, fill: C.body, stroke: C.muted, sw: 2 }),
+				rect({ w: 76, h: 38, r: 3, fill: C.black }),
+				rect({ w: 48, h: 26, r: 2, stroke: C.line, sw: 1.5 }),
+				circle({ x: -12, y: -6, d: 3, fill: C.white }),
+				circle({ y: -6, d: 3, fill: C.white }),
+				circle({ x: 12, y: -6, d: 3, fill: C.white }),
+				circle({ x: -12, y: 5, d: 3, fill: C.white }),
+				circle({ y: 5, d: 3, fill: C.white }),
+				circle({ x: 12, y: 5, d: 3, fill: C.white }),
+			],
+			{
+				p: kf(
+					[0, [spots[0], y], { hold: true }],
+					[52, [spots[0], y], { ease: 'inOut' }],
+					[80, [spots[1], y], { hold: true }],
+					[114, [spots[1], y], { ease: 'inOut' }],
+					[156, [spots[2], y]],
+				),
+				r: kf([0, 0, { hold: true }], [52, 0, { ease: 'inOut' }], [80, 10, { hold: true }], [114, 10, { ease: 'inOut' }], [156, -10]),
+			},
 		),
 	);
-	const dots = [];
-	for (let k = 0; k < 15; k++) {
-		const x = box.x - 52 + k * 11;
-		const done = k < 3 ? kf([0, C.line, { hold: true }], [full[k], C.accent, { hold: true }]) : C.line;
-		dots.push(circle({ x, y: promptY, d: 6, fill: done }));
-	}
-	layers.push(layer('progress', dots));
-
+	shots.forEach((at, i) => {
+		layers.push(
+			layer(`photo ${i + 1}`, [rect({ w: 104, h: 60, r: 12, stroke: C.accent, sw: 4 })], {
+				p: [spots[i], y],
+				r: [0, 10, -10][i],
+				o: kf([at, 0], [at + 3, 100], [at + 14, 0]),
+				ip: at,
+				op: at + 15,
+			}),
+		);
+	});
+	layers.push(checkBadge('done', box.x, box.y, 200));
 	return {
-		name: 'calibrate-screen',
-		caption: 'After Start aiming, the display shows one target at a time. Hold the tracker steady until the ring fills, tilted the way the tracker picture at the bottom shows. If you move, the ring starts again. Each finished target fills a dot.',
-		alt: 'A dark screen with six markers around it and a round target. The ring around the target fills while the tracker is held still, turns green, and the target moves on. A small tracker picture tilts left, then right, then level. On the second target, the tracker moves and the ring starts again. A row of 15 dots fills one dot per finished target.',
+		name: 'calibrate-screen-phone',
+		caption: 'The phone takes a photo of the dots from the middle, the left and the right.',
+		alt: 'A TV with six markers shows a pattern of white dots. A phone held sideways takes a photo from the middle, moves to the left and takes one, then moves to the right and takes one.',
 		w: W,
 		h: H,
 		fps: FPS,
-		frames: 210,
-		poster: 200,
+		frames: 270,
+		poster: 100,
 		layers,
 	};
 };
@@ -485,15 +442,7 @@ const calibrateScreenCamera = () => {
 	const box = { x: 320, y: 138, w: 340, h: 191 };
 	const cam = [320, 322];
 	const layers = [background(), ...tv('tv', { ...box, screen: kf([30, C.screen], [42, C.black]) })];
-	const left = box.x - box.w / 2;
-	const top = box.y - box.h / 2;
-	for (let row = 0; row < 5; row++) {
-		const dots = [];
-		for (let col = 0; col < 9; col++) {
-			dots.push(circle({ x: left + 30 + col * 35, y: top + 23 + row * 36, d: 9, fill: C.white }));
-		}
-		layers.push(layer(`dots ${row}`, dots, { o: kf([44 + row * 4, 0], [50 + row * 4, 100], [150, 100], [158, 0]), ip: 44, op: 160 }));
-	}
+	layers.push(...dotRows(box, (row) => ({ o: kf([44 + row * 4, 0], [50 + row * 4, 100], [150, 100], [158, 0]), ip: 44, op: 160 })));
 	markerSpots(box, 19).forEach((spot, i) => {
 		layers.push(...marker(`marker ${i + 1}`, spot, { r: placementTurns[i], on: kf([170 + i * 3, 0], [176 + i * 3, 100]) }));
 	});
@@ -518,7 +467,7 @@ const calibrateScreenCamera = () => {
 	layers.push(checkBadge('done', box.x, box.y, 205));
 	return {
 		name: 'calibrate-screen-camera',
-		caption: 'The depth camera measures the screen from the dot pattern, then the screen goes dark and the camera finds the six markers.',
+		caption: 'At each spot, the depth camera measures the screen from the dot pattern. Then the screen goes dark and the camera finds the six markers.',
 		alt: 'A depth camera in front of the TV with the whole screen in view. The TV shows a pattern of white dots, then goes dark while the six markers turn on.',
 		w: W,
 		h: H,
@@ -529,7 +478,10 @@ const calibrateScreenCamera = () => {
 	};
 };
 
-/** The zeroing scene's screen: a target, and a red crosshair that wanders off-center until `snap`, then moves onto the center. */
+/** The light paper of the target in Zero tracker. */
+const PAPER = '#ece8e4';
+
+/** The zeroing scene's screen: a target, and an orange cross that wanders off-center until `snap`, then moves onto the center. */
 function zeroScreen(snap) {
 	const box = { x: 320, y: 140, w: 380, h: 214 };
 	const center = [box.x, box.y];
@@ -537,20 +489,21 @@ function zeroScreen(snap) {
 	return [
 		...tv('tv', { ...box, feet: false }),
 		layer('target', [
-			circle({ x: center[0], y: center[1], d: 150, fill: C.white }),
-			circle({ x: center[0], y: center[1], d: 112, fill: C.black }),
-			circle({ x: center[0], y: center[1], d: 76, fill: C.white }),
-			circle({ x: center[0], y: center[1], d: 40, fill: C.black }),
-			circle({ x: center[0], y: center[1], d: 10, fill: C.accent }),
+			circle({ x: center[0], y: center[1], d: 164, fill: PAPER }),
+			circle({ x: center[0], y: center[1], d: 122, stroke: C.muted, sw: 1 }),
+			circle({ x: center[0], y: center[1], d: 80, stroke: C.muted, sw: 1 }),
+			path({ pts: [[center[0] - 82, center[1]], [center[0] + 82, center[1]]], stroke: C.muted, sw: 1 }),
+			path({ pts: [[center[0], center[1] - 82], [center[0], center[1] + 82]], stroke: C.muted, sw: 1 }),
+			circle({ x: center[0], y: center[1], d: 38, fill: C.black }),
 		]),
 		layer(
 			'crosshair',
 			[
-				circle({ d: 34, stroke: C.red, sw: 3 }),
-				path({ pts: [[-26, 0], [-8, 0]], stroke: C.red, sw: 3 }),
-				path({ pts: [[8, 0], [26, 0]], stroke: C.red, sw: 3 }),
-				path({ pts: [[0, -26], [0, -8]], stroke: C.red, sw: 3 }),
-				path({ pts: [[0, 8], [0, 26]], stroke: C.red, sw: 3 }),
+				circle({ d: 34, stroke: C.accent, sw: 3 }),
+				path({ pts: [[-26, 0], [-8, 0]], stroke: C.accent, sw: 3 }),
+				path({ pts: [[8, 0], [26, 0]], stroke: C.accent, sw: 3 }),
+				path({ pts: [[0, -26], [0, -8]], stroke: C.accent, sw: 3 }),
+				path({ pts: [[0, 8], [0, 26]], stroke: C.accent, sw: 3 }),
 			],
 			{
 				p: kf(
@@ -568,7 +521,7 @@ function zeroScreen(snap) {
 	];
 }
 
-/** Zeroing with a shot, the usual way: Keep zeroing on each shot is checked, so the shot zeroes. */
+/** Zeroing with a shot, the usual way: Zero on each shot is on, so the shot zeroes. */
 const zeroTrackerShot = () => {
 	const box = [236, 318];
 	const flash = [352, 318];
@@ -581,8 +534,8 @@ const zeroTrackerShot = () => {
 	}
 	return {
 		name: 'zero-tracker-shot',
-		caption: 'With Keep zeroing on each shot checked, aim at the center of the target and fire. The red crosshair moves to where you aim.',
-		alt: 'A target on the screen and a red crosshair off to one side. Keep zeroing on each shot is checked, a shot is fired, and the crosshair moves onto the center of the target.',
+		caption: 'With Zero on each shot turned on, aim at the center of the target and fire. The orange cross moves to where you aim.',
+		alt: 'A target on the screen and an orange cross off to one side. Zero on each shot is on, a shot is fired, and the cross moves onto the center of the target.',
 		w: W,
 		h: H,
 		fps: FPS,
@@ -592,12 +545,12 @@ const zeroTrackerShot = () => {
 			background(),
 			...zeroScreen(shot),
 			layer(
-				'keep zeroing on each shot',
+				'zero on each shot',
 				[
-					rect({ x: -46, w: 24, h: 24, r: 5, fill: C.accent }),
-					path({ pts: [[-53, 0], [-48, 5], [-39, -5]], stroke: C.black, sw: 3 }),
-					rect({ x: 16, y: -5, w: 88, h: 6, r: 3, fill: C.muted }),
-					rect({ x: 6, y: 7, w: 68, h: 4, r: 2, fill: C.line }),
+					rect({ x: -16, y: -5, w: 88, h: 6, r: 3, fill: C.muted }),
+					rect({ x: -26, y: 7, w: 68, h: 4, r: 2, fill: C.line }),
+					rect({ x: 58, w: 36, h: 20, r: 10, fill: C.accent }),
+					circle({ x: 66, d: 14, fill: C.white }),
 				],
 				{ p: box, s: kf([shot - 16, 100], [shot - 8, 104], [shot, 100]) },
 			),
@@ -618,8 +571,8 @@ const zeroTrackerKey = () => {
 	const key = [320, 318];
 	return {
 		name: 'zero-tracker-key',
-		caption: 'Or aim at the center of the target and press Z. The red crosshair moves to where you aim.',
-		alt: 'A target on the screen and a red crosshair off to one side. The Z key is pressed and the crosshair moves onto the center of the target.',
+		caption: 'Or aim at the center of the target and press Z. The orange cross moves to where you aim.',
+		alt: 'A target on the screen and an orange cross off to one side. The Z key is pressed and the cross moves onto the center of the target.',
 		w: W,
 		h: H,
 		fps: FPS,
@@ -948,7 +901,7 @@ export const scenes = [
 	markerPlacementSides(),
 	markerView(),
 	pairTracker(),
-	calibrateScreen(),
+	calibrateScreenPhone(),
 	calibrateScreenCamera(),
 	zeroTrackerShot(),
 	zeroTrackerKey(),

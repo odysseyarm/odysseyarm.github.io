@@ -6,6 +6,8 @@ sidebar:
 ---
 With offline mode on, Odyssey Desktop opens no connection to the internet. It doesn't download the camera software, and it hides links to the web. Firmware updates still work, because the firmware comes with Odyssey Desktop.
 
+You can still [calibrate with a phone](/docs/guides/calibrate-screen/#if-the-phone-cant-connect). Connect it to the same network as the computer. The page then comes from the computer instead of the internet.
+
 ## Turn on offline mode
 
 Any one of these turns offline mode on. Nothing in the app turns it off. Changes take effect the next time Odyssey Desktop starts.
@@ -27,8 +29,8 @@ Any one of these turns offline mode on. Nothing in the app turns it off. Changes
 
 - **An environment variable**: set `ODYSSEY_OFFLINE=1`.
 
-A policy file that can't be read also turns offline mode on, and the **Setup** page says why.
+A policy file that can't be read also turns offline mode on, and **Home** says why.
 
 ## Check that it's on
 
-Open **Settings** and look under **About**. It shows **Offline** when offline mode is on.
+Open **Settings** and look under **Version**. It shows **Offline** when offline mode is on.

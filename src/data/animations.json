@@ -2,7 +2,7 @@
 	{
 		"name": "marker-placement",
 		"alt": "A TV with three markers along its top edge and three along its bottom edge, at one fifth, half and four fifths of its width. Each marker turns so a numbered edge faces the picture: 1, 2 and 3 along the top from left to right, and 4, 1 and 2 along the bottom.",
-		"caption": "Top and bottom, as the placement screen in Odyssey Desktop shows it. Each orange circle holds the number on the back of the marker that goes against the edge of the picture: 1, 2 and 3 along the top, 4, 1 and 2 along the bottom.",
+		"caption": "Top and bottom. Each orange circle holds the number on the back of the marker that goes against the edge of the picture: 1, 2 and 3 along the top, 4, 1 and 2 along the bottom.",
 		"width": 640,
 		"height": 360
 	},
@@ -22,36 +22,36 @@
 	},
 	{
 		"name": "pair-tracker",
-		"alt": "A computer with the dongle and a tracker plugged in. Start pairing is pressed for the dongle and then for the tracker, the dongle finds the tracker, and the dongle is unplugged and plugged back in.",
-		"caption": "Press Start pairing for the dongle, then for the tracker, and keep them close until pairing finishes. Then unplug the dongle and plug it back in.",
+		"alt": "A computer with the dongle and a tracker plugged in. Pair is pressed, a check mark shows that they are paired, and the tracker is unplugged.",
+		"caption": "Plug the dongle and the tracker into the computer and select Pair. After about a second, you can unplug the tracker.",
 		"width": 640,
 		"height": 360
 	},
 	{
-		"name": "calibrate-screen",
-		"alt": "A dark screen with six markers around it and a round target. The ring around the target fills while the tracker is held still, turns green, and the target moves on. A small tracker picture tilts left, then right, then level. On the second target, the tracker moves and the ring starts again. A row of 15 dots fills one dot per finished target.",
-		"caption": "After Start aiming, the display shows one target at a time. Hold the tracker steady until the ring fills, tilted the way the tracker picture at the bottom shows. If you move, the ring starts again. Each finished target fills a dot.",
+		"name": "calibrate-screen-phone",
+		"alt": "A TV with six markers shows a pattern of white dots. A phone held sideways takes a photo from the middle, moves to the left and takes one, then moves to the right and takes one.",
+		"caption": "The phone takes a photo of the dots from the middle, the left and the right.",
 		"width": 640,
 		"height": 360
 	},
 	{
 		"name": "calibrate-screen-camera",
 		"alt": "A depth camera in front of the TV with the whole screen in view. The TV shows a pattern of white dots, then goes dark while the six markers turn on.",
-		"caption": "The depth camera measures the screen from the dot pattern, then the screen goes dark and the camera finds the six markers.",
+		"caption": "At each spot, the depth camera measures the screen from the dot pattern. Then the screen goes dark and the camera finds the six markers.",
 		"width": 640,
 		"height": 360
 	},
 	{
 		"name": "zero-tracker-shot",
-		"alt": "A target on the screen and a red crosshair off to one side. Keep zeroing on each shot is checked, a shot is fired, and the crosshair moves onto the center of the target.",
-		"caption": "With Keep zeroing on each shot checked, aim at the center of the target and fire. The red crosshair moves to where you aim.",
+		"alt": "A target on the screen and an orange cross off to one side. Zero on each shot is on, a shot is fired, and the cross moves onto the center of the target.",
+		"caption": "With Zero on each shot turned on, aim at the center of the target and fire. The orange cross moves to where you aim.",
 		"width": 640,
 		"height": 360
 	},
 	{
 		"name": "zero-tracker-key",
-		"alt": "A target on the screen and a red crosshair off to one side. The Z key is pressed and the crosshair moves onto the center of the target.",
-		"caption": "Or aim at the center of the target and press Z. The red crosshair moves to where you aim.",
+		"alt": "A target on the screen and an orange cross off to one side. The Z key is pressed and the cross moves onto the center of the target.",
+		"caption": "Or aim at the center of the target and press Z. The orange cross moves to where you aim.",
 		"width": 640,
 		"height": 360
 	},

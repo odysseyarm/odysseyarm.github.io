@@ -4,7 +4,7 @@ description: Where to put the six markers around your screen, which way to turn 
 sidebar:
   order: 2
 ---
-The tracker finds the screen by its six infrared markers. Put them around the screen before you calibrate it. If you calibrate with your tracker, Odyssey Desktop also shows a guide for each marker on the screen itself.
+The tracker finds the screen by its six infrared markers. Put them around the screen before you calibrate it.
 
 ## The numbers on each marker
 
@@ -36,33 +36,15 @@ Markers along the bottom edge often get blocked by a stand, a soundbar or the pl
 1. Put one marker beside the left edge, halfway down, with 4 against the picture.
 2. Put two markers beside the right edge: one a little above the middle with 1 against the picture, and one a little below it with 2.
 
-## Match the guides on the screen
+## Use another layout
 
-When you [calibrate with your tracker](/docs/guides/calibrate-screen/#calibrate-with-your-tracker), you select **Show marker positions** on the **Manual screen calibration** page. The display you chose then shows **Place your markers**, a thin orange line around the edge of the picture, and six guides just outside it. If the screen was calibrated before, the guides start where the markers were.
+The markers can go anywhere on the screen or just around it. For the tracker to recognize them:
 
-Each guide is a drawing of the front of a marker with an orange circle beside one edge. The number in the circle is the number on the back of the marker, and that edge faces the picture. If the display is big enough, the middle of the placement screen also shows the selected marker from the back, with all four numbers and the one to use in orange. Beside it, the same marker turns over to show its front next to a block labeled **Picture**.
+- Put three markers in a nearly straight row, with one clearly between the other two. Keep the others away from that line.
+- Put at least one marker below the left end of the row.
+- Keep the markers well apart, so the camera sees six separate spots.
 
-1. Choose a layout at the top: **Top and bottom** or **Top and sides**. **Top and bottom** is recommended. Choose **Top and sides** if there's no room below the screen or you see reflections.
-2. Center each marker on its guide, with the edge whose number is in the orange circle facing the picture.
-3. Select **Start aiming**.
-
-### Move or turn a guide
-
-To put a marker somewhere else, select **Freeform** on the placement screen.
-
-- **Move a guide**: drag it, or select it and use the arrow keys.
-- **Turn a guide**: right-click it, press R, or select **Turn selected marker**. Each turn moves the orange circle to the next number.
-- **Select the next guide**: press Space.
-
-You can also press T, S or F to choose a layout, Enter to start aiming, and Escape to close the placement screen.
-
-The line above **Start aiming** tells you how to place the markers, or why a layout won't work:
-
-| Odyssey says | What to do |
-|---|---|
-| **Move the markers farther apart.** | Space the guides out. |
-| **Turn the markers so no two along one edge have the same number against it.** | Turn one of the guides, then turn its marker to match. |
-| **Line up three markers across the top. Keep the others below them.** | Put three guides in a row along the top edge. |
+If you have more than one screen, arrange the markers differently on each. Otherwise the tracker can't tell the screens apart. **Screens** then shows which marker to move, and how far.
 
 ## Keep other bright lights away from the screen
 
@@ -88,4 +70,6 @@ When the board starts, the markers are off and the light is yellow. Press and re
 
 Turn the markers on before you calibrate the screen, zero or train. Odyssey Desktop doesn't turn them on for you.
 
-The markers run on low or high power. With two wires connected they use low power, and connecting the third wire switches them to high power. When you calibrate a screen, Odyssey asks which one you use. See [Marker power](/docs/guides/calibrate-screen/#marker-power).
+## Low or high power
+
+With two wires connected, the markers use low power. With the third wire connected too, they use high power. When you calibrate a screen, Odyssey asks which one you use.

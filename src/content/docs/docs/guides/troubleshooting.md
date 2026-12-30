@@ -4,17 +4,9 @@ description: What to try when a tracker isn't found, doesn't aim, or a device wo
 sidebar:
   order: 8
 ---
-## Check the bar at the top
+## See what needs attention
 
-The bar at the top of every page shows a mark for each tracker, dongle and marker board. Hover over a mark for details, or click it to open the device's page.
-
-| Mark | Meaning |
-|---|---|
-| Green dot | Connected |
-| Gray dot | Ready |
-| Blue dot | Connecting |
-| Amber **!** | Needs attention |
-| Red **✕** | Error |
+A warning symbol beside **Devices** or **Screens** in the menu means that something needs you. Open the page to see what. On **Devices**, the device with the problem says what is wrong. Select it to see what to do.
 
 ## The tracker isn't in the list
 
@@ -22,17 +14,21 @@ The bar at the top of every page shows a mark for each tracker, dongle and marke
 2. Turn off the tracker, wait a few seconds, then turn it back on.
 3. Connect the tracker to this computer using the USB cable, directly rather than through a hub. If it still doesn't appear, try a different USB cable or port. Use a cable that supports data transfer.
 4. If it is paired, keep it within range of the dongle or this computer, and check that the dongle is plugged in.
-5. On the **Devices** page, select **Show USB diagnostics** and check that the tracker appears.
-6. If the tracker appears in the list but won't connect, forget it and pair it again. See [Connect a tracker](/docs/guides/connect-tracker/).
+5. Open **Settings**, select **Show** next to **USB diagnostics**, and check that the tracker appears.
+6. If it still won't connect without the cable, pair it again. See [Connect a tracker](/docs/guides/connect-tracker/).
 
-## The tracker shows a status other than Ready
+## The tracker shows a problem
 
-| Status | What to do |
+| Odyssey says | What to do |
 |---|---|
 | **Offline** | Turn on the tracker or plug it in, or choose another tracker. |
-| **No aim data** | Odyssey can see the tracker but isn't getting its aim. Unplug it and plug it back in, or turn it off and on again. |
-| **Needs update** | Connect the tracker using the USB cable and install the update, or recover the tracker if an update didn't finish. See [Update firmware](/docs/guides/update-firmware/). |
-| **Status unknown** | Wait a moment. If it doesn't change, unplug the tracker and plug it back in. |
+| **No aim data** | Turn the tracker off, then turn it on again. |
+| **Needs a firmware update** | Connect the tracker using the USB cable and install the update. See [Update firmware](/docs/guides/update-firmware/). |
+| **Its dongle needs an update** | Update the dongle. See [Update a dongle](/docs/guides/update-firmware/#update-a-dongle). |
+| **Needs a newer Odyssey app** | Update Odyssey Desktop from the [downloads page](/downloads/). |
+| **In update mode** | Finish its update. See [If an update didn't finish](/docs/guides/update-firmware/#if-an-update-didnt-finish). |
+| **Used by another program** | Close the other program that uses the tracker, then unplug the tracker and plug it back in. |
+| **Not aiming at any screen** | Move it to one. Select the tracker on **Devices**, then choose its screen. |
 
 ## The point on the screen is in the wrong place
 
@@ -42,7 +38,11 @@ The bar at the top of every page shows a mark for each tracker, dongle and marke
 4. If you moved the tracker's mount, [change the sight offset](/docs/guides/zero-tracker/#change-the-sight-offset).
 5. If the aim is still far off, remove the zero and zero again.
 
-If the point on the screen stutters, check the **Screen groups** card on the **Setup** page. **Exposure** should be set to **From group**. **Auto** is experimental and can make tracking stutter. See [Screens with different marker power](/docs/guides/calibrate-screen/#screens-with-different-marker-power).
+If the point on the screen stutters, select the tracker on **Devices** and check **Exposure**. It should be set to **Shared**. **Auto** is experimental and can make tracking stutter.
+
+## The tracker doesn't work on one of your screens
+
+If two screens look the same to your trackers, a tracker works on only one of them at a time. **Screens** shows which marker to move and how far. Move it, then calibrate that screen again.
 
 ## The markers don't turn on
 
@@ -51,8 +51,8 @@ If the point on the screen stutters, check the **Screen groups** card on the **S
 
 ## Send details to support
 
-1. Open **Devices** and select **Show USB diagnostics**.
-2. Select **Copy report** and paste it into your message.
+1. Open **Settings** and select **Save file** next to **Support file**.
+2. Attach the file to your message. The logs in it can contain the names of your trackers.
 3. Include the product serial from the device's label.
 
 Contact us at [info@odysseyarm.com](mailto:info@odysseyarm.com).
