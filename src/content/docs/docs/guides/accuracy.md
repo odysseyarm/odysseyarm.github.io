@@ -35,9 +35,9 @@ Five things move the aim and the position:
 
 - **Marker spots.** The tracker's camera finds the center of each marker's spot to about a tenth of a pixel, and the tracker's filter smooths what is left. One pixel of the tracker's camera spans about 17 MOA, so this noise is the largest share of the aim error, about 0.5 MOA on average. It sets the position precision, but it doesn't shift the position on average.
 - **The tracker's own calibration.** Each tracker stores a calibration of its camera's lens. A small error in that calibration shifts the aim. Zeroing cancels it where you zero, so it shows up when you stand somewhere else or aim far from the center. On a 65-inch TV at 15 ft (4.6 m), it moves the position about 1 cm on average.
-- **The screen's size.** On a TV, Odyssey Desktop uses the size the TV reports, usually to the millimeter. A projector can't report a size, so the depth camera measures the screen, to within 1% at 2 m and 2% at 4 m. A size error scales every position but doesn't move the aim. On a 120-inch projection screen at 15 ft (4.6 m), it moves the position about 3 cm on average.
+- **The screen's size.** On a TV, Odyssey Desktop uses the size the TV reports, usually to the millimeter. A projector can't report a size, so you enter it, or the depth camera measures the screen, to within 1% at 2 m and 2% at 4 m. A size error scales every position but doesn't move the aim. On a 120-inch projection screen at 15 ft (4.6 m), it moves the position about 3 cm on average.
 - **The markers' positions.** The depth camera locates each marker to a fraction of a millimeter. Marker errors move the aim about 0.15 MOA on average, and on a TV they move the position about 1 cm at 15 ft (4.6 m).
-- **A projection screen's ripples.** No projection screen is perfectly flat. Calibration fits a flat surface to it, so where the surface bulges forward or sags back, the picture sits slightly off that surface. You and the projector see the picture from different angles, so the farther you stand to one side, the more the ripple moves your aim. On a tensioned screen within 2 mm of flat, ripples add up to about 0.6 MOA at 10 ft (3 m) for shooters up to 30° to the side.
+- **A projection screen's ripples.** No projection screen is perfectly flat. A calibration from one spot takes the screen for a flat surface, so where it bulges forward or sags back, the picture sits slightly off that surface. You and the projector see the picture from different angles, so the farther you stand to one side, the more the ripple moves your aim. On a tensioned screen within 2 mm of flat, ripples add up to about 0.6 MOA at 10 ft (3 m) for shooters up to 30° to the side. A calibration with a phone, or with the depth camera from three spots, also measures the shape of the picture and corrects your aim for it. The figures on this page don't include that correction.
 
 ## Position precision and accuracy
 
@@ -53,10 +53,10 @@ Positions are steady to a few millimeters toward the screen, so movement, stance
 
 ## Get the best accuracy
 
-- When calibrating, put the depth camera as close to the screen as it can be while it still sees the whole screen and all the markers.
+- When calibrating, hold the phone or the depth camera as close to the screen as it can be while it still sees the whole screen and all the markers. With a depth camera, measure from three spots.
 - Calibrate again whenever the screen, the markers, or the projector move.
 - Zero each weapon after calibrating, from where you usually stand.
-- On a projection screen, keep the screen tensioned and flat. Ripples matter more the farther you stand to the side.
+- On a projection screen, measure the size of the picture carefully, and keep the screen tensioned and flat.
 - Keep the markers clean, and make sure nothing blocks the view between the tracker and the markers.
 
 ## How these figures were worked out
