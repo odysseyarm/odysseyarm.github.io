@@ -10,25 +10,25 @@ Keep the training weapon's sights set like your real weapon's, and zero in Odyss
 
 On **Home**, select **Zero tracker**. A target fills the display, and an orange cross shows where the tracker aims. The panel on the left says whether the tracker is ready.
 
-## Zero with a shot
-
-{% animation name="zero-tracker-shot" /%}
-
-1. Use a stable shooting position.
-2. Aim at the center of the target and fire. The orange cross moves to where you aimed.
-3. Aim at the center again. If the cross is on the center, select **Save zero**. If it isn't, fire again.
-
-Each shot zeroes again while **Zero on each shot** is on. To fire without changing the zero, turn it off.
-
-If you leave without saving, the zero stays in use until you close Odyssey. **Home** reminds you and offers **Go back**.
-
 ## Zero with the Z key
 
 {% animation name="zero-tracker-key" /%}
 
-1. Aim at the center of the target.
-2. Press the Z key. If nothing happens, click the target once and press Z again.
-3. Check that the orange cross follows your aim, then select **Save zero**.
+1. Use a stable shooting position and aim at the center of the target.
+2. Press the Z key. The orange cross moves to where you aimed.
+3. Aim at the center again. If the cross is on the center, select **Save zero**. If it isn't, press Z again.
+
+If you leave without saving, the zero stays in use until you close Odyssey. **Home** reminds you and offers **Go back**.
+
+## Zero with a shot
+
+{% animation name="zero-tracker-shot" /%}
+
+1. In the panel, tick **Zero on each shot**.
+2. Aim at the center of the target and fire. The orange cross moves to where you aimed.
+3. Aim at the center again. If the cross is on the center, select **Save zero**. If it isn't, fire again.
+
+Each shot zeroes again until you untick **Zero on each shot** or leave the page.
 
 ## Change the sight offset
 
