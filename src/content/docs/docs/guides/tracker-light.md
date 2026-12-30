@@ -9,6 +9,10 @@ sidebar:
 - **To turn it on**, press the power button. The light flashes green.
 - **To turn it off**, press and hold the power button for about half a second. The light flashes red.
 
+A tracker that is off also turns on when you plug it into a computer. With a charger it stays off and charges. If you turn it off while the cable is in, it stays off until you press the button.
+
+To save its battery, the tracker turns itself off when it isn't plugged in and nobody has used it for 15 minutes. Lying still counts as not being used, even while Odyssey is open. Press the button to turn it on again.
+
 ## Read the status light
 
 The light shows the battery and whether the tracker is connected over Bluetooth. Most patterns repeat every 5 seconds.
