@@ -29,7 +29,7 @@ If Odyssey says that the tracker is still connected to another computer or dongl
 
 ## Name a tracker
 
-On **Devices**, select the tracker, then the pencil next to its name. A dongle is called after the tracker it is paired with.
+On **Devices**, select the tracker, then **Change** next to **Name**. This works over USB, Bluetooth and a dongle. A dongle is called after the tracker it is paired with.
 
 ## Forget a pairing
 
