@@ -7,9 +7,9 @@ name: Site
 #     (Keystatic branches included)
 #
 # Rebuild triggers besides pushes:
-#   - repository_dispatch from odysseyarm/odyssey when its docs/ change or it
-#     publishes a release (see docs-site.yml there)
-#   - once a day, as a fallback for the same two things
+#   - repository_dispatch from odysseyarm/odyssey for docs, phone calibration
+#     or a release (see docs-site.yml there)
+#   - once a day as a fallback
 #
 # Deploying needs the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID secrets.
 # Until they are set, the workflow only builds.
@@ -70,7 +70,14 @@ jobs:
           npm run build-accuracy
           git diff --exit-code src/data/accuracy.json
       - name: Build the calibration page
-        run: npm run build-calibrate
+        run: |
+          if ! cargo update --manifest-path tools/calibrate/Cargo.toml -p odyssey-phone-capture ||
+             ! npm run build-calibrate; then
+            echo "::warning::Could not build phone calibration from Odyssey master. Retrying with the committed Cargo.lock."
+            git restore --source=HEAD -- tools/calibrate/Cargo.lock
+            rm -rf public/tools/calibrate
+            npm run build-calibrate
+          fi
 
       - name: Label preview builds
         if: env.IS_PRODUCTION != 'true'

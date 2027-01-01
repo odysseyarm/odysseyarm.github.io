@@ -132,10 +132,20 @@ The page and its code are in the odyssey repository, in
 [`crates/odyssey-phone-capture`](https://github.com/odysseyarm/odyssey/tree/master/crates/odyssey-phone-capture).
 `tools/calibrate/` only builds them for the browser.
 
-To update the page, set `rev` in `tools/calibrate/Cargo.toml` to a newer commit,
-run `cargo update -p odyssey-phone-capture` there, and commit both files. Then
-`npm run build-calibrate` builds the page into `public/tools/calibrate/`. It
-needs the same tools as the accuracy calculator.
+Site builds in GitHub Actions update `odyssey-phone-capture` from Odyssey's
+`master` branch before building the page. If the update or build fails, the
+workflow posts a warning and rebuilds the page with the committed
+`tools/calibrate/Cargo.lock`. The rest of the site can still deploy if that
+build succeeds.
+
+The page must match the QR code and message format in `tools/calibrate/src/lib.rs`.
+When the matching Odyssey Desktop release is ready, update that version and
+commit the lockfile for the compatible page together.
+
+Local builds use `tools/calibrate/Cargo.lock`. To try the latest page, run
+`cargo update -p odyssey-phone-capture` in `tools/calibrate/`. From the site
+root, run `npm run build-calibrate` to build the page into
+`public/tools/calibrate/`. It needs the same tools as the accuracy calculator.
 
 The page saves itself on the phone, and `sw.js` lists the hash of each of its
 files. So nothing on the way may change them, such as a Cloudflare setting that
@@ -241,7 +251,7 @@ The site is a set of static files served by Cloudflare (`wrangler.jsonc`).
 - uploads every other branch pushed here (including Keystatic branches) as a
   preview at its own `workers.dev` URL, shown in the run summary and commented
   on the branch's open pull request,
-- rebuilds when `odysseyarm/odyssey` changes its docs or publishes a release
+- rebuilds when `odysseyarm/odyssey` changes its docs or phone calibration page, or publishes a release
   (its `docs-site.yml` workflow sends the event), and once a day as a fallback.
 
 ### One-time setup
@@ -253,7 +263,7 @@ The site is a set of static files served by Cloudflare (`wrangler.jsonc`).
    and stop serving the site from GitHub Pages.
 2. In `odysseyarm/odyssey`, add a `SITE_DISPATCH_TOKEN` secret, a
    fine-grained token with *Contents: read and write* on this repository, so
-   docs changes and releases trigger a rebuild.
+   changes to the docs or phone calibration page and new releases trigger a rebuild.
 3. In Keystatic Cloud (project `odysseyarm/website`), add
    `https://odysseyarm.com` as the primary URL, plus the preview domain
    (`*.workers.dev` URL of the Worker) if editors should use previews.
