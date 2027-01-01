@@ -568,7 +568,7 @@ dependencies = [
 [[package]]
 name = "odyssey-autocalib"
 version = "0.0.0"
-source = "git+https://github.com/odysseyarm/odyssey?rev=88278f4363411ebb3538565dba38610bab7eba01#88278f4363411ebb3538565dba38610bab7eba01"
+source = "git+https://github.com/odysseyarm/odyssey?rev=466137e8b870bf9aa00af4e0a629ce50693527b0#466137e8b870bf9aa00af4e0a629ce50693527b0"
 dependencies = [
  "image",
  "json5",
@@ -596,7 +596,7 @@ dependencies = [
 [[package]]
 name = "odyssey-common"
 version = "0.0.0"
-source = "git+https://github.com/odysseyarm/odyssey?rev=88278f4363411ebb3538565dba38610bab7eba01#88278f4363411ebb3538565dba38610bab7eba01"
+source = "git+https://github.com/odysseyarm/odyssey?rev=466137e8b870bf9aa00af4e0a629ce50693527b0#466137e8b870bf9aa00af4e0a629ce50693527b0"
 dependencies = [
  "nalgebra",
  "num",
@@ -609,7 +609,7 @@ dependencies = [
 [[package]]
 name = "odyssey-phone-capture"
 version = "0.0.0"
-source = "git+https://github.com/odysseyarm/odyssey?rev=88278f4363411ebb3538565dba38610bab7eba01#88278f4363411ebb3538565dba38610bab7eba01"
+source = "git+https://github.com/odysseyarm/odyssey?rev=466137e8b870bf9aa00af4e0a629ce50693527b0#466137e8b870bf9aa00af4e0a629ce50693527b0"
 dependencies = [
  "aes-gcm",
  "base64",
