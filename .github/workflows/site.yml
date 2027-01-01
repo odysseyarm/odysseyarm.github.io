@@ -69,11 +69,15 @@ jobs:
         run: |
           npm run build-accuracy
           git diff --exit-code src/data/accuracy.json
-      - name: Update phone calibration from Odyssey master
-        working-directory: tools/calibrate
-        run: cargo update -p odyssey-phone-capture
       - name: Build the calibration page
-        run: npm run build-calibrate
+        run: |
+          if ! cargo update --manifest-path tools/calibrate/Cargo.toml -p odyssey-phone-capture ||
+             ! npm run build-calibrate; then
+            echo "::warning::Could not build phone calibration from Odyssey master. Retrying with the committed Cargo.lock."
+            git restore --source=HEAD -- tools/calibrate/Cargo.lock
+            rm -rf public/tools/calibrate
+            npm run build-calibrate
+          fi
 
       - name: Label preview builds
         if: env.IS_PRODUCTION != 'true'

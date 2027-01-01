@@ -133,10 +133,14 @@ The page and its code are in the odyssey repository, in
 `tools/calibrate/` only builds them for the browser.
 
 Site builds in GitHub Actions update `odyssey-phone-capture` from Odyssey's
-`master` branch before building the page. The build stops before deployment if
-the format of the QR code and messages differs from the version in
-`tools/calibrate/src/lib.rs`. Change that version only when the matching
-Odyssey Desktop release is ready.
+`master` branch before building the page. If the update or build fails, the
+workflow posts a warning and rebuilds the page with the committed
+`tools/calibrate/Cargo.lock`. The rest of the site can still deploy if that
+build succeeds.
+
+The page must match the QR code and message format in `tools/calibrate/src/lib.rs`.
+When the matching Odyssey Desktop release is ready, update that version and
+commit the lockfile for the compatible page together.
 
 Local builds use `tools/calibrate/Cargo.lock`. To try the latest page, run
 `cargo update -p odyssey-phone-capture` in `tools/calibrate/`. From the site
